@@ -1,10 +1,57 @@
 {
- "generated": "2026-11-28T12:18:21.590Z",
+ "generated": "2026-11-29T18:15:56.938Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP01SMSP",
+     "name": "Sprint 10 km",
+     "start": "2026-11-29T12:00:00.000Z",
+     "place": "Kontiolahti",
+     "nat": "FIN",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "É. Perrot",
+       "nat": "FRA",
+       "time": "23:15,6"
+      },
+      {
+       "name": "C. Wright",
+       "nat": "USA",
+       "time": "+26,8"
+      },
+      {
+       "name": "S. Samuelsson",
+       "nat": "SWE",
+       "time": "+29,6"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 4,
+       "name": "P. Nawrath",
+       "nat": "GER",
+       "time": "+31,4"
+      },
+      {
+       "rank": 5,
+       "name": "J. Strelow",
+       "nat": "GER",
+       "time": "+34,8"
+      },
+      {
+       "rank": 12,
+       "name": "P. Horn",
+       "nat": "GER",
+       "time": "+1:00,0"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP01SMIN",
      "name": "Einzel 20 km",
@@ -92,67 +139,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2526SWRLCP09SMPU",
-     "name": "Verfolgung 12,5 km",
-     "start": "2026-03-21T15:15:00.000Z",
-     "place": "Oslo",
-     "nat": "NOR",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "S. Holm Lægreid",
-       "nat": "NOR",
-       "time": "30:31,4"
-      },
-      {
-       "name": "É. Perrot",
-       "nat": "FRA",
-       "time": "+0,0"
-      },
-      {
-       "name": "É. Jacquelin",
-       "nat": "FRA",
-       "time": "+1:11,2"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 9,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+2:30,1"
-      },
-      {
-       "rank": 15,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+2:48,2"
-      },
-      {
-       "rank": 31,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+4:02,0"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-11-29-Sprint (10 km)",
-     "name": "Sprint 10 km",
-     "start": "2026-11-29T12:00:00.000Z",
-     "place": "Kontiolahti",
-     "nat": "FIN",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Kontiolahti 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-04-Sprint (10 km)",
      "name": "Sprint 10 km",
@@ -172,11 +161,68 @@
      "type": "Weltcup",
      "podium": [],
      "page": null
+    },
+    {
+     "id": "2026-12-06-Staffel (4 × 7,5 km)",
+     "name": "Staffel 4×7,5 km",
+     "start": "2026-12-06T11:00:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   },
   "women": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP01SWSP",
+     "name": "Sprint 7,5 km",
+     "start": "2026-11-29T15:15:00.000Z",
+     "place": "Kontiolahti",
+     "nat": "FIN",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "E. Öberg",
+       "nat": "SWE",
+       "time": "21:05,6"
+      },
+      {
+       "name": "J. Braisaz-Bouchet",
+       "nat": "FRA",
+       "time": "+1,5"
+      },
+      {
+       "name": "K. Żuk",
+       "nat": "POL",
+       "time": "+6,4"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 13,
+       "name": "J. Hettich-Walz",
+       "nat": "GER",
+       "time": "+34,1"
+      },
+      {
+       "rank": 22,
+       "name": "J. Kink",
+       "nat": "GER",
+       "time": "+55,5"
+      },
+      {
+       "rank": 25,
+       "name": "J. Tannheimer",
+       "nat": "GER",
+       "time": "+1:00,2"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP01SWIN",
      "name": "Einzel 15 km",
@@ -270,67 +316,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2526SWRLCP09SWPU",
-     "name": "Verfolgung 10 km",
-     "start": "2026-03-21T12:45:00.000Z",
-     "place": "Oslo",
-     "nat": "NOR",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "H. Öberg",
-       "nat": "SWE",
-       "time": "30:14,0"
-      },
-      {
-       "name": "J. Simon",
-       "nat": "FRA",
-       "time": "+0,5"
-      },
-      {
-       "name": "E. Öberg",
-       "nat": "SWE",
-       "time": "+23,2"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 6,
-       "name": "V. Voigt",
-       "nat": "GER",
-       "time": "+1:12,0"
-      },
-      {
-       "rank": 10,
-       "name": "J. Tannheimer",
-       "nat": "GER",
-       "time": "+1:50,8"
-      },
-      {
-       "rank": 14,
-       "name": "S. Grotian",
-       "nat": "GER",
-       "time": "+1:57,8"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-11-29-Sprint (7,5 km)",
-     "name": "Sprint 7,5 km",
-     "start": "2026-11-29T15:15:00.000Z",
-     "place": "Kontiolahti",
-     "nat": "FIN",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Kontiolahti 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-04-Sprint (7,5 km)",
      "name": "Sprint 7,5 km",
@@ -345,6 +333,16 @@
      "id": "2026-12-05-Verfolgung (10 km)",
      "name": "Verfolgung 10 km",
      "start": "2026-12-05T11:00:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
+    },
+    {
+     "id": "2026-12-06-Staffel (4 × 6 km)",
+     "name": "Staffel 4×6 km",
+     "start": "2026-12-06T11:00:00.000Z",
      "place": "Hochfilzen",
      "nat": "AUT",
      "type": "Weltcup",
