@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T17:01:06.338Z",
+  "generated": "2026-11-29T13:38:16.567Z",
   "areas": [
     {
       "id": "vogt",
@@ -231,7 +231,7 @@
       "classic": null,
       "skating": null,
       "snow": 10,
-      "updated": "2026-11-28T08:12",
+      "updated": "2026-11-29T10:08",
       "status": "closed"
     },
     {
@@ -273,7 +273,7 @@
       "classic": null,
       "skating": null,
       "snow": 10,
-      "updated": "2026-11-28T08:12",
+      "updated": "2026-11-29T10:07",
       "status": "closed"
     },
     {
@@ -286,8 +286,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 5,
-      "updated": "2026-11-28T09:30",
+      "snow": 10,
+      "updated": "2026-11-29T09:32",
       "status": "closed",
       "note": "Loipen: nicht befahrbar"
     },
@@ -302,7 +302,7 @@
       "classic": null,
       "skating": null,
       "snow": 10,
-      "updated": "2026-11-28T08:11",
+      "updated": "2026-11-29T10:06",
       "status": "closed"
     },
     {
@@ -331,7 +331,7 @@
       "classic": null,
       "skating": null,
       "snow": 10,
-      "updated": "2026-11-28T08:11",
+      "updated": "2026-11-29T10:07",
       "status": "closed"
     },
     {
