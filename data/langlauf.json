@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T13:38:16.567Z",
+  "generated": "2026-11-30T15:52:44.347Z",
   "areas": [
     {
       "id": "vogt",
@@ -199,12 +199,12 @@
       "url": "https://www.bayrischzell.de/schneebericht",
       "network": null,
       "groomed": 0,
-      "classic": null,
-      "skating": null,
-      "snow": 4,
-      "updated": "2026-11-28T10:18",
-      "status": "closed",
-      "note": "Loipen rund um Roggersdorf nicht mehr fahrbar."
+      "classic": 0,
+      "skating": 0,
+      "snow": 3,
+      "updated": "2026-11-30T07:06",
+      "status": "open",
+      "note": "befahrbar: Großhartpenninger Sportplatzrunde"
     },
     {
       "id": "warngau",
@@ -230,8 +230,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-11-29T10:08",
+      "snow": 5,
+      "updated": "2026-11-30T08:24",
       "status": "closed"
     },
     {
@@ -272,8 +272,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-11-29T10:07",
+      "snow": 5,
+      "updated": "2026-11-30T08:25",
       "status": "closed"
     },
     {
@@ -286,8 +286,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-11-29T09:32",
+      "snow": 3,
+      "updated": "2026-11-30T08:46",
       "status": "closed",
       "note": "Loipen: nicht befahrbar"
     },
@@ -301,8 +301,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-11-29T10:06",
+      "snow": 5,
+      "updated": "2026-11-30T08:25",
       "status": "closed"
     },
     {
@@ -330,8 +330,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-11-29T10:07",
+      "snow": 5,
+      "updated": "2026-11-30T08:25",
       "status": "closed"
     },
     {
@@ -345,7 +345,7 @@
       "classic": null,
       "skating": null,
       "snow": 6,
-      "updated": "2026-11-27T11:35",
+      "updated": "2026-11-30T12:31",
       "status": "closed"
     },
     {
@@ -358,8 +358,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-11-27T10:31",
+      "snow": 5,
+      "updated": "2026-11-30T13:19",
       "status": "closed",
       "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-)."
     }
