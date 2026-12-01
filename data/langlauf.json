@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T15:52:44.347Z",
+  "generated": "2026-12-01T10:00:15.155Z",
   "areas": [
     {
       "id": "vogt",
@@ -14,14 +14,16 @@
       "snow": null,
       "updated": "2026-03-22",
       "status": "closed",
-      "note": "wir haben den Winterbetrieb endgültig eingestellt."
+      "note": "wir haben den Winterbetrieb endgültig eingestellt.",
+      "lat": 47.7766,
+      "lon": 9.7662
     },
     {
       "id": "waldburg",
       "region": "allgaeu",
       "km": 15.9,
       "name": "Waldburg",
-      "url": "https://www.asv-waldburg.de/ski/langlaufen/loipenbericht",
+      "url": "https://www.sc-vogt.de/langlauf.html",
       "network": null,
       "groomed": null,
       "classic": null,
@@ -30,6 +32,8 @@
       "updated": "2026-03-22",
       "status": "closed",
       "note": "laut SC Vogt (Netz Vogt-Waldburg)",
+      "lat": 47.7624,
+      "lon": 9.7234,
       "source": "SC Vogt"
     },
     {
@@ -45,7 +49,9 @@
       "snow": null,
       "updated": "2023-12-03",
       "status": "closed",
-      "note": "alle Loipen geschlossen"
+      "note": "alle Loipen geschlossen",
+      "lat": 47.921,
+      "lon": 9.7543
     },
     {
       "id": "leutkirch",
@@ -59,7 +65,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.81,
+      "lon": 10.0357
     },
     {
       "id": "wangen",
@@ -73,7 +81,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.6857,
+      "lon": 9.8342
     },
     {
       "id": "isny",
@@ -88,7 +98,9 @@
       "snow": null,
       "updated": "2026-11-26",
       "status": "closed",
-      "note": "Ein bisschen schneit es schon."
+      "note": "Ein bisschen schneit es schon.",
+      "lat": 47.692,
+      "lon": 10.0395
     },
     {
       "id": "argenbuehl",
@@ -102,7 +114,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.6978,
+      "lon": 9.9446
     },
     {
       "id": "missen",
@@ -116,7 +130,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.6017,
+      "lon": 10.1148
     },
     {
       "id": "heimenkirch",
@@ -130,7 +146,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.6363,
+      "lon": 9.8991
     },
     {
       "id": "lindenberg",
@@ -144,7 +162,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.6016,
+      "lon": 9.8823
     },
     {
       "id": "scheidegg",
@@ -158,7 +178,9 @@
       "skating": 0,
       "snow": 0,
       "updated": "2026-11-28T14:52",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.5692,
+      "lon": 9.8474
     },
     {
       "id": "balderschwang",
@@ -173,7 +195,9 @@
       "snow": 0,
       "updated": "2026-11-28T14:52",
       "status": "closed",
-      "pinned": true
+      "pinned": true,
+      "lat": 47.4355,
+      "lon": 10.1207
     },
     {
       "id": "baierbrunn",
@@ -189,7 +213,9 @@
       "updated": "2026-01-12",
       "status": "closed",
       "note": "Keine Loipe.",
-      "stale": true
+      "stale": true,
+      "lat": 48.0205,
+      "lon": 11.4865
     },
     {
       "id": "holzkirchen",
@@ -204,7 +230,9 @@
       "snow": 3,
       "updated": "2026-11-30T07:06",
       "status": "open",
-      "note": "befahrbar: Großhartpenninger Sportplatzrunde"
+      "note": "befahrbar: Großhartpenninger Sportplatzrunde",
+      "lat": 47.8772,
+      "lon": 11.7016
     },
     {
       "id": "warngau",
@@ -218,7 +246,9 @@
       "skating": null,
       "snow": 0,
       "updated": "2025-01-20T15:18",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.819,
+      "lon": 11.7308
     },
     {
       "id": "gmund",
@@ -232,7 +262,9 @@
       "skating": null,
       "snow": 5,
       "updated": "2026-11-30T08:24",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.7508,
+      "lon": 11.739
     },
     {
       "id": "waakirchen",
@@ -246,7 +278,9 @@
       "skating": null,
       "snow": 0,
       "updated": "2026-03-04T09:47",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.7726,
+      "lon": 11.6728
     },
     {
       "id": "hausham",
@@ -260,7 +294,9 @@
       "skating": null,
       "snow": 0,
       "updated": "2026-02-24T17:37",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.7507,
+      "lon": 11.8394
     },
     {
       "id": "badwiessee",
@@ -274,7 +310,9 @@
       "skating": null,
       "snow": 5,
       "updated": "2026-11-30T08:25",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.7128,
+      "lon": 11.7255
     },
     {
       "id": "schliersee",
@@ -287,9 +325,11 @@
       "classic": null,
       "skating": null,
       "snow": 3,
-      "updated": "2026-11-30T08:46",
+      "updated": "2026-12-01T08:38",
       "status": "closed",
-      "note": "Loipen: nicht befahrbar"
+      "note": "Loipen: nicht befahrbar",
+      "lat": 47.7346,
+      "lon": 11.862
     },
     {
       "id": "rottach",
@@ -303,7 +343,9 @@
       "skating": null,
       "snow": 5,
       "updated": "2026-11-30T08:25",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.691,
+      "lon": 11.7707
     },
     {
       "id": "lenggries",
@@ -318,7 +360,9 @@
       "snow": 15,
       "updated": "2026-11-27T09:48",
       "status": "open",
-      "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) ab 28.03.26 wieder in Betrieb!"
+      "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) ab 28.03.26 wieder in Betrieb!",
+      "lat": 47.6832,
+      "lon": 11.5764
     },
     {
       "id": "kreuth",
@@ -332,7 +376,9 @@
       "skating": null,
       "snow": 5,
       "updated": "2026-11-30T08:25",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.6445,
+      "lon": 11.7449
     },
     {
       "id": "fischbachau",
@@ -346,7 +392,9 @@
       "skating": null,
       "snow": 6,
       "updated": "2026-11-30T12:31",
-      "status": "closed"
+      "status": "closed",
+      "lat": 47.7295,
+      "lon": 11.955
     },
     {
       "id": "bayrischzell",
@@ -358,10 +406,12 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 5,
-      "updated": "2026-11-30T13:19",
+      "snow": 3,
+      "updated": "2026-12-01T09:58",
       "status": "closed",
-      "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-)."
+      "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-).",
+      "lat": 47.6595,
+      "lon": 11.9782
     }
   ]
 }
