@@ -6,26 +6,24 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: biathlonlab Saisonliste
+      - name: Koordinaten
         run: |
-          UA="Scriptable-Biathlon-Widget/1.0 (github.com/Schubidu93/Scriptable)"
-          curl -sSL -m 30 -A "$UA" -o r.html "https://biathlonlab.com/de/races"
-          python3 - <<'PY'
-          import re,html
-          t=open('r.html',encoding='utf-8').read()
-          for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)</a>',t):
-              x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',m.group(2)))).strip()
-              if re.match(r'^\d{4}/\d{2}$',x): print("SAISON",x,m.group(1))
+          cat > g.py <<'PY'
+          import json,time,urllib.request,urllib.parse
+          UA={"User-Agent":"Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)"}
+          Q=[("vogt","Vogt, Landkreis Ravensburg"),("waldburg","Waldburg, Landkreis Ravensburg"),("waldsee","Bad Waldsee"),("leutkirch","Leutkirch im Allgäu"),("wangen","Wangen im Allgäu"),("isny","Isny im Allgäu"),("argenbuehl","Argenbühl"),("missen","Missen-Wilhams"),("heimenkirch","Heimenkirch"),("lindenberg","Lindenberg im Allgäu"),("scheidegg","Scheidegg, Lindau"),("balderschwang","Balderschwang"),("baierbrunn","Baierbrunn"),("holzkirchen","Holzkirchen, Landkreis Miesbach"),("warngau","Warngau"),("gmund","Gmund am Tegernsee"),("waakirchen","Waakirchen"),("hausham","Hausham"),("badwiessee","Bad Wiessee"),("schliersee","Schliersee"),("rottach","Rottach-Egern"),("lenggries","Lenggries"),("kreuth","Kreuth"),("fischbachau","Fischbachau"),("bayrischzell","Bayrischzell")]
+          out={}
+          for k,q in Q:
+              u="https://nominatim.openstreetmap.org/search?"+urllib.parse.urlencode({"q":q,"format":"json","limit":1,"countrycodes":"de"})
+              r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=20))
+              out[k]=(round(float(r[0]["lat"]),4),round(float(r[0]["lon"]),4)) if r else None
+              print(k,out[k],r[0]["display_name"][:70] if r else "")
+              time.sleep(1.2)
+          # Test OSRM-Tabelle ab Marienplatz
+          pts=[(48.1374,11.5755)]+[v for v in out.values() if v]
+          coords=";".join(f"{lon},{lat}" for lat,lon in pts)
+          u=f"https://router.project-osrm.org/table/v1/driving/{coords}?sources=0&annotations=distance"
+          t=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30))
+          print("OSRM",t.get("code"),[round(d/1000,1) for d in t["distances"][0]])
           PY
-          curl -sSL -m 30 -A "$UA" -o s.html "https://biathlonlab.com/de/races/2526" -w "2526: %{http_code}\n"
-          python3 - <<'PY'
-          import re,html
-          t=open('s.html',encoding='utf-8').read()
-          links=list(re.finditer(r'<a\b[^>]*href="(/de/race/[^"]+)"[^>]*>([\s\S]*?)</a>',t))
-          print("Links",len(links))
-          for m in links[:3]+links[-3:]:
-              x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',m.group(2)))).strip()
-              print(m.group(1),"|",x)
-          i=links[-1].start()
-          print("UMFELD", re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' | ',t[i-2500:i+600]))))
-          PY
+          python3 g.py
