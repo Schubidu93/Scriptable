@@ -411,45 +411,46 @@ async function baierbrunn() {
     };
 }
 
-// region: Allgäu (ab Kißlegg) oder München; km: Autostrecke ab Rathaus Kißlegg bzw. Marienplatz (OSRM, Okt. 2026)
+// region: Allgäu (ab Kißlegg) oder München; km: Autostrecke ab Rathaus Kißlegg bzw. Marienplatz (OSRM, Okt. 2026),
+// nur noch Ersatz – das Widget rechnet die Strecke ab dem aktuellen Standort; lat/lon: Ortsmitte (Nominatim)
 const AREAS = [
-    { id: "vogt", region: "allgaeu", km: 11.6, name: "Vogt", load: scVogt, url: "https://www.sc-vogt.de/langlauf.html" },
-    { id: "waldburg", region: "allgaeu", km: 15.9, name: "Waldburg", load: asvWaldburg, url: "https://www.asv-waldburg.de/ski/langlaufen/loipenbericht" },
-    { id: "waldsee", region: "allgaeu", km: 23.2, name: "Bad Waldsee", load: badWaldsee, url: "https://www.sportpark-badwaldsee.de/loipen-info" },
-    { id: "leutkirch", region: "allgaeu", km: 16.7, name: "Leutkirch", load: () => loipenAllgaeu("Leutkirch"),
+    { id: "vogt", lat: 47.7766, lon: 9.7662, region: "allgaeu", km: 11.6, name: "Vogt", load: scVogt, url: "https://www.sc-vogt.de/langlauf.html" },
+    { id: "waldburg", lat: 47.7624, lon: 9.7234, region: "allgaeu", km: 15.9, name: "Waldburg", load: asvWaldburg, url: "https://www.asv-waldburg.de/ski/langlaufen/loipenbericht" },
+    { id: "waldsee", lat: 47.921, lon: 9.7543, region: "allgaeu", km: 23.2, name: "Bad Waldsee", load: badWaldsee, url: "https://www.sportpark-badwaldsee.de/loipen-info" },
+    { id: "leutkirch", lat: 47.81, lon: 10.0357, region: "allgaeu", km: 16.7, name: "Leutkirch", load: () => loipenAllgaeu("Leutkirch"),
         url: "https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht" },
-    { id: "wangen", region: "allgaeu", km: 20.9, name: "Wangen", load: () => loipenAllgaeu("Wangen"), url: "http://www.loipen-allgaeu.de/loipen.php?name=Wangen" },
-    { id: "isny", region: "allgaeu", km: 22.5, name: "Isny", load: isny, fallback: () => loipenAllgaeu("Isny / Maierhoefen"),
+    { id: "wangen", lat: 47.6857, lon: 9.8342, region: "allgaeu", km: 20.9, name: "Wangen", load: () => loipenAllgaeu("Wangen"), url: "http://www.loipen-allgaeu.de/loipen.php?name=Wangen" },
+    { id: "isny", lat: 47.692, lon: 10.0395, region: "allgaeu", km: 22.5, name: "Isny", load: isny, fallback: () => loipenAllgaeu("Isny / Maierhoefen"),
         fallbackUrl: `http://www.loipen-allgaeu.de/loipen.php?name=${encodeURIComponent("Isny / Maierhoefen")}`,
         url: "https://www.isny.de/freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html" },
-    { id: "argenbuehl", region: "allgaeu", km: 18.6, name: "Argenbühl", load: () => loipenAllgaeu("Argenbuehl"),
+    { id: "argenbuehl", lat: 47.6978, lon: 9.9446, region: "allgaeu", km: 18.6, name: "Argenbühl", load: () => loipenAllgaeu("Argenbuehl"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Argenbuehl" },
-    { id: "missen", region: "allgaeu", km: 37.2, name: "Missen-Wilhams", load: () => loipenAllgaeu("Missen-Wilhams"),
+    { id: "missen", lat: 47.6017, lon: 10.1148, region: "allgaeu", km: 37.2, name: "Missen-Wilhams", load: () => loipenAllgaeu("Missen-Wilhams"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Missen-Wilhams" },
     // Weitere Gebiete in der Nähe (Westallgäu) – das Widget zeigt sie, wenn dort gespurt ist
-    { id: "heimenkirch", region: "allgaeu", km: 25.4, name: "Heimenkirch", load: () => loipenAllgaeu("Heimenkirch"),
+    { id: "heimenkirch", lat: 47.6363, lon: 9.8991, region: "allgaeu", km: 25.4, name: "Heimenkirch", load: () => loipenAllgaeu("Heimenkirch"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Heimenkirch" },
-    { id: "lindenberg", region: "allgaeu", km: 28.4, name: "Lindenberg", load: () => loipenAllgaeu("Lindenberg"),
+    { id: "lindenberg", lat: 47.6016, lon: 9.8823, region: "allgaeu", km: 28.4, name: "Lindenberg", load: () => loipenAllgaeu("Lindenberg"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Lindenberg" },
-    { id: "scheidegg", region: "allgaeu", km: 45.6, name: "Scheidegg", load: () => loipenAllgaeu("Scheidegg"),
+    { id: "scheidegg", lat: 47.5692, lon: 9.8474, region: "allgaeu", km: 45.6, name: "Scheidegg", load: () => loipenAllgaeu("Scheidegg"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Scheidegg" },
     // Balderschwang (1044 m, schneesicher): weiter weg, steht im Widget aber immer mit drin (pinned)
-    { id: "balderschwang", region: "allgaeu", km: 62.0, name: "Balderschwang", pinned: true, load: () => loipenAllgaeu("Balderschwang"),
+    { id: "balderschwang", lat: 47.4355, lon: 10.1207, region: "allgaeu", km: 62.0, name: "Balderschwang", pinned: true, load: () => loipenAllgaeu("Balderschwang"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Balderschwang" },
     // Großraum München – Alpenregion Tegernsee-Schliersee, Lenggries und die Vereinsloipe Baierbrunn
-    { id: "baierbrunn", region: "muenchen", km: 15.6, name: "Baierbrunn", load: baierbrunn, url: "http://www.altschuetzen-baierbrunn.de/Loipe.html" },
-    { id: "holzkirchen", region: "muenchen", km: 35.1, name: "Holzkirchen", load: () => ats("Holzkirchen"), url: `${ATS}/schneebericht` },
-    { id: "warngau", region: "muenchen", km: 38.4, name: "Warngau", load: () => ats("Warngau"), url: `${ATS}/schneebericht` },
-    { id: "gmund", region: "muenchen", km: 47.8, name: "Gmund", load: () => ats("Gmund"), url: `${ATS}/schneebericht` },
-    { id: "waakirchen", region: "muenchen", km: 48.3, name: "Waakirchen", load: () => ats("Waakirchen"), url: `${ATS}/schneebericht` },
-    { id: "hausham", region: "muenchen", km: 51.9, name: "Hausham", load: () => ats("Hausham"), url: `${ATS}/schneebericht` },
-    { id: "badwiessee", region: "muenchen", km: 52.6, name: "Bad Wiessee", load: () => ats("Bad Wiessee"), url: `${ATS}/schneebericht` },
-    { id: "schliersee", region: "muenchen", km: 53.8, name: "Schliersee", load: () => ats("Schliersee"), url: `${ATS}/schneebericht` },
-    { id: "rottach", region: "muenchen", km: 55.9, name: "Rottach-Egern", load: () => ats("Rottach-Egern"), url: `${ATS}/schneebericht` },
-    { id: "lenggries", region: "muenchen", km: 62.0, name: "Lenggries", load: lenggries, url: "https://www.lenggries.de/aktiv/winter/schneebericht" },
-    { id: "kreuth", region: "muenchen", km: 63.1, name: "Kreuth", load: () => ats("Kreuth"), url: `${ATS}/schneebericht` },
-    { id: "fischbachau", region: "muenchen", km: 65.5, name: "Fischbachau", load: () => ats("Fischbachau"), url: `${ATS}/schneebericht` },
-    { id: "bayrischzell", region: "muenchen", km: 76.0, name: "Bayrischzell", load: () => ats("Bayrischzell"), url: `${ATS}/schneebericht` },
+    { id: "baierbrunn", lat: 48.0205, lon: 11.4865, region: "muenchen", km: 15.6, name: "Baierbrunn", load: baierbrunn, url: "http://www.altschuetzen-baierbrunn.de/Loipe.html" },
+    { id: "holzkirchen", lat: 47.8772, lon: 11.7016, region: "muenchen", km: 35.1, name: "Holzkirchen", load: () => ats("Holzkirchen"), url: `${ATS}/schneebericht` },
+    { id: "warngau", lat: 47.819, lon: 11.7308, region: "muenchen", km: 38.4, name: "Warngau", load: () => ats("Warngau"), url: `${ATS}/schneebericht` },
+    { id: "gmund", lat: 47.7508, lon: 11.739, region: "muenchen", km: 47.8, name: "Gmund", load: () => ats("Gmund"), url: `${ATS}/schneebericht` },
+    { id: "waakirchen", lat: 47.7726, lon: 11.6728, region: "muenchen", km: 48.3, name: "Waakirchen", load: () => ats("Waakirchen"), url: `${ATS}/schneebericht` },
+    { id: "hausham", lat: 47.7507, lon: 11.8394, region: "muenchen", km: 51.9, name: "Hausham", load: () => ats("Hausham"), url: `${ATS}/schneebericht` },
+    { id: "badwiessee", lat: 47.7128, lon: 11.7255, region: "muenchen", km: 52.6, name: "Bad Wiessee", load: () => ats("Bad Wiessee"), url: `${ATS}/schneebericht` },
+    { id: "schliersee", lat: 47.7346, lon: 11.862, region: "muenchen", km: 53.8, name: "Schliersee", load: () => ats("Schliersee"), url: `${ATS}/schneebericht` },
+    { id: "rottach", lat: 47.691, lon: 11.7707, region: "muenchen", km: 55.9, name: "Rottach-Egern", load: () => ats("Rottach-Egern"), url: `${ATS}/schneebericht` },
+    { id: "lenggries", lat: 47.6832, lon: 11.5764, region: "muenchen", km: 62.0, name: "Lenggries", load: lenggries, url: "https://www.lenggries.de/aktiv/winter/schneebericht" },
+    { id: "kreuth", lat: 47.6445, lon: 11.7449, region: "muenchen", km: 63.1, name: "Kreuth", load: () => ats("Kreuth"), url: `${ATS}/schneebericht` },
+    { id: "fischbachau", lat: 47.7295, lon: 11.955, region: "muenchen", km: 65.5, name: "Fischbachau", load: () => ats("Fischbachau"), url: `${ATS}/schneebericht` },
+    { id: "bayrischzell", lat: 47.6595, lon: 11.9782, region: "muenchen", km: 76.0, name: "Bayrischzell", load: () => ats("Bayrischzell"), url: `${ATS}/schneebericht` },
 ];
 
 async function main() {
@@ -483,6 +484,8 @@ async function main() {
     }
     // Immer im Widget anzeigen (auch geschlossen und weiter entfernt)
     areas.forEach(a => { if ((AREAS.find(x => x.id === a.id) || {}).pinned) a.pinned = true; });
+    // Koordinaten für die Entfernung ab dem Standort im Widget
+    areas.forEach(a => { let def = AREAS.find(x => x.id === a.id); if (def) { a.lat = def.lat; a.lon = def.lon; } });
 
     // Leutkirch: Datum und Zahl der gespurten Loipen von der Stadt, wenn neuer als Loipen-Allgäu
     try {

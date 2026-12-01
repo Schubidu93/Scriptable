@@ -7,7 +7,8 @@
 // Antippen aktualisiert das Widget.
 
 const DATA_URL = "https://raw.githubusercontent.com/Schubidu93/Scriptable/main/data/langlauf.json";
-// Jedes Gebiet bringt seine Region und die Autostrecke (km) ab Rathaus Kißlegg bzw. Marienplatz mit
+// Jedes Gebiet bringt seine Region, Koordinaten und als Ersatz die Autostrecke (km) ab Rathaus Kißlegg bzw. Marienplatz mit;
+// angezeigt wird die Autostrecke ab dem aktuellen Standort
 const REGIONS = {
     allgaeu: { title: "Loipen Allgäu", lat: 47.7886, lon: 9.8809 },
     muenchen: { title: "Loipen München", lat: 48.1374, lon: 11.5755 },
@@ -55,10 +56,11 @@ function distanceKm(a, b) {
     return 12742 * Math.asin(Math.sqrt(h));
 }
 
-// Standort (grob, höchstens 10 s); ohne Freigabe/Empfang der zuletzt bekannte, sonst Kißlegg
+// Standort (auf ~100 m, höchstens 10 s); ohne Freigabe/Empfang der zuletzt bekannte, sonst Kißlegg
+let HERE = null;
 async function currentLocation() {
     try {
-        Location.setAccuracyToThreeKilometers();
+        Location.setAccuracyToHundredMeters();
         let loc = await Promise.race([Location.current(), new Promise((_, reject) => Timer.schedule(10000, false, () => reject(new Error("Zeitüberschreitung"))))]);
         let here = { lat: loc.latitude, lon: loc.longitude };
         fm.writeString(locationPath, JSON.stringify(here));
@@ -70,11 +72,54 @@ async function currentLocation() {
     }
 }
 
+// Autostrecke vom Standort zu jedem Gebiet: eine Abfrage beim OSRM-Routenplaner (OpenStreetMap) für alle Gebiete;
+// gemerkt, solange man sich weniger als 1 km bewegt. Ohne Netz: Luftlinie × 1,25; ohne Standort: feste Strecke
+// ab Kißlegg bzw. Marienplatz aus den Daten.
+const routePath = fm.joinPath(fm.cacheDirectory(), "langlauf-strecken.json");
+
+async function applyDistances(areas) {
+    let targets = areas.filter(a => a.lat && a.lon);
+    if (!HERE || !targets.length) return;
+    let cache = null;
+    try {
+        if (fm.fileExists(routePath)) cache = JSON.parse(fm.readString(routePath));
+    } catch (e) {}
+    let fresh = cache && distanceKm(cache, HERE) < 1 && targets.every(a => cache.km[a.id] !== undefined);
+    if (!fresh) {
+        try {
+            let coords = [HERE].concat(targets).map(p => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(";");
+            let req = new Request(`https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=distance`);
+            req.timeoutInterval = 8;
+            let json = await req.loadJSON();
+            if (json.code !== "Ok") throw new Error(json.code);
+            let km = {};
+            targets.forEach((a, i) => {
+                let d = json.distances[0][i + 1];
+                if (d !== null && d !== undefined) km[a.id] = d / 1000;
+            });
+            cache = { lat: HERE.lat, lon: HERE.lon, km };
+            fm.writeString(routePath, JSON.stringify(cache));
+            fresh = true;
+        } catch (e) {
+            console.log(`Routenplaner nicht erreichbar: ${e}`);
+        }
+    }
+    for (let a of targets) {
+        a.km = fresh && cache.km[a.id] !== undefined ? cache.km[a.id] : distanceKm(HERE, a) * 1.25;
+    }
+}
+
 async function chooseRegion() {
     let param = (args.widgetParameter || "").toLowerCase();
-    if (/m(ü|ue|u)nchen|muc/.test(param)) return "muenchen";
-    if (/allg(ä|ae|a)u|ki(ß|ss)legg/.test(param)) return "allgaeu";
-    let here = await currentLocation();
+    if (/m(ü|ue|u)nchen|muc/.test(param)) {
+        HERE = await currentLocation();
+        return "muenchen";
+    }
+    if (/allg(ä|ae|a)u|ki(ß|ss)legg/.test(param)) {
+        HERE = await currentLocation();
+        return "allgaeu";
+    }
+    let here = HERE = await currentLocation();
     if (!here) return "allgaeu";
     return distanceKm(here, REGIONS.muenchen) < distanceKm(here, REGIONS.allgaeu) ? "muenchen" : "allgaeu";
 }
@@ -309,6 +354,7 @@ async function createWidget() {
     let region = await chooseRegion();
     // Nur die Gebiete der Region (ältere Daten ohne Region gehören zum Allgäu)
     if (data) data.areas = data.areas.filter(a => (a.region || "allgaeu") === region);
+    if (data) await applyDistances(data.areas);
     let widget = new ListWidget();
     widget.url = URLScheme.forRunningScript();
     widget.refreshAfterDate = new Date(Date.now() + 60 * 60 * 1000);
