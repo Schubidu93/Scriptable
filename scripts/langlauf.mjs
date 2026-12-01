@@ -420,6 +420,7 @@ const AREAS = [
         url: "https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht" },
     { id: "wangen", region: "allgaeu", km: 20.9, name: "Wangen", load: () => loipenAllgaeu("Wangen"), url: "http://www.loipen-allgaeu.de/loipen.php?name=Wangen" },
     { id: "isny", region: "allgaeu", km: 22.5, name: "Isny", load: isny, fallback: () => loipenAllgaeu("Isny / Maierhoefen"),
+        fallbackUrl: `http://www.loipen-allgaeu.de/loipen.php?name=${encodeURIComponent("Isny / Maierhoefen")}`,
         url: "https://www.isny.de/freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html" },
     { id: "argenbuehl", region: "allgaeu", km: 18.6, name: "Argenbühl", load: () => loipenAllgaeu("Argenbuehl"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Argenbuehl" },
@@ -467,7 +468,8 @@ async function main() {
             // Primärquelle ausgefallen: Loipen-Allgäu als Ersatz
             if (area.fallback) {
                 try {
-                    entry = { id: area.id, region: area.region, km: area.km, name: area.name, url: area.url, ...(await area.fallback()), source: "Loipen-Allgäu" };
+                    entry = { id: area.id, region: area.region, km: area.km, name: area.name, url: area.url, ...(await area.fallback()), source: "Loipen-Allgäu",
+                        url: area.fallbackUrl || area.url };
                     areas.push(entry);
                     continue;
                 } catch (e2) {
@@ -506,6 +508,7 @@ async function main() {
         wb.groomed = vg.groomed;
         wb.note = "laut SC Vogt (Netz Vogt-Waldburg)";
         wb.source = "SC Vogt";
+        wb.url = vg.url;
     }
 
     // Wangen: Meldung der Berger Höhe (Niederwangen), wenn neuer als Loipen-Allgäu

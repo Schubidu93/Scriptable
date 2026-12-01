@@ -220,6 +220,8 @@ function addColumnTitles(widget, large) {
 function addAreaRow(widget, area, large) {
     let row = widget.addStack();
     row.centerAlignContent();
+    // Tippen auf eine Loipe öffnet die Seite ihrer Quelle (nur im mittleren und großen Widget möglich)
+    if (area.url) row.url = area.url;
     // Ampelpunkt als gezeichneter Kreis (8 pt) mit festem Abstand – ein flexibler Abstand kostet mindestens 8 pt
     // und hat das "●" halbiert
     let dot = row.addStack();
@@ -254,6 +256,7 @@ function addAreaRow(widget, area, large) {
     (area.noteLines || []).forEach(text => {
         widget.addSpacer(1);
         let line = widget.addStack();
+        if (area.url) line.url = area.url;
         line.addSpacer(COL.dot);
         addLabel(line, text, Font.regularSystemFont(10), WHITE, 0.6).minimumScaleFactor = 0.85;
         line.addSpacer();
