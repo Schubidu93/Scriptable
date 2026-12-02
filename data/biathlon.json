@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T18:15:56.938Z",
+ "generated": "2026-12-02T14:38:10.663Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
@@ -361,39 +361,39 @@
      "rank": 1,
      "name": "C. Wright",
      "nat": "USA",
-     "score": 90
+     "score": 165
     },
     {
      "rank": 2,
      "name": "J. Strelow",
      "nat": "GER",
-     "score": 75
+     "score": 125
     },
     {
      "rank": 3,
-     "name": "V. Sjåstad Christiansen",
-     "nat": "NOR",
-     "score": 65
+     "name": "É. Perrot",
+     "nat": "FRA",
+     "score": 120
     }
    ],
    "germans": [
     {
-     "rank": 6,
-     "name": "P. Horn",
+     "rank": 5,
+     "name": "P. Nawrath",
      "nat": "GER",
-     "score": 45
+     "score": 82
     },
     {
-     "rank": 12,
+     "rank": 7,
+     "name": "P. Horn",
+     "nat": "GER",
+     "score": 74
+    },
+    {
+     "rank": 21,
      "name": "F. Kaskel",
      "nat": "GER",
      "score": 29
-    },
-    {
-     "rank": 14,
-     "name": "P. Nawrath",
-     "nat": "GER",
-     "score": 27
     }
    ],
    "bestGermans": [
@@ -401,23 +401,23 @@
      "rank": 2,
      "name": "J. Strelow",
      "nat": "GER",
-     "score": 75
+     "score": 125
     },
     {
-     "rank": 6,
+     "rank": 5,
+     "name": "P. Nawrath",
+     "nat": "GER",
+     "score": 82
+    },
+    {
+     "rank": 7,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 45
-    },
-    {
-     "rank": 12,
-     "name": "F. Kaskel",
-     "nat": "GER",
-     "score": 29
+     "score": 74
     }
    ],
    "nations": [],
-   "count": 39
+   "count": 57
   },
   "women": {
    "top": [
@@ -425,63 +425,63 @@
      "rank": 1,
      "name": "E. Öberg",
      "nat": "SWE",
-     "score": 90
+     "score": 180
     },
     {
      "rank": 2,
-     "name": "S. Leinamo",
-     "nat": "FIN",
-     "score": 75
+     "name": "O. Michelon",
+     "nat": "FRA",
+     "score": 110
     },
     {
      "rank": 3,
-     "name": "J. Simon",
-     "nat": "FRA",
-     "score": 65
+     "name": "M. Johansen",
+     "nat": "NOR",
+     "score": 100
     }
    ],
    "germans": [
     {
-     "rank": 7,
+     "rank": 13,
      "name": "J. Tannheimer",
      "nat": "GER",
-     "score": 41
+     "score": 57
     },
     {
-     "rank": 13,
+     "rank": 25,
      "name": "V. Voigt",
      "nat": "GER",
-     "score": 28
+     "score": 30
     },
     {
-     "rank": 21,
-     "name": "M. Fichtner",
+     "rank": 26,
+     "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 20
+     "score": 28
     }
    ],
    "bestGermans": [
     {
-     "rank": 7,
+     "rank": 13,
      "name": "J. Tannheimer",
      "nat": "GER",
-     "score": 41
+     "score": 57
     },
     {
-     "rank": 13,
+     "rank": 25,
      "name": "V. Voigt",
      "nat": "GER",
-     "score": 28
+     "score": 30
     },
     {
-     "rank": 21,
-     "name": "M. Fichtner",
+     "rank": 26,
+     "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 20
+     "score": 28
     }
    ],
    "nations": [],
-   "count": 40
+   "count": 53
   }
  }
 }
