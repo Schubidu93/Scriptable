@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T05:22:39.264Z",
+  "generated": "2026-12-04T06:14:03.994Z",
   "areas": [
     {
       "id": "vogt",
@@ -51,7 +51,8 @@
       "status": "closed",
       "note": "alle Loipen geschlossen",
       "lat": 47.921,
-      "lon": 9.7543
+      "lon": 9.7543,
+      "stale": true
     },
     {
       "id": "leutkirch",
@@ -96,9 +97,9 @@
       "classic": 0,
       "skating": 0,
       "snow": null,
-      "updated": "2026-11-26",
+      "updated": null,
       "status": "closed",
-      "note": "Ein bisschen schneit es schon.",
+      "note": "alle Loipen geschlossen",
       "lat": 47.692,
       "lon": 10.0395
     },
@@ -325,7 +326,7 @@
       "classic": null,
       "skating": null,
       "snow": 3,
-      "updated": "2026-12-02T09:01",
+      "updated": "2026-12-03T08:28",
       "status": "closed",
       "note": "Loipen: nicht befahrbar",
       "lat": 47.7346,
@@ -390,8 +391,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 6,
-      "updated": "2026-11-30T12:31",
+      "snow": 4,
+      "updated": "2026-12-03T09:56",
       "status": "closed",
       "lat": 47.7295,
       "lon": 11.955
