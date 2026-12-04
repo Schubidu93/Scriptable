@@ -1,10 +1,57 @@
 {
- "generated": "2026-12-03T17:29:08.060Z",
+ "generated": "2026-12-04T18:20:12.307Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP02SMSP",
+     "name": "Sprint 10 km",
+     "start": "2026-12-04T13:15:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "E. Hedegart",
+       "nat": "NOR",
+       "time": "22:56,0"
+      },
+      {
+       "name": "P. Nawrath",
+       "nat": "GER",
+       "time": "+15,6"
+      },
+      {
+       "name": "É. Perrot",
+       "nat": "FRA",
+       "time": "+19,0"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 14,
+       "name": "P. Horn",
+       "nat": "GER",
+       "time": "+1:02,2"
+      },
+      {
+       "rank": 16,
+       "name": "J. Strelow",
+       "nat": "GER",
+       "time": "+1:03,4"
+      },
+      {
+       "rank": 37,
+       "name": "F. Kaskel",
+       "nat": "GER",
+       "time": "+1:35,3"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP01SMSP",
      "name": "Sprint 10 km",
@@ -98,61 +145,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2526SWRLCP09SMMS",
-     "name": "Massenstart 15 km",
-     "start": "2026-03-22T14:45:00.000Z",
-     "place": "Oslo",
-     "nat": "NOR",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "J. Botn",
-       "nat": "NOR",
-       "time": "37:15,6"
-      },
-      {
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+3,7"
-      },
-      {
-       "name": "É. Perrot",
-       "nat": "FRA",
-       "time": "+13,7"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 15,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+1:55,8"
-      },
-      {
-       "rank": 21,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+2:20,0"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-04-Sprint (10 km)",
-     "name": "Sprint 10 km",
-     "start": "2026-12-04T13:15:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-05-Verfolgung (12,5 km)",
      "name": "Verfolgung 12,5 km",
@@ -174,11 +169,68 @@
      "podium": [],
      "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
      "timed": true
+    },
+    {
+     "id": "2026-12-11-Sprint (10 km)",
+     "name": "Sprint 10 km",
+     "start": "2026-12-11T11:00:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   },
   "women": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP02SWSP",
+     "name": "Sprint 7,5 km",
+     "start": "2026-12-04T10:25:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "L. Vittozzi",
+       "nat": "ITA",
+       "time": "20:12,6"
+      },
+      {
+       "name": "M. Kirkeeide",
+       "nat": "NOR",
+       "time": "+2,4"
+      },
+      {
+       "name": "O. Michelon",
+       "nat": "FRA",
+       "time": "+15,0"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 5,
+       "name": "J. Hettich-Walz",
+       "nat": "GER",
+       "time": "+32,6"
+      },
+      {
+       "rank": 17,
+       "name": "A. Weidel",
+       "nat": "GER",
+       "time": "+1:10,3"
+      },
+      {
+       "rank": 30,
+       "name": "V. Voigt",
+       "nat": "GER",
+       "time": "+1:21,6"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP01SWSP",
      "name": "Sprint 7,5 km",
@@ -272,67 +324,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2526SWRLCP09SWMS",
-     "name": "Massenstart 12,5 km",
-     "start": "2026-03-22T12:45:00.000Z",
-     "place": "Oslo",
-     "nat": "NOR",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "L. Vittozzi",
-       "nat": "ITA",
-       "time": "34:58,9"
-      },
-      {
-       "name": "H. Öberg",
-       "nat": "SWE",
-       "time": "+4,2"
-      },
-      {
-       "name": "T. Voborníková",
-       "nat": "CZE",
-       "time": "+17,2"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 10,
-       "name": "J. Hettich-Walz",
-       "nat": "GER",
-       "time": "+50,0"
-      },
-      {
-       "rank": 12,
-       "name": "V. Voigt",
-       "nat": "GER",
-       "time": "+1:00,5"
-      },
-      {
-       "rank": 14,
-       "name": "J. Tannheimer",
-       "nat": "GER",
-       "time": "+1:12,0"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-04-Sprint (7,5 km)",
-     "name": "Sprint 7,5 km",
-     "start": "2026-12-04T10:25:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-05-Verfolgung (10 km)",
      "name": "Verfolgung 10 km",
@@ -354,6 +348,16 @@
      "podium": [],
      "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
      "timed": true
+    },
+    {
+     "id": "2026-12-10-Sprint (7,5 km)",
+     "name": "Sprint 7,5 km",
+     "start": "2026-12-10T11:00:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   }
