@@ -329,12 +329,24 @@ async function wikiFact(pos, used) {
 
 function parkrunFact() {
     if (!output.nearestParkrun) return null;
+    let day = new Date().getDay();
+    let where = `der ${output.nearestParkrun}, nur ${fmtKm(output.nearestDistanceKm)} km entfernt`;
+    let text, when;
+    if (day === 5) {
+        text = `🏃 Morgen ist Parkrun-Samstag! Der nächste ist ${where}. 🌳`;
+        when = "Morgen ist Samstag, also parkrun-Tag (Start meist um 9 Uhr).";
+    } else if (day === 6) {
+        text = `🏃 Heute ist Parkrun-Samstag! Der nächste ist ${where}. 🌳`;
+        when = "Heute ist Samstag, also parkrun-Tag (Start meist um 9 Uhr).";
+    } else {
+        text = `🏃 Für den nächsten Parkrun-Samstag: Der nächste Parkrun ist ${where}. 🌳`;
+        when = "parkrun ist jeden Samstag (Start meist um 9 Uhr).";
+    }
     return {
         key: null,
-        text: `🏃 Morgen ist Parkrun-Samstag! Der nächste ist der ${output.nearestParkrun}, ` +
-            `nur ${fmtKm(output.nearestDistanceKm)} km entfernt. 🌳`,
-        details: "Kategorie: parkrun. Morgen ist Samstag, also parkrun-Tag (Start meist um 9 Uhr). " +
-            `Nächster parkrun: ${output.nearestParkrun}, ${fmtKm(output.nearestDistanceKm)} km entfernt.`
+        text,
+        details: `Kategorie: parkrun. ${when} Nächster parkrun: ${output.nearestParkrun}, ` +
+            `${fmtKm(output.nearestDistanceKm)} km entfernt.`
     };
 }
 
@@ -390,7 +402,9 @@ async function dailyFact(pos) {
             output.dailyFactCategory = cat;
             break;
         }
+        if (!factErrors.some(x => x.startsWith(`${cat}:`))) factErrors.push(`${cat}: nichts gefunden`);
     }
+    if (factErrors.length) output.dailyFactErrors = factErrors.join(" | ");
     if (!fact) throw new Error(factErrors.join(" | ") || "nichts gefunden");
 
     output.dailyFact = (await polishWithClaude(fact.details, output.ort)) || fact.text;
