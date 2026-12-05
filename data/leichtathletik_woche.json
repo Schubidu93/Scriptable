@@ -1,13 +1,26 @@
 {
-  "generated": "2026-12-04T19:03:54.846Z",
+  "generated": "2026-12-05T02:26:50.242Z",
   "region": "Welt",
   "days": 7,
-  "from": "2026-11-27",
-  "to": "2026-12-04",
+  "from": "2026-11-28",
+  "to": "2026-12-05",
   "women": [
     {
-      "athlete": "https://worldathletics.org/athletes/kenya/caroline-kariba-14965231",
+      "athlete": "https://worldathletics.org/athletes/australia/charlotte-ehioghae-15073370",
       "rank": 1,
+      "mark": "22.53",
+      "wind": "+1.7",
+      "name": "Charlotte EHIOGHAE",
+      "nat": "AUS",
+      "venue": "WA Athletics Stadium, Perth (AUS)",
+      "date": "04 DEC 2026",
+      "score": 1182,
+      "event": "200 m",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7236336"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/kenya/caroline-kariba-14965231",
+      "rank": 2,
       "mark": "14:56.75",
       "wind": "",
       "name": "Caroline KARIBA",
@@ -16,11 +29,11 @@
       "date": "28 NOV 2026",
       "score": 1169,
       "event": "5000 m",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7248144"
+      "url": "https://worldathletics.org/athletes/kenya/caroline-kariba-14965231"
     },
     {
       "athlete": "https://worldathletics.org/athletes/kenya/lucy-chepoghon-chelele-15204373",
-      "rank": 2,
+      "rank": 3,
       "mark": "2:25:51",
       "wind": "",
       "name": "Lucy Chepoghon CHELELE",
@@ -33,7 +46,7 @@
     },
     {
       "athlete": "https://worldathletics.org/athletes/kenya/sarah-wanjiru-14957601",
-      "rank": 3,
+      "rank": 4,
       "mark": "15:04.29",
       "wind": "",
       "name": "Sarah WANJIRU",
@@ -42,11 +55,11 @@
       "date": "28 NOV 2026",
       "score": 1155,
       "event": "5000 m",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7248144"
+      "url": "https://worldathletics.org/athletes/kenya/sarah-wanjiru-14957601"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14767078",
-      "rank": 4,
+      "rank": 5,
       "mark": "15:12.50",
       "wind": "",
       "name": "Tabithanjeri KAMAU",
@@ -55,20 +68,7 @@
       "date": "28 NOV 2026",
       "score": 1139,
       "event": "5000 m",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7248144"
-    },
-    {
-      "athlete": "https://worldathletics.org/athletes/kenya/patience-jebet-kimutai-15322357",
-      "rank": 5,
-      "mark": "2:29:27",
-      "wind": "",
-      "name": "Patience Jebet KIMUTAI",
-      "nat": "KEN",
-      "venue": "Florence (ITA)",
-      "date": "29 NOV 2026",
-      "score": 1122,
-      "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7242236"
+      "url": "https://worldathletics.org/athletes/athlete=14767078"
     }
   ],
   "men": [
@@ -83,7 +83,7 @@
       "date": "28 NOV 2026",
       "score": 1239,
       "event": "60 m",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7247568"
+      "url": "https://worldathletics.org/athletes/athlete=14936222"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14697915",
@@ -109,7 +109,7 @@
       "date": "28 NOV 2026",
       "score": 1147,
       "event": "60 m",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7245534"
+      "url": "https://worldathletics.org/athletes/athlete=14820394"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14365377",
@@ -122,7 +122,7 @@
       "date": "28 NOV 2026",
       "score": 1144,
       "event": "Weitsprung",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7247568"
+      "url": "https://worldathletics.org/athletes/athlete=14365377"
     },
     {
       "athlete": "https://worldathletics.org/athletes/ethiopia/suyume-diriba-15188034",
