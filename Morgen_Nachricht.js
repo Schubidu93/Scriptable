@@ -1,7 +1,7 @@
 // Morgen-Nachricht – liefert der Kurzbefehle-Automation die Werte für die Guten-Morgen-Nachricht (Skriptname in Scriptable: "parkrun"):
 // letzter parkrun und Tage seitdem für bis zu mehrere parkrunner, der nächste parkrun zum Standort und ein täglicher Fakt.
-// Der Fakt ist freitags der nächste parkrun, sonst zufällig: markanter Berg, Brauerei, Burg/Schloss, See, Aussichtspunkt
-// oder etwas aus Wikipedia zu einem Ort in der Nähe. Ein Fakt kommt frühestens nach 30 Tagen wieder.
+// Der Fakt ist montags und donnerstags ein markanter Berg, freitags der nächste parkrun, sonst zufällig: Brauerei, Stadion,
+// Laufbahn, Sehenswürdigkeit, Burg/Schloss, See, Aussichtspunkt oder etwas aus Wikipedia zu einem Ort in der Nähe. Ein Fakt kommt frühestens nach 30 Tagen wieder.
 // Die parkrun-IDs werden beim ersten Start in der App abgefragt und nur in der Keychain dieses iPhones gespeichert
 // (nicht im Skript, nicht auf GitHub). Kein Menü zum Ändern, damit die Automation nie anhält.
 // Optional: Liegt in der Keychain ein Claude-API-Schlüssel unter "anthropic_key", formuliert Claude den Fakt jeden Tag neu.
@@ -21,9 +21,10 @@ const CLAUDE_KEY = "anthropic_key";
 const CLAUDE_MODEL = "claude-haiku-5-5";
 const EVENTS_URL = "https://images.parkrun.com/events.json";
 const EVENTS_CACHE_DAYS = 7;
-const FACT_RADIUS_KM = 30; // Umkreis für Berge, Brauereien, Burgen, Seen, Aussichtspunkte
+const FACT_RADIUS_KM = 30; // Umkreis in km (Berge 50, Stadien 60, siehe OSM_CATEGORIES)
 const REPEAT_AFTER_DAYS = 30; // ein Fakt darf frühestens nach so vielen Tagen wiederkommen
-// Zum Testen eine Kategorie erzwingen: "berg", "brauerei", "burg", "see", "aussicht", "geschichte" oder "parkrun"
+// Zum Testen eine Kategorie erzwingen: "berg", "brauerei", "stadion", "laufbahn", "sehenswuerdigkeit", "burg", "see",
+// "aussicht", "geschichte" oder "parkrun"
 const FORCE_CATEGORY = null;
 
 // Mehrere Overpass-Server: der Hauptserver ist oft überlastet
@@ -204,12 +205,17 @@ const eleOf = e => Math.round(parseFloat(e.tags.ele));
 
 const OSM_CATEGORIES = {
     berg: {
+        radiusKm: 50, // weiter, damit die Allgäuer Alpen mit drin sind
         query: `node(AROUND)[natural=peak][name][ele];`,
         filter: e => !isNaN(parseFloat(e.tags.ele)),
         sort: (a, b) => parseFloat(b.tags.ele) - parseFloat(a.tags.ele), // höchste zuerst = markanteste
+        pool: 12,
         texts: [
-            e => `⛰️ Markanter Berg in meiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km entfernt.`,
-            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.`
+            e => `⛰️ Markanter Berg in meiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🥾 Gipfel-Tipp: ${e.name} (${eleOf(e)} m), ${fmtKm(e.dist)} km von mir.` + climbText(e),
+            e => `⛰️ ${e.name} ragt ${eleOf(e)} m in den Himmel und liegt ${fmtKm(e.dist)} km von mir entfernt.` + climbText(e),
+            e => `🏔️ Berg des Tages: ${e.name}, ${eleOf(e)} m hoch, ${fmtKm(e.dist)} km von mir.` + compareText(e)
         ]
     },
     brauerei: {
@@ -220,12 +226,42 @@ const OSM_CATEGORIES = {
             e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt. Prost!`
         ]
     },
+    stadion: {
+        radiusKm: 60,
+        query: `nwr(AROUND)[leisure=stadium][name];`,
+        sort: byDist,
+        texts: [
+            e => `🏟️ Stadion-Check: Das nächste Stadion bei mir ist ${e.name}, ${fmtKm(e.dist)} km entfernt.` + capacityText(e),
+            e => `⚽ Lust auf Flutlicht? ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e)
+        ]
+    },
+    laufbahn: {
+        // Laufbahnen haben oft keinen Namen: dann der Name des Sportplatzes drumherum oder "eine Laufbahn"
+        query: `nwr(AROUND)[leisure=track][sport~"athletics|running"];`,
+        unnamedOk: true,
+        nameOf: e => e.tags.name || null,
+        sort: byDist,
+        pool: 3,
+        texts: [
+            e => `🏃 Intervalle gefällig? Die nächste Laufbahn bei mir ist ${e.name ? e.name + ", " : "nur "}${fmtKm(e.dist)} km entfernt.`,
+            e => `⏱️ Tartanbahn-Alarm: ${e.name ? e.name : "Eine 400-m-Bahn"} liegt ${fmtKm(e.dist)} km von mir entfernt.`
+        ]
+    },
+    sehenswuerdigkeit: {
+        query: `nwr(AROUND)[tourism=attraction][name];nwr(AROUND)[tourism=museum][name];nwr(AROUND)[historic=monastery][name];`,
+        sort: byDist,
+        pool: 8,
+        texts: [
+            e => `📸 Sehenswürdigkeit des Tages: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🗺️ Ausflugs-Tipp: ${e.name} ist nur ${fmtKm(e.dist)} km von mir entfernt.`
+        ]
+    },
     burg: {
         query: `nwr(AROUND)[historic=castle][name];`,
         sort: byDist,
         texts: [
             e => `🏰 Ritter-Alarm! ${e.name} liegt nur ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `🏰 Burgen- und Schlösser-Tipp: ${e.name}, ${fmtKm(e.dist)} km von hier.`
+            e => `🏰 Burgen- und Schlösser-Tipp: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     },
     see: {
@@ -246,8 +282,30 @@ const OSM_CATEGORIES = {
     }
 };
 
+// Höhenunterschied zu meinem Standort (Location liefert die Höhe meist mit)
+let myAltitude = null;
+function climbText(e) {
+    if (myAltitude == null) return "";
+    let diff = eleOf(e) - Math.round(myAltitude);
+    return diff > 50 ? ` Von hier wären das ${diff} Höhenmeter bergauf. 💪` : "";
+}
+
+// Vergleich mit bekannten Höhen
+function compareText(e) {
+    let ele = eleOf(e);
+    let zugspitze = 2962;
+    if (ele >= zugspitze) return ` Sogar höher als die Zugspitze! 🤯`;
+    let pct = Math.round(ele / zugspitze * 100);
+    return ` Das ist ${pct} % der Zugspitze. 🇩🇪`;
+}
+
+function capacityText(e) {
+    let cap = parseInt(e.tags.capacity, 10);
+    return cap > 0 ? ` Platz für ${cap.toLocaleString("de-DE")} Fans! 📣` : "";
+}
+
 const USEFUL_TAGS = ["name", "ele", "description", "brewery", "website", "start_date", "historic",
-    "castle_type", "heritage", "operator", "wikipedia"];
+    "castle_type", "heritage", "operator", "wikipedia", "capacity", "sport", "tourism", "club"];
 
 function usefulTags(tags) {
     let out = {};
@@ -274,33 +332,57 @@ async function overpass(query) {
     throw lastError || new Error("Overpass nicht erreichbar");
 }
 
+// Kurzer Wikipedia-Satz zu einem Ort mit wikipedia-Tag in OpenStreetMap (z. B. "de:Hochgrat")
+async function wikiSnippet(tag) {
+    if (!tag) return null;
+    let m = String(tag).match(/^de:(.+)$/);
+    if (!m) return null;
+    try {
+        let s = await getJSON(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(m[1].replace(/ /g, "_"))}`);
+        return s.extract && s.extract.length > 40 ? s.extract : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 async function osmFact(cat, pos, used) {
     let c = OSM_CATEGORIES[cat];
-    let around = `around:${FACT_RADIUS_KM * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
+    let radius = (c.radiusKm || FACT_RADIUS_KM) * 1000;
+    let around = `around:${radius},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
     let elements = await overpass(`[out:json][timeout:20];(${c.query.replace(/AROUND/g, around)});out center tags;`);
 
     let seen = new Set();
     let items = elements
-        .map(e => ({
-            name: e.tags && e.tags.name,
-            tags: e.tags || {},
-            lat: e.lat != null ? e.lat : (e.center && e.center.lat),
-            lon: e.lon != null ? e.lon : (e.center && e.center.lon)
-        }))
-        .filter(e => e.name && e.lat != null && !seen.has(e.name) && seen.add(e.name));
+        .map(e => {
+            let tags = e.tags || {};
+            let lat = e.lat != null ? e.lat : (e.center && e.center.lat);
+            let lon = e.lon != null ? e.lon : (e.center && e.center.lon);
+            let name = c.nameOf ? c.nameOf({ tags }) : tags.name;
+            // Ohne Namen: über die Lage eindeutig machen
+            let id = name || `${lat && lat.toFixed(3)},${lon && lon.toFixed(3)}`;
+            return { name, id, tags, lat, lon };
+        })
+        .filter(e => (e.name || c.unnamedOk) && e.lat != null && !seen.has(e.id) && seen.add(e.id));
     items.forEach(e => { e.dist = distanceKm(pos.latitude, pos.longitude, e.lat, e.lon); });
     if (c.filter) items = items.filter(c.filter);
     items.sort(c.sort);
 
-    let fresh = items.filter(e => !used.includes(`${cat}:${e.name}`));
-    let pool = (fresh.length ? fresh : items).slice(0, 5);
+    let fresh = items.filter(e => !used.includes(`${cat}:${e.id}`));
+    let pool = (fresh.length ? fresh : items).slice(0, c.pool || 5);
     if (!pool.length) return null;
     let e = randomItem(pool);
+
+    let text = randomItem(c.texts)(e);
+    let snippet = await wikiSnippet(e.tags.wikipedia);
+    if (snippet) text += ` ${shorten(snippet, 200)}`;
+
     return {
-        key: `${cat}:${e.name}`,
-        text: randomItem(c.texts)(e),
-        details: `Kategorie: ${cat}. Name: ${e.name}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
-            `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}`
+        key: `${cat}:${e.id}`,
+        text,
+        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
+            (myAltitude != null ? `Höhe des Absenders: ${Math.round(myAltitude)} m. ` : "") +
+            `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}` +
+            (snippet ? `\nWikipedia: ${shorten(snippet, 1000)}` : "")
     };
 }
 
@@ -309,7 +391,9 @@ async function osmFact(cat, pos, used) {
 async function wikiFact(pos, used) {
     let gs = await getJSON("https://de.wikipedia.org/w/api.php?action=query&list=geosearch&format=json" +
         `&gscoord=${pos.latitude}%7C${pos.longitude}&gsradius=10000&gslimit=50`);
-    let pages = ((gs.query && gs.query.geosearch) || []).filter(p => !/^Liste\b/.test(p.title));
+    // Verwaltungs- und Schutzgebiets-Artikel sind als Fakt eher trocken
+    let boring = /^Liste\b|Schutzgebiet|FFH|Vogelschutz|Natura 2000|Wasserschutz|Bahnhof|Haltepunkt|Bundesstraße|Landesstraße|Kreisstraße|Verwaltungsverband|Gemeindeverwaltungsverband|Wahlkreis|Postleitzahl/;
+    let pages = ((gs.query && gs.query.geosearch) || []).filter(p => !boring.test(p.title));
     let fresh = pages.filter(p => !used.includes(`geschichte:${p.title}`));
     for (let p of shuffle(fresh.length ? fresh : pages).slice(0, 3)) {
         let s = await getJSON(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.title.replace(/ /g, "_"))}`);
@@ -381,14 +465,14 @@ async function dailyFact(pos) {
     let history = loadHistory();
     let used = history.map(x => x.key);
 
+    // Wochenplan: Mo + Do Berg, Fr parkrun (morgen ist Samstag), sonst zufällig aus den übrigen Kategorien
+    let day = new Date().getDay();
+    let others = ["brauerei", "stadion", "laufbahn", "sehenswuerdigkeit", "sehenswuerdigkeit", "burg", "see", "aussicht", "geschichte"];
     let tries;
     if (FORCE_CATEGORY) tries = [FORCE_CATEGORY, "parkrun"];
-    else if (new Date().getDay() === 5) tries = ["parkrun", "geschichte"];
-    else {
-        // "geschichte" doppelt, damit es etwas häufiger drankommt; höchstens 3 Versuche, dann parkrun als Reserve
-        let order = [...new Set(shuffle(["berg", "brauerei", "burg", "see", "aussicht", "geschichte", "geschichte"]))];
-        tries = order.slice(0, 3).concat(["parkrun"]);
-    }
+    else if (day === 5) tries = ["parkrun", "berg"];
+    else if (day === 1 || day === 4) tries = ["berg"].concat([...new Set(shuffle(others))].slice(0, 2), ["parkrun"]);
+    else tries = [...new Set(shuffle(others))].slice(0, 3).concat(["berg", "parkrun"]);
 
     let fact = null;
     let factErrors = [];
@@ -449,6 +533,7 @@ async function main() {
     let pos = null;
     try {
         pos = await position();
+        if (typeof pos.altitude === "number" && pos.altitude > -100) myAltitude = pos.altitude;
         try {
             let geo = await Location.reverseGeocode(pos.latitude, pos.longitude, "de_DE");
             if (geo && geo[0]) output.ort = geo[0].locality || geo[0].subAdministrativeArea || null;
