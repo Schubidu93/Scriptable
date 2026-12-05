@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T18:20:12.307Z",
+ "generated": "2026-12-05T09:45:17.812Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
@@ -371,63 +371,63 @@
      "rank": 1,
      "name": "C. Wright",
      "nat": "USA",
-     "score": 165
+     "score": 215
     },
     {
      "rank": 2,
-     "name": "J. Strelow",
-     "nat": "GER",
-     "score": 125
+     "name": "É. Perrot",
+     "nat": "FRA",
+     "score": 185
     },
     {
      "rank": 3,
-     "name": "É. Perrot",
-     "nat": "FRA",
-     "score": 120
+     "name": "P. Nawrath",
+     "nat": "GER",
+     "score": 157
     }
    ],
    "germans": [
     {
-     "rank": 5,
-     "name": "P. Nawrath",
+     "rank": 4,
+     "name": "J. Strelow",
      "nat": "GER",
-     "score": 82
+     "score": 150
     },
     {
-     "rank": 7,
+     "rank": 8,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 74
+     "score": 101
     },
     {
-     "rank": 21,
+     "rank": 28,
      "name": "F. Kaskel",
      "nat": "GER",
-     "score": 29
+     "score": 33
     }
    ],
    "bestGermans": [
     {
-     "rank": 2,
-     "name": "J. Strelow",
-     "nat": "GER",
-     "score": 125
-    },
-    {
-     "rank": 5,
+     "rank": 3,
      "name": "P. Nawrath",
      "nat": "GER",
-     "score": 82
+     "score": 157
     },
     {
-     "rank": 7,
+     "rank": 4,
+     "name": "J. Strelow",
+     "nat": "GER",
+     "score": 150
+    },
+    {
+     "rank": 8,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 74
+     "score": 101
     }
    ],
    "nations": [],
-   "count": 57
+   "count": 65
   },
   "women": {
    "top": [
@@ -441,57 +441,57 @@
      "rank": 2,
      "name": "O. Michelon",
      "nat": "FRA",
-     "score": 110
+     "score": 175
     },
     {
      "rank": 3,
-     "name": "M. Johansen",
-     "nat": "NOR",
-     "score": 100
+     "name": "L. Vittozzi",
+     "nat": "ITA",
+     "score": 154
     }
    ],
    "germans": [
     {
      "rank": 13,
-     "name": "J. Tannheimer",
+     "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 57
+     "score": 78
     },
     {
-     "rank": 25,
-     "name": "V. Voigt",
+     "rank": 19,
+     "name": "J. Tannheimer",
      "nat": "GER",
-     "score": 30
+     "score": 60
     },
     {
      "rank": 26,
-     "name": "J. Hettich-Walz",
+     "name": "V. Voigt",
      "nat": "GER",
-     "score": 28
+     "score": 41
     }
    ],
    "bestGermans": [
     {
      "rank": 13,
-     "name": "J. Tannheimer",
+     "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 57
+     "score": 78
     },
     {
-     "rank": 25,
-     "name": "V. Voigt",
+     "rank": 19,
+     "name": "J. Tannheimer",
      "nat": "GER",
-     "score": 30
+     "score": 60
     },
     {
      "rank": 26,
-     "name": "J. Hettich-Walz",
+     "name": "V. Voigt",
      "nat": "GER",
-     "score": 28
+     "score": 41
     }
    ],
    "nations": [],
-   "count": 53
+   "count": 64
   }
  }
 }
