@@ -1,0 +1,478 @@
+// Morgen-Nachricht – liefert der Kurzbefehle-Automation die Werte für die Guten-Morgen-Nachricht (Skriptname in Scriptable: "parkrun"):
+// letzter parkrun und Tage seitdem für bis zu mehrere parkrunner, der nächste parkrun zum Standort und ein täglicher Fakt.
+// Der Fakt ist freitags der nächste parkrun, sonst zufällig: markanter Berg, Brauerei, Burg/Schloss, See, Aussichtspunkt
+// oder etwas aus Wikipedia zu einem Ort in der Nähe. Ein Fakt kommt frühestens nach 30 Tagen wieder.
+// Die parkrun-IDs werden beim ersten Start in der App abgefragt und nur in der Keychain dieses iPhones gespeichert
+// (nicht im Skript, nicht auf GitHub). Ändern: Skript in Scriptable starten → "parkrun-IDs ändern".
+// Optional: Liegt in der Keychain ein Claude-API-Schlüssel unter "anthropic_key", formuliert Claude den Fakt jeden Tag neu.
+// Quellen: parkrun (Ergebnisseiten, images.parkrun.com/events.json), OpenStreetMap (Overpass-API), Wikipedia.
+//
+// Ausgabe an Kurzbefehle (Wörterbuch):
+//   lastParkrun, daysSince          – erster parkrunner
+//   lastParkrun2, daysSince2, ...   – weitere parkrunner (2, 3, ...)
+//   ort, nearestParkrun, nearestDistanceKm, nearestUrl
+//   dailyFact (fertiger Satz), dailyFactCategory
+//   error (nur wenn etwas schiefging)
+
+// ---------- Einstellungen ----------
+
+const IDS_KEY = "morgen_parkrun_ids";
+const CLAUDE_KEY = "anthropic_key";
+const CLAUDE_MODEL = "claude-haiku-5-5";
+const EVENTS_URL = "https://images.parkrun.com/events.json";
+const EVENTS_CACHE_DAYS = 7;
+const FACT_RADIUS_KM = 30; // Umkreis für Berge, Brauereien, Burgen, Seen, Aussichtspunkte
+const REPEAT_AFTER_DAYS = 30; // ein Fakt darf frühestens nach so vielen Tagen wiederkommen
+// Zum Testen eine Kategorie erzwingen: "berg", "brauerei", "burg", "see", "aussicht", "geschichte" oder "parkrun"
+const FORCE_CATEGORY = null;
+
+// Mehrere Overpass-Server: der Hauptserver ist oft überlastet
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"];
+const UA = "Scriptable-Morgen-Nachricht";
+const DAY = 86400000;
+
+const fm = FileManager.local();
+const eventsPath = fm.joinPath(fm.cacheDirectory(), "morgen-parkrun-events.json");
+const historyPath = fm.joinPath(fm.documentsDirectory(), "morgen-fakten-verlauf.json");
+
+const output = {};
+const errors = [];
+
+// ---------- Hilfsfunktionen ----------
+
+const sleep = ms => new Promise(resolve => Timer.schedule(ms, false, resolve));
+const pad = n => String(n).padStart(2, "0");
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtKm = km => String(Math.round(km * 10) / 10).replace(".", ",");
+const randomItem = arr => arr[Math.floor(Math.random() * arr.length)];
+
+function shuffle(arr) {
+    let a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function todayLocal() {
+    let now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function shorten(text, max) {
+    if (text.length <= max) return text;
+    let cut = text.lastIndexOf(". ", max);
+    return cut > 80 ? text.slice(0, cut + 1) : text.slice(0, max) + "…";
+}
+
+function distanceKm(lat1, lon1, lat2, lon2) {
+    let toRad = x => x * Math.PI / 180;
+    let dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+    let a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function getJSON(url) {
+    let req = new Request(url);
+    req.headers = { "User-Agent": UA };
+    req.timeoutInterval = 20;
+    return await req.loadJSON();
+}
+
+// Seite in einem unsichtbaren Browser öffnen (parkrun blockt einfache Abrufe mit einer Bot-Prüfung)
+async function loadViaWebView(url, isReady) {
+    let wv = new WebView();
+    await wv.loadURL(url);
+    let text = "";
+    for (let i = 0; i < 15; i++) {
+        try {
+            text = await wv.evaluateJavaScript("document.body ? document.body.innerText : ''");
+        } catch (e) {
+            text = "";
+        }
+        if (isReady(text)) break;
+        await sleep(1000);
+    }
+    return text;
+}
+
+// ---------- parkrun-IDs (nur Keychain) ----------
+
+function parkrunIds() {
+    if (!Keychain.contains(IDS_KEY)) return [];
+    return Keychain.get(IDS_KEY).split(",").map(s => s.trim()).filter(Boolean);
+}
+
+async function askIds() {
+    let alert = new Alert();
+    alert.title = "parkrun-IDs";
+    alert.message = "Nummern vom parkrun-Barcode, mit Komma getrennt (z. B. A1234567, A7654321). " +
+        "Die erste gehört zu daysSince, die zweite zu daysSince2 usw. Sie werden nur in der Keychain dieses iPhones gespeichert.";
+    alert.addTextField("A1234567, A7654321", parkrunIds().map(id => `A${id}`).join(", "));
+    alert.addAction("Speichern");
+    alert.addCancelAction("Abbrechen");
+    if ((await alert.present()) !== 0) return;
+    let ids = alert.textFieldValue(0).split(/[,;\s]+/).map(s => s.replace(/^a/i, "").replace(/\D/g, "")).filter(Boolean);
+    if (ids.length) Keychain.set(IDS_KEY, ids.join(","));
+}
+
+// ---------- Letzter parkrun ----------
+
+async function lastParkrun(id) {
+    let url = `https://www.parkrun.com.de/parkrunner/${id}/all/`;
+    let text = await loadViaWebView(url, t => /\d{2}[\/.]\d{2}[\/.]\d{4}/.test(t));
+    let matches = [...text.matchAll(/\b(\d{2})[\/.](\d{2})[\/.](\d{4})\b/g)];
+    if (!matches.length) throw new Error("keine Daten auf der Ergebnisseite");
+    let today = todayLocal();
+    let last = matches
+        .map(m => new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])))
+        .filter(d => d <= today)
+        .sort((a, b) => b - a)[0];
+    return { lastParkrun: isoDate(last), daysSince: Math.round((today - last) / DAY) };
+}
+
+// ---------- Standort und nächster parkrun ----------
+
+async function position() {
+    // Optional: Kurzbefehle kann "Breite,Länge" als Text übergeben
+    let input = (args.plainTexts && args.plainTexts[0]) || args.shortcutParameter;
+    if (typeof input === "string") {
+        let m = input.match(/(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)/);
+        if (m) return { latitude: Number(m[1]), longitude: Number(m[2]) };
+    }
+    Location.setAccuracyToHundredMeters();
+    return await Location.current();
+}
+
+async function parkrunEvents() {
+    if (fm.fileExists(eventsPath) && Date.now() - fm.modificationDate(eventsPath) < EVENTS_CACHE_DAYS * DAY) {
+        return JSON.parse(fm.readString(eventsPath));
+    }
+    let json;
+    try {
+        json = await new Request(EVENTS_URL).loadJSON();
+    } catch (e) {
+        let text = await loadViaWebView(EVENTS_URL, t => t.trim().startsWith("{") && t.trim().endsWith("}"));
+        json = JSON.parse(text);
+    }
+    fm.writeString(eventsPath, JSON.stringify(json));
+    return json;
+}
+
+async function nearestParkrun(pos) {
+    let data = await parkrunEvents();
+    let best = null;
+    for (let f of data.events.features) {
+        if (f.properties.seriesid !== 1) continue; // nur 5 km, keine junior parkruns
+        let [lon, lat] = f.geometry.coordinates;
+        let d = distanceKm(pos.latitude, pos.longitude, lat, lon);
+        if (!best || d < best.d) best = { f, d };
+    }
+    let p = best.f.properties;
+    let country = data.countries && data.countries[String(p.countrycode)];
+    return {
+        name: p.EventLongName || p.EventShortName || p.eventname,
+        km: Math.round(best.d * 10) / 10,
+        url: country && country.url ? `https://${country.url}/${p.eventname}/` : null
+    };
+}
+
+// ---------- Täglicher Fakt: Verlauf ----------
+
+// Liste von { key, date }; Einträge älter als REPEAT_AFTER_DAYS fallen weg
+function loadHistory() {
+    let history = [];
+    try {
+        if (fm.fileExists(historyPath)) history = JSON.parse(fm.readString(historyPath));
+    } catch (e) {
+        history = [];
+    }
+    let minDate = Date.now() - REPEAT_AFTER_DAYS * DAY;
+    return history.filter(x => x && x.key && x.date >= minDate);
+}
+
+function saveHistory(history) {
+    fm.writeString(historyPath, JSON.stringify(history));
+}
+
+// ---------- Täglicher Fakt: OpenStreetMap ----------
+
+const byDist = (a, b) => a.dist - b.dist;
+const eleOf = e => Math.round(parseFloat(e.tags.ele));
+
+const OSM_CATEGORIES = {
+    berg: {
+        query: `node(AROUND)[natural=peak][name][ele];`,
+        filter: e => !isNaN(parseFloat(e.tags.ele)),
+        sort: (a, b) => parseFloat(b.tags.ele) - parseFloat(a.tags.ele), // höchste zuerst = markanteste
+        texts: [
+            e => `⛰️ Markanter Berg in deiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km entfernt.`,
+            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von dir entfernt.`
+        ]
+    },
+    brauerei: {
+        query: `nwr(AROUND)[craft=brewery][name];nwr(AROUND)[microbrewery=yes][name];nwr(AROUND)[industrial=brewery][name];`,
+        sort: byDist,
+        texts: [
+            e => `🍺 Nach dem Laufen ein Bier? Die nächste Brauerei ist ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
+            e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von dir entfernt. Prost!`
+        ]
+    },
+    burg: {
+        query: `nwr(AROUND)[historic=castle][name];`,
+        sort: byDist,
+        texts: [
+            e => `🏰 Ritter-Alarm! ${e.name} liegt nur ${fmtKm(e.dist)} km von dir entfernt.`,
+            e => `🏰 Burgen- und Schlösser-Tipp: ${e.name}, ${fmtKm(e.dist)} km von hier.`
+        ]
+    },
+    see: {
+        query: `nwr(AROUND)[natural=water][water=lake][name];`,
+        sort: byDist,
+        texts: [
+            e => `🏞️ Seen-Tipp für eine schöne Runde: ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
+            e => `💧 Wasser in Sicht: ${e.name} liegt ${fmtKm(e.dist)} km von dir entfernt.`
+        ]
+    },
+    aussicht: {
+        query: `node(AROUND)[tourism=viewpoint][name];`,
+        sort: byDist,
+        texts: [
+            e => `👀 Aussichts-Tipp: ${e.name}, ${fmtKm(e.dist)} km von dir entfernt.`,
+            e => `🌄 Für den Weitblick: ${e.name} ist nur ${fmtKm(e.dist)} km entfernt.`
+        ]
+    }
+};
+
+const USEFUL_TAGS = ["name", "ele", "description", "brewery", "website", "start_date", "historic",
+    "castle_type", "heritage", "operator", "wikipedia"];
+
+function usefulTags(tags) {
+    let out = {};
+    for (let k of USEFUL_TAGS) if (tags[k]) out[k] = tags[k];
+    return out;
+}
+
+async function overpass(query) {
+    let lastError;
+    for (let endpoint of OVERPASS) {
+        try {
+            let req = new Request(endpoint);
+            req.method = "POST";
+            req.timeoutInterval = 20;
+            req.headers = { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA };
+            req.body = `data=${encodeURIComponent(query)}`;
+            let json = await req.loadJSON();
+            if (json && Array.isArray(json.elements)) return json.elements;
+            lastError = new Error(json && json.remark ? json.remark : "leere Antwort");
+        } catch (e) {
+            lastError = e;
+        }
+    }
+    throw lastError || new Error("Overpass nicht erreichbar");
+}
+
+async function osmFact(cat, pos, used) {
+    let c = OSM_CATEGORIES[cat];
+    let around = `around:${FACT_RADIUS_KM * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
+    let elements = await overpass(`[out:json][timeout:20];(${c.query.replace(/AROUND/g, around)});out center tags;`);
+
+    let seen = new Set();
+    let items = elements
+        .map(e => ({
+            name: e.tags && e.tags.name,
+            tags: e.tags || {},
+            lat: e.lat != null ? e.lat : (e.center && e.center.lat),
+            lon: e.lon != null ? e.lon : (e.center && e.center.lon)
+        }))
+        .filter(e => e.name && e.lat != null && !seen.has(e.name) && seen.add(e.name));
+    items.forEach(e => { e.dist = distanceKm(pos.latitude, pos.longitude, e.lat, e.lon); });
+    if (c.filter) items = items.filter(c.filter);
+    items.sort(c.sort);
+
+    let fresh = items.filter(e => !used.includes(`${cat}:${e.name}`));
+    let pool = (fresh.length ? fresh : items).slice(0, 5);
+    if (!pool.length) return null;
+    let e = randomItem(pool);
+    return {
+        key: `${cat}:${e.name}`,
+        text: randomItem(c.texts)(e),
+        details: `Kategorie: ${cat}. Name: ${e.name}. Entfernung: ${fmtKm(e.dist)} km. ` +
+            `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}`
+    };
+}
+
+// ---------- Täglicher Fakt: Wikipedia ----------
+
+async function wikiFact(pos, used) {
+    let gs = await getJSON("https://de.wikipedia.org/w/api.php?action=query&list=geosearch&format=json" +
+        `&gscoord=${pos.latitude}%7C${pos.longitude}&gsradius=10000&gslimit=50`);
+    let pages = ((gs.query && gs.query.geosearch) || []).filter(p => !/^Liste\b/.test(p.title));
+    let fresh = pages.filter(p => !used.includes(`geschichte:${p.title}`));
+    for (let p of shuffle(fresh.length ? fresh : pages).slice(0, 3)) {
+        let s = await getJSON(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.title.replace(/ /g, "_"))}`);
+        if (s.extract && s.extract.length > 60) {
+            return {
+                key: `geschichte:${p.title}`,
+                text: `📜 Wusstest du schon? ${shorten(s.extract, 260)}`,
+                details: `Kategorie: Geschichte/Wissenswertes. Wikipedia-Artikel „${p.title}“ ` +
+                    `(${fmtKm(p.dist / 1000)} km entfernt): ${shorten(s.extract, 1200)}`
+            };
+        }
+    }
+    return null;
+}
+
+// ---------- Täglicher Fakt: parkrun (freitags) ----------
+
+function parkrunFact() {
+    if (!output.nearestParkrun) return null;
+    return {
+        key: null,
+        text: `🏃 Morgen ist Parkrun-Samstag! Der nächste ist der ${output.nearestParkrun}, ` +
+            `nur ${fmtKm(output.nearestDistanceKm)} km entfernt. 🌳`,
+        details: "Kategorie: parkrun. Morgen ist Samstag, also parkrun-Tag (Start meist um 9 Uhr). " +
+            `Nächster parkrun: ${output.nearestParkrun}, ${fmtKm(output.nearestDistanceKm)} km entfernt.`
+    };
+}
+
+// ---------- Täglicher Fakt: von Claude formulieren lassen (optional) ----------
+
+async function polishWithClaude(details, ort) {
+    if (!Keychain.contains(CLAUDE_KEY)) return null;
+    try {
+        let prompt = "Schreib für eine Guten-Morgen-Nachricht einen kurzen, lockeren Fun Fact auf Deutsch. " +
+            `Ich bin gerade in ${ort || "der Gegend"}. Höchstens 2 Sätze, ein passendes Emoji am Anfang, ` +
+            "keine Anrede, keine Anführungszeichen. Verwende nur die folgenden Infos und erfinde nichts dazu:\n\n" + details;
+        let req = new Request("https://api.anthropic.com/v1/messages");
+        req.method = "POST";
+        req.timeoutInterval = 25;
+        req.headers = {
+            "x-api-key": Keychain.get(CLAUDE_KEY),
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json"
+        };
+        req.body = JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 200, messages: [{ role: "user", content: prompt }] });
+        let res = await req.loadJSON();
+        let text = res.content && res.content[0] && res.content[0].text;
+        return text ? text.trim() : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+async function dailyFact(pos) {
+    let history = loadHistory();
+    let used = history.map(x => x.key);
+
+    let tries;
+    if (FORCE_CATEGORY) tries = [FORCE_CATEGORY, "parkrun"];
+    else if (new Date().getDay() === 5) tries = ["parkrun", "geschichte"];
+    else {
+        // "geschichte" doppelt, damit es etwas häufiger drankommt; höchstens 3 Versuche, dann parkrun als Reserve
+        let order = [...new Set(shuffle(["berg", "brauerei", "burg", "see", "aussicht", "geschichte", "geschichte"]))];
+        tries = order.slice(0, 3).concat(["parkrun"]);
+    }
+
+    let fact = null;
+    let factErrors = [];
+    for (let cat of tries) {
+        try {
+            if (cat === "parkrun") fact = parkrunFact();
+            else if (cat === "geschichte") fact = await wikiFact(pos, used);
+            else fact = await osmFact(cat, pos, used);
+        } catch (e) {
+            factErrors.push(`${cat}: ${e}`);
+        }
+        if (fact) {
+            output.dailyFactCategory = cat;
+            break;
+        }
+    }
+    if (!fact) throw new Error(factErrors.join(" | ") || "nichts gefunden");
+
+    output.dailyFact = (await polishWithClaude(fact.details, output.ort)) || fact.text;
+    if (fact.key) {
+        history.push({ key: fact.key, date: Date.now() });
+        saveHistory(history);
+    }
+}
+
+// ---------- Ablauf ----------
+
+async function main() {
+    // Direkt in der App (nicht über Kurzbefehle): beim ersten Start IDs abfragen, sonst Ändern anbieten
+    if (config.runsInApp && !config.runsWithSiri) {
+        if (!parkrunIds().length) {
+            await askIds();
+        } else {
+            let alert = new Alert();
+            alert.title = "Morgen-Nachricht";
+            alert.addAction("Testen");
+            alert.addAction("parkrun-IDs ändern");
+            if ((await alert.presentSheet()) === 1) await askIds();
+        }
+    }
+
+    // 1. Letzter parkrun je parkrunner
+    let ids = parkrunIds();
+    if (!ids.length) errors.push("Keine parkrun-IDs gespeichert: Skript einmal in Scriptable starten");
+    for (let i = 0; i < ids.length; i++) {
+        let suffix = i === 0 ? "" : String(i + 1);
+        output[`lastParkrun${suffix}`] = null;
+        output[`daysSince${suffix}`] = null;
+        try {
+            let res = await lastParkrun(ids[i]);
+            output[`lastParkrun${suffix}`] = res.lastParkrun;
+            output[`daysSince${suffix}`] = res.daysSince;
+        } catch (e) {
+            errors.push(`Ergebnisse ${ids[i]}: ${e}`);
+        }
+    }
+
+    // 2. Standort, Ort und nächster parkrun
+    output.ort = null;
+    output.nearestParkrun = null;
+    output.nearestDistanceKm = null;
+    output.nearestUrl = null;
+    output.dailyFact = null;
+    output.dailyFactCategory = null;
+    let pos = null;
+    try {
+        pos = await position();
+        try {
+            let geo = await Location.reverseGeocode(pos.latitude, pos.longitude, "de_DE");
+            if (geo && geo[0]) output.ort = geo[0].locality || geo[0].subAdministrativeArea || null;
+        } catch (e) {
+            // Ort ist optional
+        }
+        let near = await nearestParkrun(pos);
+        output.nearestParkrun = near.name;
+        output.nearestDistanceKm = near.km;
+        output.nearestUrl = near.url;
+    } catch (e) {
+        errors.push(`Standort/parkrun: ${e}`);
+    }
+
+    // 3. Täglicher Fakt
+    if (pos) {
+        try {
+            await dailyFact(pos);
+        } catch (e) {
+            errors.push(`Tagesfakt: ${e}`);
+        }
+    }
+
+    if (errors.length) output.error = errors.join(" | ");
+    console.log(JSON.stringify(output, null, 2));
+    Script.setShortcutOutput(output);
+    Script.complete();
+}
+
+main().catch(e => {
+    console.error(e);
+    Script.setShortcutOutput({ error: String(e) });
+    Script.complete();
+});

@@ -26,6 +26,8 @@ const SCRIPTS = [
     { name: "Bahn", file: "Bahn.js", glyph: "train", color: "red" },
     { name: "Gipfel", file: "Gipfel.js", glyph: "mountain", color: "green" },
     { name: "Parkrun nah", file: "Parkrun_nah.js", glyph: "running", color: "purple" },
+    // Morgen-Nachricht für die Kurzbefehle-Automation (heißt in Scriptable "parkrun", weil der Kurzbefehl es so aufruft)
+    { name: "parkrun", file: "Morgen_Nachricht.js", glyph: "sun", color: "orange" },
     { name: "ClubElo", file: "ClubElo.js", glyph: "chart-line", color: "deep-gray" },
     { name: "Bayern Bundesliga", file: "Fussball.js", params: { LIGA: "bundesliga" }, glyph: "futbol", color: "red" },
     { name: "Bayern CL", file: "Fussball.js", params: { LIGA: "cl" }, glyph: "futbol", color: "deep-blue" },
