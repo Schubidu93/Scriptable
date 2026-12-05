@@ -208,23 +208,23 @@ const OSM_CATEGORIES = {
         filter: e => !isNaN(parseFloat(e.tags.ele)),
         sort: (a, b) => parseFloat(b.tags.ele) - parseFloat(a.tags.ele), // höchste zuerst = markanteste
         texts: [
-            e => `⛰️ Markanter Berg in deiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km entfernt.`,
-            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von dir entfernt.`
+            e => `⛰️ Markanter Berg in meiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km entfernt.`,
+            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     },
     brauerei: {
         query: `nwr(AROUND)[craft=brewery][name];nwr(AROUND)[microbrewery=yes][name];nwr(AROUND)[industrial=brewery][name];`,
         sort: byDist,
         texts: [
-            e => `🍺 Nach dem Laufen ein Bier? Die nächste Brauerei ist ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
-            e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von dir entfernt. Prost!`
+            e => `🍺 Nach dem Laufen ein Bier? Die nächste Brauerei bei mir ist ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
+            e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt. Prost!`
         ]
     },
     burg: {
         query: `nwr(AROUND)[historic=castle][name];`,
         sort: byDist,
         texts: [
-            e => `🏰 Ritter-Alarm! ${e.name} liegt nur ${fmtKm(e.dist)} km von dir entfernt.`,
+            e => `🏰 Ritter-Alarm! ${e.name} liegt nur ${fmtKm(e.dist)} km von mir entfernt.`,
             e => `🏰 Burgen- und Schlösser-Tipp: ${e.name}, ${fmtKm(e.dist)} km von hier.`
         ]
     },
@@ -232,16 +232,16 @@ const OSM_CATEGORIES = {
         query: `nwr(AROUND)[natural=water][water=lake][name];`,
         sort: byDist,
         texts: [
-            e => `🏞️ Seen-Tipp für eine schöne Runde: ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
-            e => `💧 Wasser in Sicht: ${e.name} liegt ${fmtKm(e.dist)} km von dir entfernt.`
+            e => `🏞️ Seen-Tipp für eine schöne Runde: ${e.name}, nur ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `💧 Wasser in Sicht: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     },
     aussicht: {
         query: `node(AROUND)[tourism=viewpoint][name];`,
         sort: byDist,
         texts: [
-            e => `👀 Aussichts-Tipp: ${e.name}, ${fmtKm(e.dist)} km von dir entfernt.`,
-            e => `🌄 Für den Weitblick: ${e.name} ist nur ${fmtKm(e.dist)} km entfernt.`
+            e => `👀 Aussichts-Tipp: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🌄 Für den Weitblick: ${e.name} ist nur ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     }
 };
@@ -299,7 +299,7 @@ async function osmFact(cat, pos, used) {
     return {
         key: `${cat}:${e.name}`,
         text: randomItem(c.texts)(e),
-        details: `Kategorie: ${cat}. Name: ${e.name}. Entfernung: ${fmtKm(e.dist)} km. ` +
+        details: `Kategorie: ${cat}. Name: ${e.name}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
             `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}`
     };
 }
@@ -330,7 +330,7 @@ async function wikiFact(pos, used) {
 function parkrunFact() {
     if (!output.nearestParkrun) return null;
     let day = new Date().getDay();
-    let where = `der ${output.nearestParkrun}, nur ${fmtKm(output.nearestDistanceKm)} km entfernt`;
+    let where = `der ${output.nearestParkrun}, nur ${fmtKm(output.nearestDistanceKm)} km von mir entfernt`;
     let text, when;
     if (day === 5) {
         text = `🏃 Morgen ist Parkrun-Samstag! Der nächste ist ${where}. 🌳`;
@@ -355,8 +355,10 @@ function parkrunFact() {
 async function polishWithClaude(details, ort) {
     if (!Keychain.contains(CLAUDE_KEY)) return null;
     try {
-        let prompt = "Schreib für eine Guten-Morgen-Nachricht einen kurzen, lockeren Fun Fact auf Deutsch. " +
-            `Ich bin gerade in ${ort || "der Gegend"}. Höchstens 2 Sätze, ein passendes Emoji am Anfang, ` +
+        let prompt = "Schreib für eine Guten-Morgen-Nachricht, die ich an einen Freund schicke, einen kurzen, lockeren Fun Fact auf Deutsch. " +
+            `Ich (der Absender) bin gerade in ${ort || "der Gegend"}, der Empfänger kann ganz woanders sein: ` +
+            "Entfernungen und Nähe beziehen sich auf mich, also z. B. \"von mir entfernt\" oder \"bei mir in der Nähe\", nie \"von dir\". "+
+            `Höchstens 2 Sätze, ein passendes Emoji am Anfang, ` +
             "keine Anrede, keine Anführungszeichen. Verwende nur die folgenden Infos und erfinde nichts dazu:\n\n" + details;
         let req = new Request("https://api.anthropic.com/v1/messages");
         req.method = "POST";
