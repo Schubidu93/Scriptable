@@ -1,10 +1,56 @@
 {
- "generated": "2026-12-05T09:45:17.812Z",
+ "generated": "2026-12-05T18:56:45.098Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP02SMPU",
+     "name": "Verfolgung 12,5 km",
+     "start": "2026-12-05T11:00:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "É. Perrot",
+       "nat": "FRA",
+       "time": "31:32,6"
+      },
+      {
+       "name": "S. Holm Lægreid",
+       "nat": "NOR",
+       "time": "+22,7"
+      },
+      {
+       "name": "C. Wright",
+       "nat": "USA",
+       "time": "+28,4"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 9,
+       "name": "P. Horn",
+       "nat": "GER",
+       "time": "+59,5"
+      },
+      {
+       "rank": 13,
+       "name": "P. Nawrath",
+       "nat": "GER",
+       "time": "+1:31,6"
+      },
+      {
+       "rank": 18,
+       "name": "S. Kaiser",
+       "nat": "GER",
+       "time": "+1:43,9"
+      }
+     ],
+     "source": "lab"
+    },
     {
      "id": "lab-BT2627SWRLCP02SMSP",
      "name": "Sprint 10 km",
@@ -98,53 +144,6 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP01SMIN",
-     "name": "Einzel 20 km",
-     "start": "2026-11-26T15:10:00.000Z",
-     "place": "Kontiolahti",
-     "nat": "FIN",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "C. Wright",
-       "nat": "USA",
-       "time": "46:29,8"
-      },
-      {
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+1:20,1"
-      },
-      {
-       "name": "V. Sjåstad Christiansen",
-       "nat": "NOR",
-       "time": "+1:23,2"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 6,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+2:02,6"
-      },
-      {
-       "rank": 12,
-       "name": "F. Kaskel",
-       "nat": "GER",
-       "time": "+2:38,4"
-      },
-      {
-       "rank": 14,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+2:48,4"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
@@ -184,6 +183,53 @@
   },
   "women": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP02SWPU",
+     "name": "Verfolgung 10 km",
+     "start": "2026-12-05T11:15:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "J. Simon",
+       "nat": "FRA",
+       "time": "28:58,3"
+      },
+      {
+       "name": "K. Knotten",
+       "nat": "NOR",
+       "time": "+5,8"
+      },
+      {
+       "name": "J. Hettich-Walz",
+       "nat": "GER",
+       "time": "+17,4"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 13,
+       "name": "J. Tannheimer",
+       "nat": "GER",
+       "time": "+1:25,1"
+      },
+      {
+       "rank": 19,
+       "name": "V. Voigt",
+       "nat": "GER",
+       "time": "+1:35,5"
+      },
+      {
+       "rank": 27,
+       "name": "M. Fichtner",
+       "nat": "GER",
+       "time": "+2:18,7"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP02SWSP",
      "name": "Sprint 7,5 km",
@@ -277,67 +323,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP01SWIN",
-     "name": "Einzel 15 km",
-     "start": "2026-11-27T15:10:00.000Z",
-     "place": "Kontiolahti",
-     "nat": "FIN",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "E. Öberg",
-       "nat": "SWE",
-       "time": "41:47,9"
-      },
-      {
-       "name": "S. Leinamo",
-       "nat": "FIN",
-       "time": "+22,7"
-      },
-      {
-       "name": "J. Simon",
-       "nat": "FRA",
-       "time": "+35,4"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 7,
-       "name": "J. Tannheimer",
-       "nat": "GER",
-       "time": "+1:36,9"
-      },
-      {
-       "rank": 13,
-       "name": "V. Voigt",
-       "nat": "GER",
-       "time": "+2:31,2"
-      },
-      {
-       "rank": 21,
-       "name": "M. Fichtner",
-       "nat": "GER",
-       "time": "+3:22,5"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-05-Verfolgung (10 km)",
-     "name": "Verfolgung 10 km",
-     "start": "2026-12-05T11:15:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-06-Staffel (4 × 6 km)",
      "name": "Staffel 4×6 km",
@@ -353,6 +341,16 @@
      "id": "2026-12-10-Sprint (7,5 km)",
      "name": "Sprint 7,5 km",
      "start": "2026-12-10T11:00:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
+    },
+    {
+     "id": "2026-12-12-Verfolgung (10 km)",
+     "name": "Verfolgung 10 km",
+     "start": "2026-12-12T11:00:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
@@ -433,61 +431,61 @@
    "top": [
     {
      "rank": 1,
-     "name": "E. Öberg",
-     "nat": "SWE",
-     "score": 180
+     "name": "O. Michelon",
+     "nat": "FRA",
+     "score": 225
     },
     {
      "rank": 2,
-     "name": "O. Michelon",
-     "nat": "FRA",
-     "score": 175
+     "name": "K. Knotten",
+     "nat": "NOR",
+     "score": 216
     },
     {
      "rank": 3,
-     "name": "L. Vittozzi",
-     "nat": "ITA",
-     "score": 154
+     "name": "J. Simon",
+     "nat": "FRA",
+     "score": 212
     }
    ],
    "germans": [
     {
-     "rank": 13,
+     "rank": 7,
      "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 78
+     "score": 143
     },
     {
-     "rank": 19,
+     "rank": 15,
      "name": "J. Tannheimer",
      "nat": "GER",
-     "score": 60
+     "score": 88
     },
     {
-     "rank": 26,
+     "rank": 22,
      "name": "V. Voigt",
      "nat": "GER",
-     "score": 41
+     "score": 63
     }
    ],
    "bestGermans": [
     {
-     "rank": 13,
+     "rank": 7,
      "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 78
+     "score": 143
     },
     {
-     "rank": 19,
+     "rank": 15,
      "name": "J. Tannheimer",
      "nat": "GER",
-     "score": 60
+     "score": 88
     },
     {
-     "rank": 26,
+     "rank": 22,
      "name": "V. Voigt",
      "nat": "GER",
-     "score": 41
+     "score": 63
     }
    ],
    "nations": [],
