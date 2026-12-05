@@ -3,7 +3,7 @@
 // Der Fakt ist freitags der nächste parkrun, sonst zufällig: markanter Berg, Brauerei, Burg/Schloss, See, Aussichtspunkt
 // oder etwas aus Wikipedia zu einem Ort in der Nähe. Ein Fakt kommt frühestens nach 30 Tagen wieder.
 // Die parkrun-IDs werden beim ersten Start in der App abgefragt und nur in der Keychain dieses iPhones gespeichert
-// (nicht im Skript, nicht auf GitHub). Ändern: Skript in Scriptable starten → "parkrun-IDs ändern".
+// (nicht im Skript, nicht auf GitHub). Kein Menü zum Ändern, damit die Automation nie anhält.
 // Optional: Liegt in der Keychain ein Claude-API-Schlüssel unter "anthropic_key", formuliert Claude den Fakt jeden Tag neu.
 // Quellen: parkrun (Ergebnisseiten, images.parkrun.com/events.json), OpenStreetMap (Overpass-API), Wikipedia.
 //
@@ -403,18 +403,9 @@ async function dailyFact(pos) {
 // ---------- Ablauf ----------
 
 async function main() {
-    // Direkt in der App (nicht über Kurzbefehle): beim ersten Start IDs abfragen, sonst Ändern anbieten
-    if (config.runsInApp && !config.runsWithSiri) {
-        if (!parkrunIds().length) {
-            await askIds();
-        } else {
-            let alert = new Alert();
-            alert.title = "Morgen-Nachricht";
-            alert.addAction("Testen");
-            alert.addAction("parkrun-IDs ändern");
-            if ((await alert.presentSheet()) === 1) await askIds();
-        }
-    }
+    // Nur wenn noch keine IDs gespeichert sind, einmalig abfragen. Kein Auswahlmenü: Die neue Kurzbefehle-Aktion
+    // "Run Script" startet das Skript wie in der App, ein Menü würde die Automation morgens anhalten.
+    if (!parkrunIds().length && config.runsInApp) await askIds();
 
     // 1. Letzter parkrun je parkrunner
     let ids = parkrunIds();
