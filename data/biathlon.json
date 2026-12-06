@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T01:13:10.822Z",
+ "generated": "2026-12-06T09:27:24.385Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
@@ -369,39 +369,39 @@
      "rank": 1,
      "name": "C. Wright",
      "nat": "USA",
-     "score": 215
+     "score": 280
     },
     {
      "rank": 2,
      "name": "É. Perrot",
      "nat": "FRA",
-     "score": 185
+     "score": 275
     },
     {
      "rank": 3,
      "name": "P. Nawrath",
      "nat": "GER",
-     "score": 157
+     "score": 185
     }
    ],
    "germans": [
     {
-     "rank": 4,
+     "rank": 5,
      "name": "J. Strelow",
      "nat": "GER",
-     "score": 150
+     "score": 168
     },
     {
-     "rank": 8,
+     "rank": 9,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 101
+     "score": 135
     },
     {
-     "rank": 28,
+     "rank": 30,
      "name": "F. Kaskel",
      "nat": "GER",
-     "score": 33
+     "score": 44
     }
    ],
    "bestGermans": [
@@ -409,23 +409,23 @@
      "rank": 3,
      "name": "P. Nawrath",
      "nat": "GER",
-     "score": 157
+     "score": 185
     },
     {
-     "rank": 4,
+     "rank": 5,
      "name": "J. Strelow",
      "nat": "GER",
-     "score": 150
+     "score": 168
     },
     {
-     "rank": 8,
+     "rank": 9,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 101
+     "score": 135
     }
    ],
    "nations": [],
-   "count": 65
+   "count": 67
   },
   "women": {
    "top": [
