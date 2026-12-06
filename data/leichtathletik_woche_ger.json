@@ -1,49 +1,115 @@
 {
-  "generated": "2026-12-06T13:29:21.929Z",
+  "generated": "2026-12-06T21:52:44.978Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-11-29",
   "to": "2026-12-06",
   "women": [
     {
-      "athlete": "https://worldathletics.org/athletes/germany/annemarie-korner-15011766",
+      "athlete": "https://worldathletics.org/athletes/athlete=14507612",
       "rank": 1,
-      "mark": "9.12",
+      "mark": "2:29:08",
       "wind": "",
-      "name": "Annemarie KÖRNER",
+      "name": "Alina REH",
       "nat": "GER",
-      "venue": "Wichita State-Heskett Center, Wichita, KS (USA) (i)",
-      "date": "02 DEC 2026",
-      "score": 920,
-      "event": "60 m Hürden",
-      "url": "https://worldathletics.org/athletes/germany/annemarie-korner-15011766"
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 1125,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/germany/annemarie-korner-15011766",
+      "athlete": "https://worldathletics.org/athletes/athlete=14705178",
       "rank": 2,
-      "mark": "5.57",
+      "mark": "2:37:26",
       "wind": "",
-      "name": "Annemarie KÖRNER",
+      "name": "Frieda BREITKOPF",
       "nat": "GER",
-      "venue": "Wichita State-Heskett Center, Wichita, KS (USA) (i)",
-      "date": "02 DEC 2026",
-      "score": 906,
-      "event": "Weitsprung",
-      "url": "https://worldathletics.org/athletes/germany/annemarie-korner-15011766"
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 1049,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/germany/annemarie-korner-15011766",
+      "athlete": "https://worldathletics.org/athletes/germany/verena-vorspohl-15236737",
       "rank": 3,
-      "mark": "1.61",
+      "mark": "2:42:13",
       "wind": "",
-      "name": "Annemarie KÖRNER",
+      "name": "Verena VORSPOHL",
       "nat": "GER",
-      "venue": "Wichita State-Heskett Center, Wichita, KS (USA) (i)",
-      "date": "02 DEC 2026",
-      "score": 840,
-      "event": "Hochsprung",
-      "url": "https://worldathletics.org/athletes/germany/annemarie-korner-15011766"
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 1006,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/germany/delia-binninger-15178660",
+      "rank": 4,
+      "mark": "2:44:42",
+      "wind": "",
+      "name": "Delia BINNINGER",
+      "nat": "GER",
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 984,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14427957",
+      "rank": 5,
+      "mark": "2:44:45",
+      "wind": "",
+      "name": "Katja FISCHER",
+      "nat": "GER",
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 984,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     }
   ],
-  "men": []
+  "men": [
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14429726",
+      "rank": 1,
+      "mark": "2:09:53",
+      "wind": "",
+      "name": "Hendrik PFEIFFER",
+      "nat": "GER",
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 1132,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14815619",
+      "rank": 2,
+      "mark": "2:13:14",
+      "wind": "",
+      "name": "Erik HILLE",
+      "nat": "GER",
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 1072,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14374902",
+      "rank": 3,
+      "mark": "2:18:55",
+      "wind": "",
+      "name": "Tobias RIKER",
+      "nat": "GER",
+      "venue": "Valencia (ESP)",
+      "date": "06 DEC 2026",
+      "score": 975,
+      "event": "Marathon",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+    }
+  ]
 }
