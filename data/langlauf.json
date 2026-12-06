@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T14:34:37.361Z",
+  "generated": "2026-12-06T13:47:04.604Z",
   "areas": [
     {
       "id": "vogt",
@@ -324,8 +324,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 3,
-      "updated": "2026-12-05T09:03",
+      "snow": 0,
+      "updated": "2026-12-06T09:49",
       "status": "closed",
       "note": "Loipen: nicht befahrbar",
       "lat": 47.7346,
