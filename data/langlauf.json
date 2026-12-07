@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T13:47:04.604Z",
+  "generated": "2026-12-07T15:53:05.170Z",
   "areas": [
     {
       "id": "vogt",
@@ -244,8 +244,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 0,
-      "updated": "2025-01-20T15:18",
+      "snow": 1,
+      "updated": "2026-12-07T08:59",
       "status": "closed",
       "lat": 47.819,
       "lon": 11.7308
@@ -260,8 +260,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 5,
-      "updated": "2026-11-30T08:24",
+      "snow": 1,
+      "updated": "2026-12-07T08:52",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -277,7 +277,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-03-04T09:47",
+      "updated": "2026-12-07T08:59",
       "status": "closed",
       "lat": 47.7726,
       "lon": 11.6728
@@ -292,8 +292,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 0,
-      "updated": "2026-02-24T17:37",
+      "snow": 1,
+      "updated": "2026-12-07T08:59",
       "status": "closed",
       "lat": 47.7507,
       "lon": 11.8394
@@ -308,8 +308,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 5,
-      "updated": "2026-11-30T08:25",
+      "snow": 1,
+      "updated": "2026-12-07T08:51",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -325,7 +325,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-06T09:49",
+      "updated": "2026-12-07T08:44",
       "status": "closed",
       "note": "Loipen: nicht befahrbar",
       "lat": 47.7346,
@@ -341,8 +341,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 5,
-      "updated": "2026-11-30T08:25",
+      "snow": 1,
+      "updated": "2026-12-07T08:51",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -359,7 +359,7 @@
       "skating": null,
       "snow": 15,
       "updated": "2026-11-27T09:48",
-      "status": "open",
+      "status": "unknown",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) ab 28.03.26 wieder in Betrieb!",
       "lat": 47.6832,
       "lon": 11.5764
@@ -374,8 +374,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 5,
-      "updated": "2026-11-30T08:25",
+      "snow": 1,
+      "updated": "2026-12-07T08:51",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -406,8 +406,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 3,
-      "updated": "2026-12-02T13:51",
+      "snow": 0,
+      "updated": "2026-12-07T09:33",
       "status": "closed",
       "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-).",
       "lat": 47.6595,
