@@ -356,6 +356,28 @@ async function overpass(query) {
     throw new Error(problems.join(" / ") || "Overpass nicht erreichbar");
 }
 
+// Wikipedia-Text in Sätze teilen (ohne bei Abkürzungen wie "ü. NHN" oder "z. B." zu trennen)
+function sentences(text) {
+    let out = [];
+    let re = /[\s\S]*?[a-zäöüß0-9)]{2}[.!?](?=\s+[A-ZÄÖÜ„"]|\s*$)/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+        if (!m[0].trim()) break;
+        out.push(m[0].trim());
+    }
+    return out;
+}
+
+// Einen kurzen, neuen Satz aus Wikipedia wählen: keinen, der nur Name/Höhe wiederholt, und keinen zu langen
+function bestSentence(text, e) {
+    let ele = e.tags.ele ? String(Math.round(parseFloat(e.tags.ele))) : null;
+    let all = sentences(text);
+    let fresh = all.filter(x => x.length <= 170 && !(ele && x.includes(ele)));
+    if (fresh.length) return fresh[0];
+    // Sonst der erste Satz, aber nur wenn er kurz genug ist – nie mitten im Wort abschneiden
+    return all.length && all[0].length <= 170 ? all[0] : null;
+}
+
 // Kurzer Wikipedia-Satz zu einem Ort mit wikipedia-Tag in OpenStreetMap (z. B. "de:Hochgrat")
 async function wikiSnippet(tag) {
     if (!tag) return null;
@@ -470,7 +492,8 @@ async function osmFact(cat, pos, used) {
 
     let text = randomItem(c.texts)(e);
     let snippet = await wikiSnippet(e.tags.wikipedia);
-    if (snippet) text += ` ${shorten(snippet, 200)}`;
+    let extra = snippet ? bestSentence(snippet, e) : null;
+    if (extra) text += ` ${extra}`;
 
     return {
         key: `${cat}:${e.id}`,
