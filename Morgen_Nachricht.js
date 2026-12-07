@@ -319,7 +319,7 @@ async function overpass(query) {
         try {
             let req = new Request(endpoint);
             req.method = "POST";
-            req.timeoutInterval = 20;
+            req.timeoutInterval = 12;
             req.headers = { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA };
             req.body = `data=${encodeURIComponent(query)}`;
             let json = await req.loadJSON();
@@ -345,11 +345,62 @@ async function wikiSnippet(tag) {
     }
 }
 
-async function osmFact(cat, pos, used) {
+// Overpass-Ergebnisse je Kategorie und Gegend (ca. 5 km Raster) 30 Tage zwischenspeichern:
+// morgens im Hintergrund ist Overpass oft überlastet, dann hilft der Speicher
+const osmCachePath = fm.joinPath(fm.documentsDirectory(), "morgen-osm-cache.json");
+const OSM_CACHE_DAYS = 30;
+
+function loadOsmCache() {
+    try {
+        return fm.fileExists(osmCachePath) ? JSON.parse(fm.readString(osmCachePath)) : {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function osmCacheKey(cat, pos) {
+    return `${cat}@${(Math.round(pos.latitude * 20) / 20).toFixed(2)},${(Math.round(pos.longitude * 20) / 20).toFixed(2)}`;
+}
+
+async function osmElements(cat, pos) {
     let c = OSM_CATEGORIES[cat];
+    let cache = loadOsmCache();
+    let key = osmCacheKey(cat, pos);
+    let hit = cache[key];
+    if (hit && Date.now() - hit.time < OSM_CACHE_DAYS * DAY) return hit.elements;
+
     let radius = (c.radiusKm || FACT_RADIUS_KM) * 1000;
     let around = `around:${radius},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
-    let elements = await overpass(`[out:json][timeout:20];(${c.query.replace(/AROUND/g, around)});out center tags;`);
+    try {
+        let elements = await overpass(`[out:json][timeout:20];(${c.query.replace(/AROUND/g, around)});out center tags;`);
+        // Nur das Nötigste speichern
+        let slim = elements.map(e => ({ lat: e.lat, lon: e.lon, center: e.center, tags: e.tags }));
+        cache[key] = { time: Date.now(), elements: slim };
+        fm.writeString(osmCachePath, JSON.stringify(cache));
+        return slim;
+    } catch (e) {
+        if (hit) return hit.elements; // lieber alte Daten als gar keine
+        throw e;
+    }
+}
+
+// In der App: alle Kategorien für die aktuelle Gegend vorab laden (für die Automation am Morgen)
+async function warmOsmCache(pos) {
+    let done = [];
+    for (let cat of Object.keys(OSM_CATEGORIES)) {
+        try {
+            await osmElements(cat, pos);
+            done.push(cat);
+        } catch (e) {
+            errors.push(`Vorladen ${cat}: ${e}`);
+        }
+    }
+    output.cacheWarmed = done.join(", ");
+}
+
+async function osmFact(cat, pos, used) {
+    let c = OSM_CATEGORIES[cat];
+    let elements = await osmElements(cat, pos);
 
     let seen = new Set();
     let items = elements
@@ -471,8 +522,8 @@ async function dailyFact(pos) {
     let tries;
     if (FORCE_CATEGORY) tries = [FORCE_CATEGORY, "parkrun"];
     else if (day === 5) tries = ["parkrun", "berg"];
-    else if (day === 1 || day === 4) tries = ["berg"].concat([...new Set(shuffle(others))].slice(0, 2), ["parkrun"]);
-    else tries = [...new Set(shuffle(others))].slice(0, 3).concat(["berg", "parkrun"]);
+    else if (day === 1 || day === 4) tries = ["berg"].concat([...new Set(shuffle(others))].slice(0, 3), ["parkrun"]);
+    else tries = [...new Set(shuffle(others))].slice(0, 4).concat(["berg", "parkrun"]);
 
     let fact = null;
     let factErrors = [];
@@ -497,6 +548,29 @@ async function dailyFact(pos) {
     if (fact.key) {
         history.push({ key: fact.key, date: Date.now() });
         saveHistory(history);
+    }
+}
+
+// ---------- Protokoll ----------
+
+// Letzte Läufe als Textdatei im Scriptable-Ordner (Dateien-App → iCloud Drive → Scriptable), damit man sieht,
+// was die Automation morgens gemacht hat
+function writeLog() {
+    try {
+        let lfm;
+        try {
+            lfm = FileManager.iCloud();
+            lfm.documentsDirectory();
+        } catch (e) {
+            lfm = FileManager.local();
+        }
+        let path = lfm.joinPath(lfm.documentsDirectory(), "Morgen-Nachricht Protokoll.txt");
+        let old = lfm.fileExists(path) ? lfm.readString(path) : "";
+        let entry = `=== ${new Date().toLocaleString("de-DE")} (${config.runsInApp ? "App" : "Hintergrund"}) ===\n` +
+            JSON.stringify(output, null, 2) + "\n\n";
+        lfm.writeString(path, (entry + old).slice(0, 30000)); // neueste oben, Länge begrenzt
+    } catch (e) {
+        // Protokoll ist optional
     }
 }
 
@@ -557,8 +631,12 @@ async function main() {
         }
     }
 
+    // Direkt in Scriptable gestartet: alle Kategorien für hier vorladen
+    if (pos && config.runsInApp && !config.runsWithSiri) await warmOsmCache(pos);
+
     if (errors.length) output.error = errors.join(" | ");
     console.log(JSON.stringify(output, null, 2));
+    writeLog();
     Script.setShortcutOutput(output);
     Script.complete();
 }
