@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T03:30:31.916Z",
+  "generated": "2026-12-07T15:20:48.738Z",
   "region": "Welt",
   "days": 7,
   "from": "2026-11-30",
@@ -125,17 +125,17 @@
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/athlete=14855730",
+      "athlete": "https://worldathletics.org/athletes/france/titouan-le-grix-14948015",
       "rank": 5,
-      "mark": "2:05:54",
+      "mark": "7:38.98",
       "wind": "",
-      "name": "Geofry Toroitich KIPCHUMBA",
-      "nat": "KEN",
-      "venue": "Valencia (ESP)",
-      "date": "06 DEC 2026",
-      "score": 1206,
-      "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "name": "Titouan LE GRIX",
+      "nat": "FRA",
+      "venue": "JDL Fast Track, Winston Salem, NC (USA) (i)",
+      "date": "05 DEC 2026",
+      "score": 1208,
+      "event": "3000 m",
+      "url": "https://worldathletics.org/athletes/france/titouan-le-grix-14948015"
     }
   ]
 }

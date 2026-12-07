@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T03:30:31.916Z",
+  "generated": "2026-12-07T15:20:48.738Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-11-30",
@@ -99,8 +99,21 @@
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/athlete=14374902",
+      "athlete": "https://worldathletics.org/athletes/germany/moritz-kleesiek-14982614",
       "rank": 3,
+      "mark": "8:17.30",
+      "wind": "",
+      "name": "Moritz KLEESIEK",
+      "nat": "GER",
+      "venue": "JDL Fast Track, Winston Salem, NC (USA) (i)",
+      "date": "05 DEC 2026",
+      "score": 977,
+      "event": "3000 m",
+      "url": "https://worldathletics.org/athletes/germany/moritz-kleesiek-14982614"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14374902",
+      "rank": 4,
       "mark": "2:18:55",
       "wind": "",
       "name": "Tobias RIKER",
@@ -110,6 +123,19 @@
       "score": 975,
       "event": "Marathon",
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/germany/bela-diettrich-15071033",
+      "rank": 5,
+      "mark": "8:41.93",
+      "wind": "",
+      "name": "Bela DIETTRICH",
+      "nat": "GER",
+      "venue": "JDL Fast Track, Winston Salem, NC (USA) (i)",
+      "date": "05 DEC 2026",
+      "score": 841,
+      "event": "3000 m",
+      "url": "https://worldathletics.org/athletes/germany/bela-diettrich-15071033"
     }
   ]
 }
