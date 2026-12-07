@@ -369,8 +369,10 @@ async function wikiSnippet(tag) {
     }
 }
 
-// Overpass-Ergebnisse je Kategorie und Gegend (ca. 5 km Raster) 30 Tage zwischenspeichern:
-// morgens im Hintergrund ist Overpass oft überlastet, dann hilft der Speicher
+// Overpass-Ergebnisse je Kategorie und Gegend (Raster von ca. 4–6 km) 30 Tage zwischenspeichern:
+// morgens im Hintergrund ist Overpass oft überlastet, dann hilft der Speicher.
+// Der Speicher gilt nur für das Rasterfeld, in dem man gerade ist: woanders wird neu abgefragt
+// (gespeicherte Daten anderer Gegenden werden nie benutzt), und die Entfernung wird immer vom aktuellen Standort berechnet.
 const osmCachePath = fm.joinPath(fm.documentsDirectory(), "morgen-osm-cache.json");
 const OSM_CACHE_DAYS = 30;
 
@@ -455,6 +457,9 @@ async function osmFact(cat, pos, used) {
         })
         .filter(e => (e.name || c.unnamedOk) && e.lat != null && !seen.has(e.id) && seen.add(e.id));
     items.forEach(e => { e.dist = distanceKm(pos.latitude, pos.longitude, e.lat, e.lon); });
+    // Gespeicherte Daten können von einem Standort ein paar km weiter stammen: nur nehmen, was von HIER im Umkreis liegt
+    let maxKm = c.radiusKm || FACT_RADIUS_KM;
+    items = items.filter(e => e.dist <= maxKm);
     if (c.filter) items = items.filter(c.filter);
     items.sort(c.sort);
 
