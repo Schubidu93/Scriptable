@@ -21,7 +21,7 @@ const CLAUDE_KEY = "anthropic_key";
 const CLAUDE_MODEL = "claude-haiku-5-5";
 const EVENTS_URL = "https://images.parkrun.com/events.json";
 const EVENTS_CACHE_DAYS = 7;
-const FACT_RADIUS_KM = 30; // Umkreis in km (Berge 50, Stadien 60, siehe OSM_CATEGORIES)
+const FACT_RADIUS_KM = 30; // Umkreis in km (Stadien 60, siehe OSM_CATEGORIES)
 const REPEAT_AFTER_DAYS = 30; // ein Fakt darf frühestens nach so vielen Tagen wiederkommen
 // Zum Testen eine Kategorie erzwingen: "berg", "brauerei", "stadion", "laufbahn", "sehenswuerdigkeit", "burg", "see",
 // "aussicht", "geschichte" oder "parkrun"
@@ -205,7 +205,6 @@ const eleOf = e => Math.round(parseFloat(e.tags.ele));
 
 const OSM_CATEGORIES = {
     berg: {
-        radiusKm: 50, // weiter, damit die Allgäuer Alpen mit drin sind
         match: t => t.natural === "peak" && t.name && t.ele,
         query: `node(AROUND)[natural=peak][name][ele];`,
         filter: e => !isNaN(parseFloat(e.tags.ele)),
