@@ -206,6 +206,7 @@ const eleOf = e => Math.round(parseFloat(e.tags.ele));
 const OSM_CATEGORIES = {
     berg: {
         radiusKm: 50, // weiter, damit die Allgäuer Alpen mit drin sind
+        match: t => t.natural === "peak" && t.name && t.ele,
         query: `node(AROUND)[natural=peak][name][ele];`,
         filter: e => !isNaN(parseFloat(e.tags.ele)),
         sort: (a, b) => parseFloat(b.tags.ele) - parseFloat(a.tags.ele), // höchste zuerst = markanteste
@@ -219,6 +220,7 @@ const OSM_CATEGORIES = {
         ]
     },
     brauerei: {
+        match: t => t.name && (t.craft === "brewery" || t.microbrewery === "yes" || t.industrial === "brewery"),
         query: `nwr(AROUND)[craft=brewery][name];nwr(AROUND)[microbrewery=yes][name];nwr(AROUND)[industrial=brewery][name];`,
         sort: byDist,
         texts: [
@@ -228,6 +230,7 @@ const OSM_CATEGORIES = {
     },
     stadion: {
         radiusKm: 60,
+        match: t => t.name && t.leisure === "stadium",
         query: `nwr(AROUND)[leisure=stadium][name];`,
         sort: byDist,
         texts: [
@@ -237,6 +240,7 @@ const OSM_CATEGORIES = {
     },
     laufbahn: {
         // Laufbahnen haben oft keinen Namen: dann der Name des Sportplatzes drumherum oder "eine Laufbahn"
+        match: t => t.leisure === "track" && /athletics|running/.test(t.sport || ""),
         query: `nwr(AROUND)[leisure=track][sport~"athletics|running"];`,
         unnamedOk: true,
         nameOf: e => e.tags.name || null,
@@ -248,6 +252,7 @@ const OSM_CATEGORIES = {
         ]
     },
     sehenswuerdigkeit: {
+        match: t => t.name && (t.tourism === "attraction" || t.tourism === "museum" || t.historic === "monastery"),
         query: `nwr(AROUND)[tourism=attraction][name];nwr(AROUND)[tourism=museum][name];nwr(AROUND)[historic=monastery][name];`,
         sort: byDist,
         pool: 8,
@@ -257,6 +262,7 @@ const OSM_CATEGORIES = {
         ]
     },
     burg: {
+        match: t => t.name && t.historic === "castle",
         query: `nwr(AROUND)[historic=castle][name];`,
         sort: byDist,
         texts: [
@@ -265,6 +271,7 @@ const OSM_CATEGORIES = {
         ]
     },
     see: {
+        match: t => t.name && t.natural === "water" && t.water === "lake",
         query: `nwr(AROUND)[natural=water][water=lake][name];`,
         sort: byDist,
         texts: [
@@ -273,6 +280,7 @@ const OSM_CATEGORIES = {
         ]
     },
     aussicht: {
+        match: t => t.name && t.tourism === "viewpoint",
         query: `node(AROUND)[tourism=viewpoint][name];`,
         sort: byDist,
         texts: [
@@ -319,10 +327,20 @@ async function overpass(query) {
         try {
             let req = new Request(endpoint);
             req.method = "POST";
-            req.timeoutInterval = 12;
+            req.timeoutInterval = 30;
             req.headers = { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA };
             req.body = `data=${encodeURIComponent(query)}`;
-            let json = await req.loadJSON();
+            let text = await req.loadString();
+            let status = req.response ? req.response.statusCode : "?";
+            let json = null;
+            try {
+                json = JSON.parse(text);
+            } catch (e) {
+                // Kein JSON: meist "zu viele Anfragen" (429) oder Server ausgelastet → kurz warten, nächster Server
+                lastError = new Error(`${endpoint.split("/")[2]}: HTTP ${status}, ${text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 80)}`);
+                await sleep(2000);
+                continue;
+            }
             if (json && Array.isArray(json.elements)) return json.elements;
             lastError = new Error(json && json.remark ? json.remark : "leere Antwort");
         } catch (e) {
@@ -362,19 +380,21 @@ function osmCacheKey(cat, pos) {
     return `${cat}@${(Math.round(pos.latitude * 20) / 20).toFixed(2)},${(Math.round(pos.longitude * 20) / 20).toFixed(2)}`;
 }
 
-async function osmElements(cat, pos) {
-    let c = OSM_CATEGORIES[cat];
+// Alle Kategorien in EINER Abfrage: Overpass bremst schnelle Folgeanfragen aus (Antwort ist dann kein JSON)
+async function osmAll(pos) {
     let cache = loadOsmCache();
-    let key = osmCacheKey(cat, pos);
+    let key = osmCacheKey("alle", pos);
     let hit = cache[key];
     if (hit && Date.now() - hit.time < OSM_CACHE_DAYS * DAY) return hit.elements;
 
-    let radius = (c.radiusKm || FACT_RADIUS_KM) * 1000;
-    let around = `around:${radius},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
+    let parts = Object.values(OSM_CATEGORIES).map(c => {
+        let around = `around:${(c.radiusKm || FACT_RADIUS_KM) * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
+        return c.query.replace(/AROUND/g, around);
+    }).join("");
     try {
-        let elements = await overpass(`[out:json][timeout:20];(${c.query.replace(/AROUND/g, around)});out center tags;`);
-        // Nur das Nötigste speichern
+        let elements = await overpass(`[out:json][timeout:25];(${parts});out center tags;`);
         let slim = elements.map(e => ({ lat: e.lat, lon: e.lon, center: e.center, tags: e.tags }));
+        cache = {}; // alte Gegenden verwerfen, damit die Datei klein bleibt
         cache[key] = { time: Date.now(), elements: slim };
         fm.writeString(osmCachePath, JSON.stringify(cache));
         return slim;
@@ -384,18 +404,29 @@ async function osmElements(cat, pos) {
     }
 }
 
-// In der App: alle Kategorien für die aktuelle Gegend vorab laden (für die Automation am Morgen)
+async function osmElements(cat, pos) {
+    let c = OSM_CATEGORIES[cat];
+    let maxKm = c.radiusKm || FACT_RADIUS_KM;
+    return (await osmAll(pos)).filter(e => {
+        if (!e.tags || !c.match(e.tags)) return false;
+        let lat = e.lat != null ? e.lat : (e.center && e.center.lat);
+        let lon = e.lon != null ? e.lon : (e.center && e.center.lon);
+        return lat != null && distanceKm(pos.latitude, pos.longitude, lat, lon) <= maxKm;
+    });
+}
+
+// In der App: alles für die aktuelle Gegend vorab laden (für die Automation am Morgen)
 async function warmOsmCache(pos) {
-    let done = [];
-    for (let cat of Object.keys(OSM_CATEGORIES)) {
-        try {
-            await osmElements(cat, pos);
-            done.push(cat);
-        } catch (e) {
-            errors.push(`Vorladen ${cat}: ${e}`);
-        }
+    try {
+        let all = await osmAll(pos);
+        let counts = Object.keys(OSM_CATEGORIES).map(cat => {
+            let c = OSM_CATEGORIES[cat];
+            return `${cat} ${all.filter(e => e.tags && c.match(e.tags)).length}`;
+        });
+        output.cacheWarmed = counts.join(", ");
+    } catch (e) {
+        errors.push(`Vorladen: ${e}`);
     }
-    output.cacheWarmed = done.join(", ");
 }
 
 async function osmFact(cat, pos, used) {
