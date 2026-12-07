@@ -1,10 +1,37 @@
 {
- "generated": "2026-12-06T09:27:24.385Z",
+ "generated": "2026-12-07T00:37:33.008Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "2026-12-06-Staffel (4 × 7,5 km)",
+     "name": "Staffel 4×7,5 km",
+     "start": "2026-12-06T13:15:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "Norwegen",
+       "nat": "NOR",
+       "time": ""
+      },
+      {
+       "name": "Italien",
+       "nat": "ITA",
+       "time": ""
+      },
+      {
+       "name": "Schweden",
+       "nat": "SWE",
+       "time": ""
+      }
+     ],
+     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP02SMPU",
      "name": "Verfolgung 12,5 km",
@@ -98,67 +125,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP01SMSP",
-     "name": "Sprint 10 km",
-     "start": "2026-11-29T12:00:00.000Z",
-     "place": "Kontiolahti",
-     "nat": "FIN",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "É. Perrot",
-       "nat": "FRA",
-       "time": "23:15,6"
-      },
-      {
-       "name": "C. Wright",
-       "nat": "USA",
-       "time": "+26,8"
-      },
-      {
-       "name": "S. Samuelsson",
-       "nat": "SWE",
-       "time": "+29,6"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 4,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+31,4"
-      },
-      {
-       "rank": 5,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+34,8"
-      },
-      {
-       "rank": 12,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+1:00,0"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-06-Staffel (4 × 7,5 km)",
-     "name": "Staffel 4×7,5 km",
-     "start": "2026-12-06T13:15:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-11-Sprint (10 km)",
      "name": "Sprint 10 km",
@@ -178,11 +147,48 @@
      "type": "Weltcup",
      "podium": [],
      "page": null
+    },
+    {
+     "id": "2026-12-13-Massenstart (15 km)",
+     "name": "Massenstart 15 km",
+     "start": "2026-12-13T11:00:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   },
   "women": {
    "past": [
+    {
+     "id": "2026-12-06-Staffel (4 × 6 km)",
+     "name": "Staffel 4×6 km",
+     "start": "2026-12-06T10:30:00.000Z",
+     "place": "Hochfilzen",
+     "nat": "AUT",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "Frankreich",
+       "nat": "FRA",
+       "time": ""
+      },
+      {
+       "name": "Norwegen",
+       "nat": "NOR",
+       "time": ""
+      },
+      {
+       "name": "Schweden",
+       "nat": "SWE",
+       "time": ""
+      }
+     ],
+     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP02SWPU",
      "name": "Verfolgung 10 km",
@@ -276,67 +282,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP01SWSP",
-     "name": "Sprint 7,5 km",
-     "start": "2026-11-29T15:15:00.000Z",
-     "place": "Kontiolahti",
-     "nat": "FIN",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "E. Öberg",
-       "nat": "SWE",
-       "time": "21:05,6"
-      },
-      {
-       "name": "J. Braisaz-Bouchet",
-       "nat": "FRA",
-       "time": "+1,5"
-      },
-      {
-       "name": "K. Żuk",
-       "nat": "POL",
-       "time": "+6,4"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 13,
-       "name": "J. Hettich-Walz",
-       "nat": "GER",
-       "time": "+34,1"
-      },
-      {
-       "rank": 22,
-       "name": "J. Kink",
-       "nat": "GER",
-       "time": "+55,5"
-      },
-      {
-       "rank": 25,
-       "name": "J. Tannheimer",
-       "nat": "GER",
-       "time": "+1:00,2"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-06-Staffel (4 × 6 km)",
-     "name": "Staffel 4×6 km",
-     "start": "2026-12-06T10:30:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-10-Sprint (7,5 km)",
      "name": "Sprint 7,5 km",
@@ -351,6 +299,16 @@
      "id": "2026-12-12-Verfolgung (10 km)",
      "name": "Verfolgung 10 km",
      "start": "2026-12-12T11:00:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
+    },
+    {
+     "id": "2026-12-13-Massenstart (12,5 km)",
+     "name": "Massenstart 12,5 km",
+     "start": "2026-12-13T11:00:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
