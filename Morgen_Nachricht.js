@@ -359,7 +359,7 @@ async function overpass(query) {
 // Wikipedia-Text in Sätze teilen (ohne bei Abkürzungen wie "ü. NHN" oder "z. B." zu trennen)
 function sentences(text) {
     let out = [];
-    let re = /[\s\S]*?[a-zäöüß0-9)]{2}[.!?](?=\s+[A-ZÄÖÜ„"]|\s*$)/g;
+    let re = /[\s\S]*?[a-zäöüß)]{2}[.!?](?=\s+[A-ZÄÖÜ„"]|\s*$)/g;
     let m;
     while ((m = re.exec(text)) !== null) {
         if (!m[0].trim()) break;
@@ -507,6 +507,17 @@ async function osmFact(cat, pos, used) {
 
 // ---------- Täglicher Fakt: Wikipedia ----------
 
+// Ohne Claude nur Artikel, deren Anfang schon für sich spannend ist – Gemeinde-, Ortsteil- und Verwaltungsartikel
+// beginnen fast immer trocken ("X ist eine Gemeinde im Landkreis ..."). Mit Claude: ganzer Artikeltext, Claude sucht das Kurioseste.
+const DRY_DESCRIPTION = /Gemeinde|Ortsteil|Stadtteil|Ortschaft|Gemarkung|Dorf|Weiler|Einöde|Markt im|Stadt im|Kreisstadt|Landkreis|Pfarrei|Verwaltung|Bahnstrecke|Straße/i;
+
+async function wikiFullText(title) {
+    let q = await getJSON("https://de.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json" +
+        `&exchars=6000&titles=${encodeURIComponent(title)}`);
+    let page = q.query && q.query.pages && Object.values(q.query.pages)[0];
+    return page && page.extract ? page.extract : null;
+}
+
 async function wikiFact(pos, used) {
     let gs = await getJSON("https://de.wikipedia.org/w/api.php?action=query&list=geosearch&format=json" +
         `&gscoord=${pos.latitude}%7C${pos.longitude}&gsradius=10000&gslimit=50`);
@@ -514,16 +525,30 @@ async function wikiFact(pos, used) {
     let boring = /^Liste\b|Schutzgebiet|FFH|Vogelschutz|Natura 2000|Wasserschutz|Bahnhof|Haltepunkt|Bundesstraße|Landesstraße|Kreisstraße|Verwaltungsverband|Gemeindeverwaltungsverband|Wahlkreis|Postleitzahl/;
     let pages = ((gs.query && gs.query.geosearch) || []).filter(p => !boring.test(p.title));
     let fresh = pages.filter(p => !used.includes(`geschichte:${p.title}`));
-    for (let p of shuffle(fresh.length ? fresh : pages).slice(0, 3)) {
+    let withClaude = Keychain.contains(CLAUDE_KEY);
+
+    for (let p of shuffle(fresh.length ? fresh : pages).slice(0, withClaude ? 2 : 6)) {
         let s = await getJSON(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.title.replace(/ /g, "_"))}`);
-        if (s.extract && s.extract.length > 60) {
+        if (!s.extract || s.extract.length < 60) continue;
+        if (withClaude) {
+            let full = (await wikiFullText(p.title).catch(() => null)) || s.extract;
             return {
                 key: `geschichte:${p.title}`,
                 text: `📜 Wusstest du schon? ${shorten(s.extract, 260)}`,
-                details: `Kategorie: Geschichte/Wissenswertes. Wikipedia-Artikel „${p.title}“ ` +
-                    `(${fmtKm(p.dist / 1000)} km entfernt): ${shorten(s.extract, 1200)}`
+                funny: true,
+                details: `Kategorie: Kurioses aus der Gegend. Wikipedia-Artikel „${p.title}“ ` +
+                    `(${fmtKm(p.dist / 1000)} km vom Absender entfernt):\n${full}`
             };
         }
+        // Ohne Claude: trockene Artikel überspringen, nur einen kurzen ganzen Satz nehmen
+        if (DRY_DESCRIPTION.test(s.description || "") || DRY_DESCRIPTION.test(s.extract.slice(0, 120))) continue;
+        let first = sentences(s.extract).find(x => x.length <= 200);
+        if (!first) continue;
+        return {
+            key: `geschichte:${p.title}`,
+            text: `📜 Wusstest du schon? ${first}`,
+            details: `Kategorie: Wissenswertes. Wikipedia-Artikel „${p.title}“: ${shorten(s.extract, 1200)}`
+        };
     }
     return null;
 }
@@ -558,11 +583,13 @@ function parkrunFact() {
 async function polishWithClaude(details, ort) {
     if (!Keychain.contains(CLAUDE_KEY)) return null;
     try {
-        let prompt = "Schreib für eine Guten-Morgen-Nachricht, die ich an einen Freund schicke, einen kurzen, lockeren Fun Fact auf Deutsch. " +
+        let prompt = "Schreib für eine Guten-Morgen-Nachricht, die ich an einen Freund schicke, einen kurzen Fun Fact auf Deutsch. " +
             `Ich (der Absender) bin gerade in ${ort || "der Gegend"}, der Empfänger kann ganz woanders sein: ` +
-            "Entfernungen und Nähe beziehen sich auf mich, also z. B. \"von mir entfernt\" oder \"bei mir in der Nähe\", nie \"von dir\". "+
-            `Höchstens 2 Sätze, ein passendes Emoji am Anfang, ` +
-            "keine Anrede, keine Anführungszeichen. Verwende nur die folgenden Infos und erfinde nichts dazu:\n\n" + details;
+            "Entfernungen und Nähe beziehen sich auf mich, also z. B. \"von mir entfernt\" oder \"bei mir in der Nähe\", nie \"von dir\". " +
+            "Such dir aus den Infos das überraschendste, kurioseste oder lustigste Detail heraus (eine Anekdote, ein Rekord, " +
+            "ein schräger Name, eine seltsame Begebenheit) – nicht die Lage, Einwohnerzahl oder Verwaltungszugehörigkeit. " +
+            "Erzähl es locker und mit einem Augenzwinkern, wie unter Freunden. Höchstens 2 kurze Sätze, ein passendes Emoji am Anfang, " +
+            "keine Anrede, keine Anführungszeichen. Alle Fakten müssen aus den Infos stammen, erfinde nichts dazu:\n\n" + details;
         let req = new Request("https://api.anthropic.com/v1/messages");
         req.method = "POST";
         req.timeoutInterval = 25;
@@ -571,7 +598,7 @@ async function polishWithClaude(details, ort) {
             "anthropic-version": "2023-06-01",
             "content-type": "application/json"
         };
-        req.body = JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 200, messages: [{ role: "user", content: prompt }] });
+        req.body = JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 250, messages: [{ role: "user", content: prompt }] });
         let res = await req.loadJSON();
         let text = res.content && res.content[0] && res.content[0].text;
         return text ? text.trim() : null;
