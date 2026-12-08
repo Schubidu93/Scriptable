@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-07T15:20:48.738Z",
+  "generated": "2026-12-08T05:01:33.920Z",
   "region": "Deutschland",
   "days": 7,
-  "from": "2026-11-30",
-  "to": "2026-12-07",
+  "from": "2026-12-01",
+  "to": "2026-12-08",
   "women": [
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14507612",
@@ -19,8 +19,34 @@
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/athlete=14705178",
+      "athlete": "https://worldathletics.org/athletes/athlete=14876884",
       "rank": 2,
+      "mark": "9:12.37",
+      "wind": "",
+      "name": "Constanze PAOLI",
+      "nat": "GER",
+      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
+      "date": "04 DEC 2026",
+      "score": 1086,
+      "event": "3000 m",
+      "url": "https://worldathletics.org/athletes/athlete=14876884"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/germany/leni-hirt-15100796",
+      "rank": 3,
+      "mark": "4:40.42",
+      "wind": "",
+      "name": "Leni HIRT",
+      "nat": "GER",
+      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
+      "date": "04 DEC 2026",
+      "score": 1074,
+      "event": "Meile",
+      "url": "https://worldathletics.org/athletes/germany/leni-hirt-15100796"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14705178",
+      "rank": 4,
       "mark": "2:37:26",
       "wind": "",
       "name": "Frieda BREITKOPF",
@@ -32,49 +58,36 @@
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/germany/verena-vorspohl-15236737",
-      "rank": 3,
-      "mark": "2:42:13",
-      "wind": "",
-      "name": "Verena VORSPOHL",
-      "nat": "GER",
-      "venue": "Valencia (ESP)",
-      "date": "06 DEC 2026",
-      "score": 1006,
-      "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
-    },
-    {
-      "athlete": "https://worldathletics.org/athletes/germany/delia-binninger-15178660",
-      "rank": 4,
-      "mark": "2:44:42",
-      "wind": "",
-      "name": "Delia BINNINGER",
-      "nat": "GER",
-      "venue": "Valencia (ESP)",
-      "date": "06 DEC 2026",
-      "score": 984,
-      "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
-    },
-    {
-      "athlete": "https://worldathletics.org/athletes/athlete=14427957",
+      "athlete": "https://worldathletics.org/athletes/germany/leni-hirt-15100796",
       "rank": 5,
-      "mark": "2:44:45",
+      "mark": "4:22.94",
       "wind": "",
-      "name": "Katja FISCHER",
+      "name": "Leni HIRT",
       "nat": "GER",
-      "venue": "Valencia (ESP)",
-      "date": "06 DEC 2026",
-      "score": 984,
-      "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
+      "date": "04 DEC 2026",
+      "score": 1047,
+      "event": "1500 m",
+      "url": "https://worldathletics.org/athletes/germany/leni-hirt-15100796"
     }
   ],
   "men": [
     {
-      "athlete": "https://worldathletics.org/athletes/athlete=14429726",
+      "athlete": "https://worldathletics.org/athletes/germany/theodor-schucht-14988386",
       "rank": 1,
+      "mark": "13:33.79",
+      "wind": "",
+      "name": "Theodor SCHUCHT",
+      "nat": "GER",
+      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
+      "date": "05 DEC 2026",
+      "score": 1137,
+      "event": "5000 m",
+      "url": "https://worldathletics.org/athletes/germany/theodor-schucht-14988386"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14429726",
+      "rank": 2,
       "mark": "2:09:53",
       "wind": "",
       "name": "Hendrik PFEIFFER",
@@ -87,7 +100,7 @@
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14815619",
-      "rank": 2,
+      "rank": 3,
       "mark": "2:13:14",
       "wind": "",
       "name": "Erik HILLE",
@@ -99,43 +112,30 @@
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/germany/moritz-kleesiek-14982614",
-      "rank": 3,
-      "mark": "8:17.30",
-      "wind": "",
-      "name": "Moritz KLEESIEK",
-      "nat": "GER",
-      "venue": "JDL Fast Track, Winston Salem, NC (USA) (i)",
-      "date": "05 DEC 2026",
-      "score": 977,
-      "event": "3000 m",
-      "url": "https://worldathletics.org/athletes/germany/moritz-kleesiek-14982614"
-    },
-    {
-      "athlete": "https://worldathletics.org/athletes/athlete=14374902",
+      "athlete": "https://worldathletics.org/athletes/germany/luca-madeo-15016036",
       "rank": 4,
-      "mark": "2:18:55",
+      "mark": "14:05.05",
       "wind": "",
-      "name": "Tobias RIKER",
+      "name": "Luca MADEO",
       "nat": "GER",
-      "venue": "Valencia (ESP)",
-      "date": "06 DEC 2026",
-      "score": 975,
-      "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
+      "date": "05 DEC 2026",
+      "score": 1026,
+      "event": "5000 m",
+      "url": "https://worldathletics.org/athletes/germany/luca-madeo-15016036"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/germany/bela-diettrich-15071033",
+      "athlete": "https://worldathletics.org/athletes/germany/jonas-weschle-14993856",
       "rank": 5,
-      "mark": "8:41.93",
+      "mark": "14:07.64",
       "wind": "",
-      "name": "Bela DIETTRICH",
+      "name": "Jonas WESCHLE",
       "nat": "GER",
-      "venue": "JDL Fast Track, Winston Salem, NC (USA) (i)",
+      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
       "date": "05 DEC 2026",
-      "score": 841,
-      "event": "3000 m",
-      "url": "https://worldathletics.org/athletes/germany/bela-diettrich-15071033"
+      "score": 1017,
+      "event": "5000 m",
+      "url": "https://worldathletics.org/athletes/germany/jonas-weschle-14993856"
     }
   ]
 }
