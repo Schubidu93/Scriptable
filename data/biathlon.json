@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T00:37:33.008Z",
+ "generated": "2026-12-08T22:37:14.234Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
@@ -131,32 +131,35 @@
     {
      "id": "2026-12-11-Sprint (10 km)",
      "name": "Sprint 10 km",
-     "start": "2026-12-11T11:00:00.000Z",
+     "start": "2026-12-11T13:15:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
     },
     {
      "id": "2026-12-12-Verfolgung (12,5 km)",
      "name": "Verfolgung 12,5 km",
-     "start": "2026-12-12T11:00:00.000Z",
+     "start": "2026-12-13T13:45:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
     },
     {
      "id": "2026-12-13-Massenstart (15 km)",
      "name": "Massenstart 15 km",
-     "start": "2026-12-13T11:00:00.000Z",
+     "start": "2026-12-14T13:45:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
     }
    ]
   },
@@ -288,32 +291,35 @@
     {
      "id": "2026-12-10-Sprint (7,5 km)",
      "name": "Sprint 7,5 km",
-     "start": "2026-12-10T11:00:00.000Z",
+     "start": "2026-12-10T13:15:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
     },
     {
      "id": "2026-12-12-Verfolgung (10 km)",
      "name": "Verfolgung 10 km",
-     "start": "2026-12-12T11:00:00.000Z",
+     "start": "2026-12-12T11:15:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
     },
     {
      "id": "2026-12-13-Massenstart (12,5 km)",
      "name": "Massenstart 12,5 km",
-     "start": "2026-12-13T11:00:00.000Z",
+     "start": "2026-12-14T11:15:00.000Z",
      "place": "Le Grand-Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
     }
    ]
   }
