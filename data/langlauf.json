@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T15:53:05.170Z",
+  "generated": "2026-12-08T16:58:25.658Z",
   "areas": [
     {
       "id": "vogt",
@@ -260,8 +260,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 1,
-      "updated": "2026-12-07T08:52",
+      "snow": 0,
+      "updated": "2026-12-08T08:34",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -308,8 +308,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 1,
-      "updated": "2026-12-07T08:51",
+      "snow": 0,
+      "updated": "2026-12-08T08:35",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -325,7 +325,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-07T08:44",
+      "updated": "2026-12-08T09:24",
       "status": "closed",
       "note": "Loipen: nicht befahrbar",
       "lat": 47.7346,
@@ -342,7 +342,7 @@
       "classic": null,
       "skating": null,
       "snow": 1,
-      "updated": "2026-12-07T08:51",
+      "updated": "2026-12-08T08:35",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -375,7 +375,7 @@
       "classic": null,
       "skating": null,
       "snow": 1,
-      "updated": "2026-12-07T08:51",
+      "updated": "2026-12-08T08:35",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -407,7 +407,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-07T09:33",
+      "updated": "2026-12-08T08:33",
       "status": "closed",
       "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-).",
       "lat": 47.6595,
