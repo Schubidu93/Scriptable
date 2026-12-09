@@ -615,20 +615,30 @@ async function dailyFact(pos) {
     let day = new Date().getDay();
     let others = ["brauerei", "stadion", "laufbahn", "sehenswuerdigkeit", "sehenswuerdigkeit", "burg", "see", "aussicht", "geschichte"];
     let tries;
-    if (FORCE_CATEGORY) tries = [FORCE_CATEGORY, "parkrun"];
-    else if (day === 5) tries = ["parkrun", "berg"];
-    else if (day === 1 || day === 4) tries = ["berg"].concat([...new Set(shuffle(others))].slice(0, 3), ["parkrun"]);
-    else tries = [...new Set(shuffle(others))].slice(0, 4).concat(["berg", "parkrun"]);
+    if (FORCE_CATEGORY) tries = [FORCE_CATEGORY];
+    else if (day === 5) tries = ["parkrun"];
+    else if (day === 1 || day === 4) tries = ["berg"].concat([...new Set(shuffle(others))]);
+    else tries = [...new Set(shuffle(others))].concat(["berg"]);
+    // Reserve in dieser Reihenfolge: Wikipedia (fast immer erreichbar), dann parkrun
+    tries = [...new Set(tries.concat(["geschichte", "parkrun"]))];
 
     let fact = null;
     let factErrors = [];
+    let overpassDown = false;
+    let started = Date.now();
     for (let cat of tries) {
+        let isOsm = !!OSM_CATEGORIES[cat];
+        // Overpass hat in diesem Lauf schon versagt: nur noch Kategorien mit gespeicherten Daten für hier versuchen
+        if (isOsm && overpassDown && !loadOsmCache()[osmCacheKey(cat, pos)]) continue;
+        // Zeitgrenze, damit Kurzbefehle das Skript nicht abbricht: nach 40 s nur noch Wikipedia und parkrun
+        if (isOsm && Date.now() - started > 40000) continue;
         try {
             if (cat === "parkrun") fact = parkrunFact();
             else if (cat === "geschichte") fact = await wikiFact(pos, used);
             else fact = await osmFact(cat, pos, used);
         } catch (e) {
             factErrors.push(`${cat}: ${e}`);
+            if (isOsm) overpassDown = true;
         }
         if (fact) {
             output.dailyFactCategory = cat;
