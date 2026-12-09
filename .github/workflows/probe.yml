@@ -9,14 +9,11 @@ jobs:
       - name: Riemer See
         run: |
           UA="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
-          curl -sSL -m 30 -A "$UA" -o bw.html "https://www.wetteronline.de/wassertemperatur-badeseen/baden-wuerttemberg"
-          curl -sSL -m 30 -A "$UA" -o by.html "https://www.wetteronline.de/wassertemperatur-badeseen/bayern"
-          for f in bw.html by.html; do echo "== $f $(wc -c < $f)"; grep -o 'Obersee[^<]\{0,40\}\|Riem[^<]\{0,40\}' $f | head; done
-          python3 - <<'PY'
-          import re
-          for f,k in (("bw.html","Obersee/Ki"),("by.html","Riem")):
-              t=open(f,encoding="utf-8",errors="replace").read()
-              i=t.find(k)
-              print("CTX",f,re.sub(r"\s+"," ",t[i-200:i+700]) if i>=0 else "nicht gefunden")
-          PY
-          for u in "https://www.gkd.bayern.de/de/seen/wassertemperatur" "https://www.badeseen-muenchen.de/riemer-see" "https://www.muenchen.de/freizeit/sport/baden/riemer-see"; do echo "== $u"; curl -sSL -m 30 -A "$UA" -o x.html -w "%{http_code}\n" "$u"; grep -io 'riem[^<]\{0,80\}' x.html | head -5; done
+          for u in "https://www.wassertemperatur.org/riemer-see/" "https://seatemperature.net/lakes/water-temp-in-riemer-see"; do echo "== $u"; curl -sSL -m 30 -A "$UA" -o x.html -w "%{http_code}\n" "$u"; python3 - <<'PY2'
+          import re,html
+          t=open('x.html',encoding='utf-8',errors='replace').read()
+          x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t))))
+          for m in list(re.finditer(r'(°|&deg;|Grad|Stand|aktualis|updated|Updated|Messung)',x))[:14]:
+              print('  ..',x[max(0,m.start()-120):m.start()+60])
+          PY2
+          done
