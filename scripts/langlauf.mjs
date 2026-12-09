@@ -8,7 +8,7 @@
 //   Argenbühl, Missen-Wilhams, Heimenkirch, Lindenberg, Scheidegg, Balderschwang: Loipen-Allgäu
 //   (Missen meldet selbst nur über ein Skript-Widget).
 // München: Schneebericht der Alpenregion Tegernsee-Schliersee (je Loipe befahrbar ja/nein, gespurte km) für Holzkirchen
-//   bis Bayrischzell · Lenggries: Tourismus Lenggries (Text) · Baierbrunn: Altschützen (Text)
+//   bis Bayrischzell · Lenggries: Tourismus Lenggries (Text) · Baierbrunn: Altschützen (Statuskasten)
 // Fällt eine Quelle aus, bleibt ihr letzter Stand aus der bisherigen Datei erhalten.
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -394,23 +394,31 @@ async function lenggries() {
     };
 }
 
-// Altschützen Baierbrunn (Vereinsloipe, nur klassisch): "12. Januar 2026: … Noch nicht ausreichend für eine Loipe. … Keine Loipe."
+// Altschützen Baierbrunn (Vereinsloipe, nur klassisch), neue Vereinsseite seit Dez. 2026: Statuskasten
+// <section class="card loipe-status is-closed"> mit Überschrift ("Keine Loipe"), "Stand: 9. Dezember 2026" und Text
 const MONTHS = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
+const BAIERBRUNN = "https://www.altschuetzen-baierbrunn.de/loipe";
 
 async function baierbrunn() {
-    let t = text(await load("http://www.altschuetzen-baierbrunn.de/Loipe.html")).replace(/\s+/g, " ");
-    let m = /(\d{1,2})\.\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(\d{4}):?\s*([^*]*)/i.exec(t);
-    if (!m) throw new Error("Loipenbericht nicht gefunden");
-    let date = `${m[3]}-${String(MONTHS.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
-    let body = m[4].replace(/Bilder leider[^.]*\.{0,3}\s*/i, "").trim();
-    let closed = /keine Loipe|nicht ausreichend|nicht (gespurt|befahrbar)|geschlossen|gesperrt|zu wenig Schnee/i.test(body);
-    let open = !closed && /gespurt|befahrbar|Loipe ist (gezogen|offen)/i.test(body) && recent(date);
-    let last = body.split(/(?<=[.!])\s+/).filter(Boolean).pop() || "";
+    let html = await load(BAIERBRUNN);
+    let box = /<section[^>]*class="[^"]*loipe-status([^"]*)"[^>]*>([\s\S]*?)<\/section>/i.exec(html);
+    if (!box) throw new Error("Loipenstatus nicht gefunden");
+    let state = box[1];
+    let head = text((/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(box[2]) || [])[1] || "").replace(/\s+/g, " ").trim();
+    let t = text(box[2]).replace(/\s+/g, " ");
+    let m = /Stand:?\s*(\d{1,2})\.\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(\d{4})(?:[,\s]+(?:um\s+)?(\d{1,2}[:.]\d{2}))?/i.exec(t);
+    let date = m ? `${m[3]}-${String(MONTHS.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`
+        + (m[4] ? `T${m[4].replace(".", ":").padStart(5, "0")}` : "") : null;
+    let body = text((/<p[^>]*class="[^"]*card-body[^"]*"[^>]*>([\s\S]*?)<\/p>/i.exec(box[2]) || [])[1] || "").replace(/\s+/g, " ").trim();
+    const CLOSED = /keine Loipe|nicht (ausreichend|gespurt|befahrbar)|geschlossen|gesperrt|zu wenig Schnee/i;
+    let closed = /is-closed/.test(state) || CLOSED.test(head);
+    let open = !closed && (/is-(open|partial|limited|ok)/.test(state) || /gespurt|befahrbar|offen/i.test(head)) && recent(date);
+    let note = open ? [head, body].filter(Boolean).join(": ") : body || head;
     return {
         network: null, groomed: null, classic: null, skating: null, snow: null,
         updated: date,
         status: closed ? "closed" : open ? "open" : "unknown",
-        note: last.length > 108 ? last.slice(0, 104).replace(/\s+\S*$/, "") + " …" : last,
+        note: note.length > 108 ? note.slice(0, 104).replace(/\s+\S*$/, "") + " …" : note,
     };
 }
 
@@ -441,7 +449,7 @@ const AREAS = [
     { id: "balderschwang", lat: 47.4355, lon: 10.1207, region: "allgaeu", km: 62.0, name: "Balderschwang", pinned: true, load: () => loipenAllgaeu("Balderschwang"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Balderschwang" },
     // Großraum München – Alpenregion Tegernsee-Schliersee, Lenggries und die Vereinsloipe Baierbrunn
-    { id: "baierbrunn", lat: 48.0205, lon: 11.4865, region: "muenchen", km: 15.6, name: "Baierbrunn", load: baierbrunn, url: "http://www.altschuetzen-baierbrunn.de/Loipe.html" },
+    { id: "baierbrunn", lat: 48.0205, lon: 11.4865, region: "muenchen", km: 15.6, name: "Baierbrunn", load: baierbrunn, url: BAIERBRUNN },
     { id: "holzkirchen", lat: 47.8772, lon: 11.7016, region: "muenchen", km: 35.1, name: "Holzkirchen", load: () => ats("Holzkirchen"), url: `${ATS}/schneebericht` },
     { id: "warngau", lat: 47.819, lon: 11.7308, region: "muenchen", km: 38.4, name: "Warngau", load: () => ats("Warngau"), url: `${ATS}/schneebericht` },
     { id: "gmund", lat: 47.7508, lon: 11.739, region: "muenchen", km: 47.8, name: "Gmund", load: () => ats("Gmund"), url: `${ATS}/schneebericht` },
