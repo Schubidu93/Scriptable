@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T17:06:34.666Z",
+  "generated": "2026-12-09T18:33:04.069Z",
   "areas": [
     {
       "id": "vogt",
@@ -225,12 +225,12 @@
       "url": "https://www.bayrischzell.de/schneebericht",
       "network": null,
       "groomed": 0,
-      "classic": 0,
-      "skating": 0,
+      "classic": null,
+      "skating": null,
       "snow": 1,
       "updated": "2026-12-09T09:20",
-      "status": "open",
-      "note": "befahrbar: Großhartpenninger Sportplatzrunde",
+      "status": "closed",
+      "note": "Loipen rund um Roggersdorf nicht mehr fahrbar.",
       "lat": 47.8772,
       "lon": 11.7016
     },
