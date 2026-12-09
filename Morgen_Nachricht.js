@@ -27,9 +27,10 @@ const REPEAT_AFTER_DAYS = 30; // ein Fakt darf frühestens nach so vielen Tagen 
 // "aussicht", "geschichte" oder "parkrun"
 const FORCE_CATEGORY = null;
 
-// Mehrere Overpass-Server: der Hauptserver ist oft überlastet
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter"];
+// Mehrere Overpass-Server. Der Hauptserver ist zur vollen Stunde oft ausgelastet (HTTP 502/Timeout),
+// private.coffee und kumi.systems hatten zeitweise keine Datenbank ("open64 ... osm3s_osm_base")
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 const UA = "Scriptable-Morgen-Nachricht";
 const DAY = 86400000;
 
@@ -437,9 +438,15 @@ async function osmElements(cat, pos, allowFetch = true) {
 
 // In der App: alle Kategorien für die aktuelle Gegend nacheinander vorladen, mit Pausen,
 // damit Overpass nicht bremst. Bereits gespeicherte Kategorien werden übersprungen.
-async function warmOsmCache(pos) {
+async function warmOsmCache(pos, maxMs = 120000) {
     let counts = [];
+    let started = Date.now();
     for (let cat of Object.keys(OSM_CATEGORIES)) {
+        // Zeitgrenze (im Hintergrund knapp, sonst bricht iOS ab); der Rest kommt beim nächsten Vorladen
+        if (started === -Infinity || Date.now() - started > maxMs) {
+            counts.push(`${cat} später`);
+            continue;
+        }
         let cached = loadOsmCache()[osmCacheKey(cat, pos)];
         if (cached && Date.now() - cached.time < OSM_CACHE_DAYS * DAY) {
             counts.push(`${cat} ${cached.elements.length}`);
@@ -456,7 +463,12 @@ async function warmOsmCache(pos) {
                 if (attempt) errors.push(`Vorladen ${cat}: ${e}`);
             }
         }
-        if (!ok) counts.push(`${cat} ✗`);
+        if (!ok) {
+            // Alle Server antworten nicht: den Rest gar nicht erst versuchen, das kostet nur Zeit
+            counts.push(`${cat} ✗`);
+            started = -Infinity;
+            continue;
+        }
         await sleep(2000);
     }
     output.cacheWarmed = counts.join(", ");
@@ -681,7 +693,30 @@ function writeLog() {
 
 // ---------- Ablauf ----------
 
+// Vorlade-Modus: Kurzbefehl übergibt den Text "vorladen" (z. B. eine Automation nachts um 4 Uhr).
+// Lädt nur die OpenStreetMap-Daten für den aktuellen Ort, damit morgens nichts mehr abgefragt werden muss.
+function preloadMode() {
+    let inputs = [].concat(args.plainTexts || [], typeof args.shortcutParameter === "string" ? [args.shortcutParameter] : []);
+    return inputs.some(t => /vorladen/i.test(String(t)));
+}
+
+async function preloadOnly() {
+    try {
+        let pos = await position();
+        await warmOsmCache(pos, 40000);
+    } catch (e) {
+        errors.push(`Vorladen: ${e}`);
+    }
+    output.mode = "vorladen";
+    if (errors.length) output.error = errors.join(" | ");
+    console.log(JSON.stringify(output, null, 2));
+    writeLog();
+    Script.setShortcutOutput(output);
+    Script.complete();
+}
+
 async function main() {
+    if (preloadMode()) return await preloadOnly();
     // Nur wenn noch keine IDs gespeichert sind, einmalig abfragen. Kein Auswahlmenü: Die neue Kurzbefehle-Aktion
     // "Run Script" startet das Skript wie in der App, ein Menü würde die Automation morgens anhalten.
     if (!parkrunIds().length && config.runsInApp) await askIds();
