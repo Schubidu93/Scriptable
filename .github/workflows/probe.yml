@@ -8,9 +8,6 @@ jobs:
     steps:
       - name: Baierbrunn
         run: |
-          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
-          for u in http://www.altschuetzen-baierbrunn.de/ https://www.altschuetzen-baierbrunn.de/ http://www.altschuetzen-baierbrunn.de/Loipe.html https://altschuetzen-baierbrunn.de/loipe; do
-            echo "== $u"; curl -sSL -m 30 -A "$UA" -o x.html -w "%{http_code} %{url_effective}\n" "$u"
-            grep -io 'href="[^"]*"' x.html | sort -u | head -40
-            python3 -c "import re,html;t=open('x.html',encoding='utf-8',errors='replace').read();print(re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t))))[:800])"
-          done
+          curl -sSL -m 30 -A "Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)" -o x.html "https://www.altschuetzen-baierbrunn.de/loipe"
+          python3 -c "t=open('x.html',encoding='utf-8').read();i=t.find('Keine Loipe');print(t[i-1500:i+1500])"
+          grep -o 'class="[^"]*\(status\|badge\|loipe\)[^"]*"' x.html | sort | uniq -c
