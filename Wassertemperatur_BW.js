@@ -9,6 +9,27 @@ const SOURCES = [
             let match = html.match(/Obersee\/Kißlegg[\s\S]*?<td class="ttcol">\s*(\d+)\s*&deg;C/i);
             return match ? parseFloat(match[1]) : null;
         },
+        // Im Winter misst niemand am Obersee ("- °C") – dann der Riemer See. Dort gibt es keine Messstelle:
+        // beide Seiten rechnen den Wert aus Wetterdaten, seatemperature.net mit Nachkommastelle
+        winter: {
+            name: "Riemer See",
+            sources: [
+                {
+                    url: "https://seatemperature.net/lakes/water-temp-in-riemer-see",
+                    parse: html => {
+                        let match = plain(html).match(/Current Water Temperature\s*(-?\d+(?:\.\d+)?)\s*°C/i);
+                        return match ? Math.round(parseFloat(match[1]) * 10) / 10 : null;
+                    },
+                },
+                {
+                    url: "https://www.wassertemperatur.org/riemer-see/",
+                    parse: html => {
+                        let match = plain(html).match(/Aktuelle Wassertemperatur im Riemer See:\s*(-?\d+(?:[.,]\d+)?)\s*°C/i);
+                        return match ? parseFloat(match[1].replace(",", ".")) : null;
+                    },
+                },
+            ],
+        },
     },
     {
         name: "Eisbach",
@@ -27,6 +48,12 @@ const SOURCES = [
         },
     },
 ];
+
+// HTML ohne Tags, für Werte, die über mehrere Elemente verteilt sind
+function plain(html) {
+    return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")
+        .replace(/&deg;/g, "°").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+}
 
 const fm = FileManager.local();
 const cachePath = fm.joinPath(fm.cacheDirectory(), "wassertemperatur.json");
@@ -55,13 +82,31 @@ async function loadTemperatures() {
             let temp = source.parse(await new Request(source.url).loadString());
             if (temp !== null) {
                 cache[source.name] = temp;
+                delete cache[`${source.name}:ersatz`];
                 return { name: source.name, temp, stale: false };
+            }
+            // Seite erreichbar, aber ohne Wert (Winterpause): Ersatzsee statt des alten Sommerwerts
+            if (source.winter) {
+                cache[`${source.name}:ersatz`] = source.winter.name;
+                for (let alt of source.winter.sources) {
+                    try {
+                        let t = alt.parse(await new Request(alt.url).loadString());
+                        if (t !== null) {
+                            cache[source.winter.name] = t;
+                            return { name: source.winter.name, temp: t, stale: false };
+                        }
+                    } catch (e) {
+                        console.log(`${source.winter.name}: Abruf fehlgeschlagen: ${e}`);
+                    }
+                }
             }
         } catch (e) {
             console.log(`${source.name}: Abruf fehlgeschlagen: ${e}`);
         }
-        let cached = cache[source.name];
-        return { name: source.name, temp: cached ?? null, stale: cached != null };
+        // Offline: letzter Wert – im Winter der des Ersatzsees
+        let name = cache[`${source.name}:ersatz`] || source.name;
+        let cached = cache[name];
+        return { name, temp: cached ?? null, stale: cached != null };
     }));
     if (results.some(r => r.temp !== null && !r.stale)) cache._updated = Date.now();
     else if (cache._updated) UPDATED = cache._updated;
