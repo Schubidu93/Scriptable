@@ -6,14 +6,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Riemer See
+      - name: Baierbrunn
         run: |
           UA="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
-          for u in "https://www.wassertemperatur.org/riemer-see/" "https://seatemperature.net/lakes/water-temp-in-riemer-see"; do echo "== $u"; curl -sSL -m 30 -A "$UA" -o x.html -w "%{http_code}\n" "$u"; python3 - <<'PY2'
-          import re,html
-          t=open('x.html',encoding='utf-8',errors='replace').read()
-          x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t))))
-          for m in list(re.finditer(r'(°|&deg;|Grad|Stand|aktualis|updated|Updated|Messung)',x))[:14]:
-              print('  ..',x[max(0,m.start()-120):m.start()+60])
-          PY2
+          for u in http://www.altschuetzen-baierbrunn.de/ https://www.altschuetzen-baierbrunn.de/ http://www.altschuetzen-baierbrunn.de/Loipe.html https://altschuetzen-baierbrunn.de/loipe; do
+            echo "== $u"; curl -sSL -m 30 -A "$UA" -o x.html -w "%{http_code} %{url_effective}\n" "$u"
+            grep -io 'href="[^"]*"' x.html | sort -u | head -40
+            python3 -c "import re,html;t=open('x.html',encoding='utf-8',errors='replace').read();print(re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t))))[:800])"
           done
