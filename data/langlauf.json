@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T16:58:25.658Z",
+  "generated": "2026-12-09T17:06:34.666Z",
   "areas": [
     {
       "id": "vogt",
@@ -227,8 +227,8 @@
       "groomed": 0,
       "classic": 0,
       "skating": 0,
-      "snow": 0,
-      "updated": "2026-12-01T13:36",
+      "snow": 1,
+      "updated": "2026-12-09T09:20",
       "status": "open",
       "note": "befahrbar: Großhartpenninger Sportplatzrunde",
       "lat": 47.8772,
@@ -261,7 +261,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-08T08:34",
+      "updated": "2026-12-09T09:04",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -309,7 +309,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-08T08:35",
+      "updated": "2026-12-09T09:04",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -325,7 +325,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-08T09:24",
+      "updated": "2026-12-09T09:07",
       "status": "closed",
       "note": "Loipen: nicht befahrbar",
       "lat": 47.7346,
@@ -342,7 +342,7 @@
       "classic": null,
       "skating": null,
       "snow": 1,
-      "updated": "2026-12-08T08:35",
+      "updated": "2026-12-09T09:03",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -375,7 +375,7 @@
       "classic": null,
       "skating": null,
       "snow": 1,
-      "updated": "2026-12-08T08:35",
+      "updated": "2026-12-09T09:04",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -407,7 +407,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-08T08:33",
+      "updated": "2026-12-09T16:26",
       "status": "closed",
       "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-).",
       "lat": 47.6595,
