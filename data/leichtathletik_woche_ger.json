@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-08T18:25:24.360Z",
+  "generated": "2026-12-09T04:47:38.970Z",
   "region": "Deutschland",
   "days": 7,
-  "from": "2026-12-01",
-  "to": "2026-12-08",
+  "from": "2026-12-02",
+  "to": "2026-12-09",
   "women": [
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14507612",
@@ -45,8 +45,21 @@
       "url": "https://worldathletics.org/athletes/germany/leni-hirt-15100796"
     },
     {
-      "athlete": "https://worldathletics.org/athletes/athlete=14705178",
+      "athlete": "https://worldathletics.org/athletes/germany/maresa-hense-14995042",
       "rank": 4,
+      "mark": "8.49",
+      "wind": "",
+      "name": "Maresa HENSE",
+      "nat": "GER",
+      "venue": "Harvard-Gordon Track and Tennis Center, Cambridge, MA (USA) (i)",
+      "date": "05 DEC 2026",
+      "score": 1052,
+      "event": "60 m Hürden",
+      "url": "https://worldathletics.org/athletes/germany/maresa-hense-14995042"
+    },
+    {
+      "athlete": "https://worldathletics.org/athletes/athlete=14705178",
+      "rank": 5,
       "mark": "2:37:26",
       "wind": "",
       "name": "Frieda BREITKOPF",
@@ -56,19 +69,6 @@
       "score": 1049,
       "event": "Marathon",
       "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
-    },
-    {
-      "athlete": "https://worldathletics.org/athletes/germany/leni-hirt-15100796",
-      "rank": 5,
-      "mark": "4:22.94",
-      "wind": "",
-      "name": "Leni HIRT",
-      "nat": "GER",
-      "venue": "Boston Univ. Track & Tennis Center, Boston, MA (USA) (i)",
-      "date": "04 DEC 2026",
-      "score": 1047,
-      "event": "1500 m",
-      "url": "https://worldathletics.org/athletes/germany/leni-hirt-15100796"
     }
   ],
   "men": [
