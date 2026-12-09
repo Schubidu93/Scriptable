@@ -6,24 +6,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Koordinaten
+      - name: Riemer See
         run: |
-          cat > g.py <<'PY'
-          import json,time,urllib.request,urllib.parse
-          UA={"User-Agent":"Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)"}
-          Q=[("vogt","Vogt, Landkreis Ravensburg"),("waldburg","Waldburg, Landkreis Ravensburg"),("waldsee","Bad Waldsee"),("leutkirch","Leutkirch im Allgäu"),("wangen","Wangen im Allgäu"),("isny","Isny im Allgäu"),("argenbuehl","Argenbühl"),("missen","Missen-Wilhams"),("heimenkirch","Heimenkirch"),("lindenberg","Lindenberg im Allgäu"),("scheidegg","Scheidegg, Lindau"),("balderschwang","Balderschwang"),("baierbrunn","Baierbrunn"),("holzkirchen","Holzkirchen, Landkreis Miesbach"),("warngau","Warngau"),("gmund","Gmund am Tegernsee"),("waakirchen","Waakirchen"),("hausham","Hausham"),("badwiessee","Bad Wiessee"),("schliersee","Schliersee"),("rottach","Rottach-Egern"),("lenggries","Lenggries"),("kreuth","Kreuth"),("fischbachau","Fischbachau"),("bayrischzell","Bayrischzell")]
-          out={}
-          for k,q in Q:
-              u="https://nominatim.openstreetmap.org/search?"+urllib.parse.urlencode({"q":q,"format":"json","limit":1,"countrycodes":"de"})
-              r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=20))
-              out[k]=(round(float(r[0]["lat"]),4),round(float(r[0]["lon"]),4)) if r else None
-              print(k,out[k],r[0]["display_name"][:70] if r else "")
-              time.sleep(1.2)
-          # Test OSRM-Tabelle ab Marienplatz
-          pts=[(48.1374,11.5755)]+[v for v in out.values() if v]
-          coords=";".join(f"{lon},{lat}" for lat,lon in pts)
-          u=f"https://router.project-osrm.org/table/v1/driving/{coords}?sources=0&annotations=distance"
-          t=json.load(urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30))
-          print("OSRM",t.get("code"),[round(d/1000,1) for d in t["distances"][0]])
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+          curl -sSL -m 30 -A "$UA" -o bw.html "https://www.wetteronline.de/wassertemperatur-badeseen/baden-wuerttemberg"
+          curl -sSL -m 30 -A "$UA" -o by.html "https://www.wetteronline.de/wassertemperatur-badeseen/bayern"
+          for f in bw.html by.html; do echo "== $f $(wc -c < $f)"; grep -o 'Obersee[^<]\{0,40\}\|Riem[^<]\{0,40\}' $f | head; done
+          python3 - <<'PY'
+          import re
+          for f,k in (("bw.html","Obersee/Ki"),("by.html","Riem")):
+              t=open(f,encoding="utf-8",errors="replace").read()
+              i=t.find(k)
+              print("CTX",f,re.sub(r"\s+"," ",t[i-200:i+700]) if i>=0 else "nicht gefunden")
           PY
-          python3 g.py
+          for u in "https://www.gkd.bayern.de/de/seen/wassertemperatur" "https://www.badeseen-muenchen.de/riemer-see" "https://www.muenchen.de/freizeit/sport/baden/riemer-see"; do echo "== $u"; curl -sSL -m 30 -A "$UA" -o x.html -w "%{http_code}\n" "$u"; grep -io 'riem[^<]\{0,80\}' x.html | head -5; done
