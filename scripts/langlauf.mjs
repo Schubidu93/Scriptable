@@ -351,7 +351,10 @@ async function ats(place) {
         };
     }).filter(l => l.name);
     if (!loipen.length) throw new Error("keine Loipen gelesen");
-    let open = loipen.filter(l => l.state && !/nicht|gesperrt|geschlossen/i.test(l.state));
+    // Der Hinweis des Orts ist oft aktueller als die Loipenliste: "Loipen rund um Roggersdorf nicht mehr fahrbar."
+    // bei weiter als "befahrbar" geführter Sportplatzrunde (Holzkirchen, Dez. 2026) – dann gilt alles als geschlossen
+    let infoClosed = p.info && /nicht\s+(mehr\s+)?(be)?fahrbar|nicht\s+(mehr\s+)?gespurt|geschlossen|gesperrt|keine?\s+(Loipen?|Spur)|eingestellt|zu wenig Schnee/i.test(p.info);
+    let open = infoClosed ? [] : loipen.filter(l => l.state && !/nicht|gesperrt|geschlossen/i.test(l.state));
     let round = x => Math.round(x * 10) / 10;
     let classic = round(open.reduce((a, l) => a + l.classic, 0));
     let skating = round(open.reduce((a, l) => a + l.skating, 0));
@@ -362,7 +365,7 @@ async function ats(place) {
         skating: open.length ? skating : null,
         snow: p.snow,
         updated: p.updated,
-        status: open.length ? "open" : loipen.some(l => l.state) ? "closed" : "unknown",
+        status: open.length ? "open" : infoClosed || loipen.some(l => l.state) ? "closed" : "unknown",
         // Nur befahrbare Loipen nennen, sonst den Hinweis des Orts ("Schneebericht für die Saison eingestellt.")
         note: open.length ? `befahrbar: ${open.map(l => l.name).join(", ")}` : p.info || undefined,
     };
