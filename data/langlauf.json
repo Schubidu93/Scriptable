@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T18:33:04.069Z",
+  "generated": "2026-12-09T18:35:41.490Z",
   "areas": [
     {
       "id": "vogt",
@@ -204,16 +204,15 @@
       "region": "muenchen",
       "km": 15.6,
       "name": "Baierbrunn",
-      "url": "http://www.altschuetzen-baierbrunn.de/Loipe.html",
+      "url": "https://www.altschuetzen-baierbrunn.de/loipe",
       "network": null,
       "groomed": null,
       "classic": null,
       "skating": null,
       "snow": null,
-      "updated": "2026-01-12",
+      "updated": "2026-12-09",
       "status": "closed",
-      "note": "Keine Loipe.",
-      "stale": true,
+      "note": "Ein bisschen Schnee ist da, aber wohl noch ein Weilchen hin zur ersten Spur. Wir stehen bereit.",
       "lat": 48.0205,
       "lon": 11.4865
     },
