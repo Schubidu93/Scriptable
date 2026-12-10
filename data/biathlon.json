@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T22:37:14.234Z",
+ "generated": "2026-12-10T14:50:23.867Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
@@ -166,6 +166,33 @@
   "women": {
    "past": [
     {
+     "id": "2026-12-10-Sprint (7,5 km)",
+     "name": "Sprint 7,5 km",
+     "start": "2026-12-10T13:15:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "E. Öberg",
+       "nat": "SWE",
+       "time": ""
+      },
+      {
+       "name": "L. Vittozzi",
+       "nat": "ITA",
+       "time": ""
+      },
+      {
+       "name": "K. Knotten",
+       "nat": "NOR",
+       "time": ""
+      }
+     ],
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
+    },
+    {
      "id": "2026-12-06-Staffel (4 × 6 km)",
      "name": "Staffel 4×6 km",
      "start": "2026-12-06T10:30:00.000Z",
@@ -238,67 +265,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP02SWSP",
-     "name": "Sprint 7,5 km",
-     "start": "2026-12-04T10:25:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "L. Vittozzi",
-       "nat": "ITA",
-       "time": "20:12,6"
-      },
-      {
-       "name": "M. Kirkeeide",
-       "nat": "NOR",
-       "time": "+2,4"
-      },
-      {
-       "name": "O. Michelon",
-       "nat": "FRA",
-       "time": "+15,0"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 5,
-       "name": "J. Hettich-Walz",
-       "nat": "GER",
-       "time": "+32,6"
-      },
-      {
-       "rank": 17,
-       "name": "A. Weidel",
-       "nat": "GER",
-       "time": "+1:10,3"
-      },
-      {
-       "rank": 30,
-       "name": "V. Voigt",
-       "nat": "GER",
-       "time": "+1:21,6"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-10-Sprint (7,5 km)",
-     "name": "Sprint 7,5 km",
-     "start": "2026-12-10T13:15:00.000Z",
-     "place": "Le Grand-Bornand",
-     "nat": "FRA",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-12-Verfolgung (10 km)",
      "name": "Verfolgung 10 km",
@@ -320,6 +289,16 @@
      "podium": [],
      "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
      "timed": true
+    },
+    {
+     "id": "2027-01-02-Sprint (7,5 km)",
+     "name": "Sprint 7,5 km",
+     "start": "2027-01-02T11:00:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   }
