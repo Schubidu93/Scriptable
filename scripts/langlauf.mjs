@@ -5,7 +5,8 @@
 //   Vogt: SC Vogt (Text-Bericht) · Waldburg: ASV Waldburg (Text-Bericht) · Bad Waldsee: Sportpark (Tabelle) · Isny: isny.de (je Loipe offen/zu,
 //   zuletzt gespurt, Tagesmeldung) · Leutkirch: Loipen-Allgäu (km) + Stadt Leutkirch (gespurt am …) ·
 //   Wangen: Loipen-Allgäu (km) + Skilift Berger Höhe/Niederwangen (Loipenzustand mit Datum) ·
-//   Argenbühl, Missen-Wilhams, Heimenkirch, Lindenberg, Scheidegg, Balderschwang: Loipen-Allgäu
+//   Argenbühl, Missen-Wilhams, Heimenkirch, Lindenberg, Scheidegg: Loipen-Allgäu · Balderschwang: Wintersportbericht
+//   der Hörnerdörfer (Intermaps), Ersatz Loipen-Allgäu
 //   (Missen meldet selbst nur über ein Skript-Widget).
 // München: Schneebericht der Alpenregion Tegernsee-Schliersee (je Loipe befahrbar ja/nein, gespurte km) für Holzkirchen
 //   bis Bayrischzell · Lenggries: Tourismus Lenggries (Text) · Baierbrunn: Altschützen (Statuskasten)
@@ -109,6 +110,51 @@ async function loipenAllgaeu(name) {
         status: groomed > 0 || groomedNames.length ? "open" : "closed",
         // Nur die gespurten Loipen nennen ("gespurt: Haslach, Niederwangen - Bergerhoehe")
         note: groomedNames.length ? `gespurt: ${groomedNames.join(", ")}` : undefined,
+    };
+}
+
+// Balderschwang: Wintersportbericht der Hörnerdörfer (Intermaps, eingebettet auf hoernerdoerfer.de/…/wintersportbericht).
+// Abschnitt "Loipen - Klassisch & Skating" → <h3>Balderschwang</h3> → je Loipe Statussymbol (169 offen, 94 geschlossen),
+// Name und Länge. Der Bericht hat keinen Zeitstempel: "Stand" ist der Zeitpunkt der letzten Änderung (siehe main).
+// Schneehöhe von Loipen-Allgäu, das als Ersatzquelle dient.
+const HOERNER = "https://sdds4.intermaps.com/hoernerdoerfer_srm/hoernerdoerfer.aspx";
+
+async function hoernerdoerfer(place) {
+    let html = await load(HOERNER);
+    let start = html.search(/<h2>\s*Loipen\b/i);
+    if (start < 0) throw new Error("Loipenabschnitt nicht gefunden");
+    let section = html.slice(start);
+    let groups = section.split(/<h3>/).slice(1);
+    let group = groups.find(g => text(g.slice(0, g.indexOf("</h3>"))).trim() === place);
+    if (!group) throw new Error(`${place} fehlt im Wintersportbericht`);
+    group = group.split(/<h2>|<div class="legend/)[0];
+    let loipen = [...group.matchAll(/<div class="list-item">([\s\S]*?)<\/div>/g)].map(m => {
+        let icon = /icon_set\/(\d+)\.png/.exec(m[1]);
+        let spans = [...m[1].matchAll(/<span[^>]*>([\s\S]*?)<\/span>/g)].map(x => text(x[1]).trim());
+        let len = /([\d.,]+)\s*km/.exec(spans[1] || "");
+        return { name: spans[0] || "", open: icon && icon[1] === "169", closedIcon: icon && icon[1] === "94", km: len ? num(len[1]) : 0 };
+    }).filter(l => l.name);
+    if (!loipen.length || loipen.some(l => !l.open && !l.closedIcon)) throw new Error("Loipenstatus nicht lesbar");
+    let open = loipen.filter(l => l.open);
+    let round = x => Math.round(x * 10) / 10;
+    let groomed = round(open.reduce((a, l) => a + l.km, 0));
+    let snow = null;
+    try {
+        snow = (await loipenAllgaeu(place)).snow;
+    } catch (e) {
+        console.log(`Loipen-Allgäu (Schnee ${place}): ${e.message}`);
+    }
+    return {
+        network: round(loipen.reduce((a, l) => a + l.km, 0)),
+        groomed,
+        // Der Bericht trennt nicht nach Technik ("Klassisch & Skating")
+        classic: groomed,
+        skating: groomed,
+        snow,
+        updated: null,
+        live: true,
+        status: open.length ? "open" : "closed",
+        note: open.length ? `gespurt: ${open.map(l => l.name).join(", ")}` : undefined,
     };
 }
 
@@ -446,8 +492,9 @@ const AREAS = [
     { id: "scheidegg", lat: 47.5692, lon: 9.8474, region: "allgaeu", km: 45.6, name: "Scheidegg", load: () => loipenAllgaeu("Scheidegg"),
         url: "http://www.loipen-allgaeu.de/loipen.php?name=Scheidegg" },
     // Balderschwang (1044 m, schneesicher): weiter weg, steht im Widget aber immer mit drin (pinned)
-    { id: "balderschwang", lat: 47.4355, lon: 10.1207, region: "allgaeu", km: 62.0, name: "Balderschwang", pinned: true, load: () => loipenAllgaeu("Balderschwang"),
-        url: "http://www.loipen-allgaeu.de/loipen.php?name=Balderschwang" },
+    { id: "balderschwang", lat: 47.4355, lon: 10.1207, region: "allgaeu", km: 62.0, name: "Balderschwang", pinned: true,
+        load: () => hoernerdoerfer("Balderschwang"), url: "https://www.hoernerdoerfer.de/winterurlaub-allgaeu/wintersportbericht",
+        fallback: () => loipenAllgaeu("Balderschwang"), fallbackUrl: "http://www.loipen-allgaeu.de/loipen.php?name=Balderschwang" },
     // Großraum München – Alpenregion Tegernsee-Schliersee, Lenggries und die Vereinsloipe Baierbrunn
     { id: "baierbrunn", lat: 48.0205, lon: 11.4865, region: "muenchen", km: 15.6, name: "Baierbrunn", load: baierbrunn, url: BAIERBRUNN },
     { id: "holzkirchen", lat: 47.8772, lon: 11.7016, region: "muenchen", km: 35.1, name: "Holzkirchen", load: () => ats("Holzkirchen"), url: `${ATS}/schneebericht` },
@@ -495,6 +542,14 @@ async function main() {
     }
     // Immer im Widget anzeigen (auch geschlossen und weiter entfernt)
     areas.forEach(a => { if ((AREAS.find(x => x.id === a.id) || {}).pinned) a.pinned = true; });
+    // Berichte ohne Zeitstempel (Hörnerdörfer): Stand = letzte Änderung von Status oder gespurten km
+    let nowLocal = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit" }).format(new Date()).replace(" ", "T");
+    for (let a of areas.filter(x => x.live)) {
+        let prev = previous[a.id];
+        let same = prev && prev.live && prev.status === a.status && prev.groomed === a.groomed && prev.note === a.note;
+        a.updated = same && prev.updated ? prev.updated : nowLocal;
+    }
     // Koordinaten für die Entfernung ab dem Standort im Widget
     areas.forEach(a => { let def = AREAS.find(x => x.id === a.id); if (def) { a.lat = def.lat; a.lon = def.lon; } });
 
