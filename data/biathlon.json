@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T14:50:23.867Z",
+ "generated": "2026-12-11T07:47:44.255Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
@@ -166,30 +166,50 @@
   "women": {
    "past": [
     {
-     "id": "2026-12-10-Sprint (7,5 km)",
+     "id": "lab-BT2627SWRLCP03SWSP",
      "name": "Sprint 7,5 km",
      "start": "2026-12-10T13:15:00.000Z",
-     "place": "Le Grand-Bornand",
+     "place": "Le Grand Bornand",
      "nat": "FRA",
      "type": "Weltcup",
      "podium": [
       {
        "name": "E. Öberg",
        "nat": "SWE",
-       "time": ""
+       "time": "19:52,4"
       },
       {
        "name": "L. Vittozzi",
        "nat": "ITA",
-       "time": ""
+       "time": "+20,5"
       },
       {
        "name": "K. Knotten",
        "nat": "NOR",
-       "time": ""
+       "time": "+24,3"
       }
      ],
-     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "germans": [
+      {
+       "rank": 5,
+       "name": "J. Kink",
+       "nat": "GER",
+       "time": "+38,3"
+      },
+      {
+       "rank": 22,
+       "name": "M. Fichtner",
+       "nat": "GER",
+       "time": "+1:14,0"
+      },
+      {
+       "rank": 47,
+       "name": "J. Tannheimer",
+       "nat": "GER",
+       "time": "+1:52,7"
+      }
+     ],
+     "source": "lab",
      "timed": true
     },
     {
@@ -374,65 +394,65 @@
    "top": [
     {
      "rank": 1,
-     "name": "O. Michelon",
-     "nat": "FRA",
-     "score": 225
+     "name": "E. Öberg",
+     "nat": "SWE",
+     "score": 301
     },
     {
      "rank": 2,
-     "name": "K. Knotten",
-     "nat": "NOR",
-     "score": 216
+     "name": "L. Vittozzi",
+     "nat": "ITA",
+     "score": 284
     },
     {
      "rank": 3,
-     "name": "J. Simon",
-     "nat": "FRA",
-     "score": 212
+     "name": "K. Knotten",
+     "nat": "NOR",
+     "score": 281
     }
    ],
    "germans": [
     {
-     "rank": 7,
+     "rank": 9,
      "name": "J. Hettich-Walz",
      "nat": "GER",
      "score": 143
     },
     {
-     "rank": 15,
+     "rank": 18,
      "name": "J. Tannheimer",
      "nat": "GER",
      "score": 88
     },
     {
-     "rank": 22,
-     "name": "V. Voigt",
+     "rank": 26,
+     "name": "J. Kink",
      "nat": "GER",
-     "score": 63
+     "score": 69
     }
    ],
    "bestGermans": [
     {
-     "rank": 7,
+     "rank": 9,
      "name": "J. Hettich-Walz",
      "nat": "GER",
      "score": 143
     },
     {
-     "rank": 15,
+     "rank": 18,
      "name": "J. Tannheimer",
      "nat": "GER",
      "score": 88
     },
     {
-     "rank": 22,
-     "name": "V. Voigt",
+     "rank": 26,
+     "name": "J. Kink",
      "nat": "GER",
-     "score": 63
+     "score": 69
     }
    ],
    "nations": [],
-   "count": 64
+   "count": 69
   }
  }
 }
