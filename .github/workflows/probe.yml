@@ -6,19 +6,16 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Intermaps
+      - name: Intermaps Details
         run: |
-          U="https://sdds4.intermaps.com/hoernerdoerfer_srm/hoernerdoerfer.aspx"
-          curl -sSL -m 30 -A "Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)" -o x.html -w "%{http_code} %{size_download}\n" "$U"
-          curl -sS -m 20 -o r.txt -w "robots %{http_code}\n" "https://sdds4.intermaps.com/robots.txt"; head -20 r.txt
+          curl -sSL -m 30 -A "Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)" -o x.html "https://sdds4.intermaps.com/hoernerdoerfer_srm/hoernerdoerfer.aspx"
           python3 - <<'PY'
-          import re,html
+          import re
           t=open('x.html',encoding='utf-8',errors='replace').read()
-          print("scripts:",re.findall(r'<script[^>]+src="([^"]+)"',t)[:10])
-          print("ajax/json:",sorted(set(re.findall(r'["\']([^"\']*(?:\.json|\.ashx|\.asmx|api/)[^"\']*)["\']',t)))[:20])
-          x=re.sub(r'[ \t]+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t))))
-          x=re.sub(r'\n\s*\n+','\n',x)
-          i=x.find('Loipe'); print("TEXT ab Loipe:",x[i-300:i+4000] if i>=0 else x[:3000])
-          for m in list(re.finditer('Balderschwang',t))[:12]:
-              print("BS:",re.sub(r'\s+',' ',t[m.start()-250:m.start()+350]))
+          i=t.find('Legende'); print("LEGENDE:",re.sub(r'\s+',' ',t[i-100:i+1500]))
+          print("HEADINGS:",re.findall(r'<h2>([^<]+)</h2>',t))
+          i=t.find('<table'); print("TABELLE:",re.sub(r'\s+',' ',t[i:i+1800]))
+          for k in ('Stand','aktualisiert','Aktualisiert','Datum','update'):
+              for m in list(re.finditer(k,t))[:3]: print(k,":",re.sub(r'\s+',' ',t[m.start()-150:m.start()+200]))
+          print("ICONS:",sorted(set(re.findall(r'icon_set/(\d+)\.png',t))))
           PY
