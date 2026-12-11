@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T00:27:12.329Z",
+  "generated": "2026-12-11T16:40:12.269Z",
   "areas": [
     {
       "id": "vogt",
@@ -92,13 +92,13 @@
       "name": "Isny",
       "url": "https://www.isny.de/freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html",
       "network": 45.4,
-      "groomed": 0,
-      "classic": 0,
-      "skating": 0,
+      "groomed": 2,
+      "classic": 2,
+      "skating": 2,
       "snow": null,
-      "updated": null,
-      "status": "closed",
-      "note": "alle Loipen geschlossen",
+      "updated": "2026-12-11",
+      "status": "open",
+      "note": "offen: Langlaufstadion",
       "lat": 47.692,
       "lon": 10.0395
     },
@@ -260,7 +260,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-10T09:08",
+      "updated": "2026-12-11T11:11",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -308,7 +308,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-10T09:09",
+      "updated": "2026-12-11T11:11",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -324,9 +324,9 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-10T10:13",
+      "updated": "2026-12-11T09:32",
       "status": "closed",
-      "note": "Loipen: nicht befahrbar",
+      "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
       "lon": 11.862
     },
@@ -341,7 +341,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-10T09:10",
+      "updated": "2026-12-11T11:10",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -357,8 +357,8 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-11-27T09:48",
-      "status": "unknown",
+      "updated": "2026-12-11T08:48",
+      "status": "open",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) ab 28.03.26 wieder in Betrieb!",
       "lat": 47.6832,
       "lon": 11.5764
@@ -374,7 +374,7 @@
       "classic": null,
       "skating": null,
       "snow": 1,
-      "updated": "2026-12-10T09:09",
+      "updated": "2026-12-11T11:10",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -406,9 +406,8 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-10T10:30",
+      "updated": "2026-12-11T09:00",
       "status": "closed",
-      "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-).",
       "lat": 47.6595,
       "lon": 11.9782
     }
