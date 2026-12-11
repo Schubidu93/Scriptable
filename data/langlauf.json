@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T18:35:41.490Z",
+  "generated": "2026-12-11T00:27:12.329Z",
   "areas": [
     {
       "id": "vogt",
@@ -226,8 +226,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 1,
-      "updated": "2026-12-09T09:20",
+      "snow": 0,
+      "updated": "2026-12-10T09:51",
       "status": "closed",
       "note": "Loipen rund um Roggersdorf nicht mehr fahrbar.",
       "lat": 47.8772,
@@ -260,7 +260,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-09T09:04",
+      "updated": "2026-12-10T09:08",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -308,7 +308,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-09T09:04",
+      "updated": "2026-12-10T09:09",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -324,7 +324,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-09T09:07",
+      "updated": "2026-12-10T10:13",
       "status": "closed",
       "note": "Loipen: nicht befahrbar",
       "lat": 47.7346,
@@ -340,8 +340,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 1,
-      "updated": "2026-12-09T09:03",
+      "snow": 0,
+      "updated": "2026-12-10T09:10",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -374,7 +374,7 @@
       "classic": null,
       "skating": null,
       "snow": 1,
-      "updated": "2026-12-09T09:04",
+      "updated": "2026-12-10T09:09",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -406,7 +406,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-09T16:26",
+      "updated": "2026-12-10T10:30",
       "status": "closed",
       "note": "Wir sind bereits in den Vorbereitungen in eine schöne und schneereiche Wintersaison :-).",
       "lat": 47.6595,
