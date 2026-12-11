@@ -6,18 +6,19 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Hoernerdoerfer
+      - name: Intermaps
         run: |
-          curl -sSL -m 30 -A "Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)" -o x.html -w "%{http_code} %{size_download}\n" "https://www.hoernerdoerfer.de/winterurlaub-allgaeu/wintersportbericht"
-          curl -sSL -m 30 -o r.txt "https://www.hoernerdoerfer.de/robots.txt"; head -30 r.txt
+          U="https://sdds4.intermaps.com/hoernerdoerfer_srm/hoernerdoerfer.aspx"
+          curl -sSL -m 30 -A "Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)" -o x.html -w "%{http_code} %{size_download}\n" "$U"
+          curl -sS -m 20 -o r.txt -w "robots %{http_code}\n" "https://sdds4.intermaps.com/robots.txt"; head -20 r.txt
           python3 - <<'PY'
           import re,html
           t=open('x.html',encoding='utf-8',errors='replace').read()
-          i=t.find('id="c3859"'); print("c3859 at",i)
-          seg=t[i:i+40000] if i>=0 else t
-          x=re.sub(r'[ \t]+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',seg))))
+          print("scripts:",re.findall(r'<script[^>]+src="([^"]+)"',t)[:10])
+          print("ajax/json:",sorted(set(re.findall(r'["\']([^"\']*(?:\.json|\.ashx|\.asmx|api/)[^"\']*)["\']',t)))[:20])
+          x=re.sub(r'[ \t]+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t))))
           x=re.sub(r'\n\s*\n+','\n',x)
-          print(x[:5000])
-          print("iframes/scripts:",re.findall(r'<iframe[^>]+src="([^"]+)"',t)[:5], [s for s in re.findall(r'<script[^>]+src="([^"]+)"',t) if 'feratel' in s or 'intermaps' in s or 'snow' in s.lower()][:8])
-          print("Balderschwang ctx:", [re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t[m.start()-300:m.start()+600])) for m in re.finditer('Balderschwang',t)][:3])
+          i=x.find('Loipe'); print("TEXT ab Loipe:",x[i-300:i+4000] if i>=0 else x[:3000])
+          for m in list(re.finditer('Balderschwang',t))[:12]:
+              print("BS:",re.sub(r'\s+',' ',t[m.start()-250:m.start()+350]))
           PY
