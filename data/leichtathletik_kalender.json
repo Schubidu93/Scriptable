@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T23:32:52.988Z",
+  "generated": "2026-12-12T14:51:01.325Z",
   "track": [
     {
       "id": 7242316,
@@ -130,6 +130,15 @@
       "endDate": "2027-01-31"
     },
     {
+      "id": 7249388,
+      "name": "XLI Medio Maraton De Guadalajara Electrolit Nutrido Por Granvita",
+      "venue": "Guadalajara (MEX)",
+      "category": "GL",
+      "group": "World Athletics Label Road Races – Platinum",
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-21"
+    },
+    {
       "id": 7249384,
       "name": "Meishan Renshou Half Marathon",
       "venue": "Meishan (CHN)",
@@ -173,15 +182,6 @@
       "group": "World Athletics Series, World Athletics Road Running Championships",
       "startDate": "2027-03-28",
       "endDate": "2027-03-28"
-    },
-    {
-      "id": 7249872,
-      "name": "Generali Berliner Halbmarathon",
-      "venue": "Berlin (GER)",
-      "category": "C",
-      "group": "World Athletics Label Road Races – Elite",
-      "startDate": "2027-04-04",
-      "endDate": "2027-04-04"
     }
   ]
 }
