@@ -1,10 +1,57 @@
 {
- "generated": "2026-12-11T07:47:44.255Z",
+ "generated": "2026-12-12T01:52:43.416Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP03SMSP",
+     "name": "Sprint 10 km",
+     "start": "2026-12-11T13:15:00.000Z",
+     "place": "Le Grand Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "S. Samuelsson",
+       "nat": "SWE",
+       "time": "22:55,4"
+      },
+      {
+       "name": "C. Wright",
+       "nat": "USA",
+       "time": "+0,8"
+      },
+      {
+       "name": "M. Ponsiluoma",
+       "nat": "SWE",
+       "time": "+12,7"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 10,
+       "name": "P. Nawrath",
+       "nat": "GER",
+       "time": "+45,6"
+      },
+      {
+       "rank": 15,
+       "name": "J. Strelow",
+       "nat": "GER",
+       "time": "+1:01,2"
+      },
+      {
+       "rank": 27,
+       "name": "P. Horn",
+       "nat": "GER",
+       "time": "+1:14,5"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "2026-12-06-Staffel (4 × 7,5 km)",
      "name": "Staffel 4×7,5 km",
@@ -78,67 +125,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP02SMSP",
-     "name": "Sprint 10 km",
-     "start": "2026-12-04T13:15:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "E. Hedegart",
-       "nat": "NOR",
-       "time": "22:56,0"
-      },
-      {
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+15,6"
-      },
-      {
-       "name": "É. Perrot",
-       "nat": "FRA",
-       "time": "+19,0"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 14,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+1:02,2"
-      },
-      {
-       "rank": 16,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+1:03,4"
-      },
-      {
-       "rank": 37,
-       "name": "F. Kaskel",
-       "nat": "GER",
-       "time": "+1:35,3"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-11-Sprint (10 km)",
-     "name": "Sprint 10 km",
-     "start": "2026-12-11T13:15:00.000Z",
-     "place": "Le Grand-Bornand",
-     "nat": "FRA",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-12-Verfolgung (12,5 km)",
      "name": "Verfolgung 12,5 km",
@@ -160,6 +149,16 @@
      "podium": [],
      "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
      "timed": true
+    },
+    {
+     "id": "2027-01-02-Sprint (10 km)",
+     "name": "Sprint 10 km",
+     "start": "2027-01-02T11:00:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   },
@@ -332,63 +331,63 @@
      "rank": 1,
      "name": "C. Wright",
      "nat": "USA",
-     "score": 280
+     "score": 355
     },
     {
      "rank": 2,
      "name": "É. Perrot",
      "nat": "FRA",
-     "score": 275
+     "score": 320
     },
     {
      "rank": 3,
-     "name": "P. Nawrath",
-     "nat": "GER",
-     "score": 185
+     "name": "S. Holm Lægreid",
+     "nat": "NOR",
+     "score": 223
     }
    ],
    "germans": [
     {
-     "rank": 5,
+     "rank": 4,
+     "name": "P. Nawrath",
+     "nat": "GER",
+     "score": 216
+    },
+    {
+     "rank": 6,
      "name": "J. Strelow",
      "nat": "GER",
-     "score": 168
+     "score": 194
     },
     {
-     "rank": 9,
+     "rank": 10,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 135
-    },
-    {
-     "rank": 30,
-     "name": "F. Kaskel",
-     "nat": "GER",
-     "score": 44
+     "score": 149
     }
    ],
    "bestGermans": [
     {
-     "rank": 3,
+     "rank": 4,
      "name": "P. Nawrath",
      "nat": "GER",
-     "score": 185
+     "score": 216
     },
     {
-     "rank": 5,
+     "rank": 6,
      "name": "J. Strelow",
      "nat": "GER",
-     "score": 168
+     "score": 194
     },
     {
-     "rank": 9,
+     "rank": 10,
      "name": "P. Horn",
      "nat": "GER",
-     "score": 135
+     "score": 149
     }
    ],
    "nations": [],
-   "count": 67
+   "count": 70
   },
   "women": {
    "top": [
