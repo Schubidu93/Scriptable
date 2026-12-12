@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T19:29:51.468Z",
+  "generated": "2026-12-12T08:53:13.404Z",
   "areas": [
     {
       "id": "vogt",
@@ -96,7 +96,7 @@
       "classic": 2,
       "skating": 2,
       "snow": null,
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "status": "open",
       "note": "offen: Langlaufstadion",
       "lat": 47.692,
@@ -324,8 +324,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 0,
-      "updated": "2026-12-11T09:32",
+      "snow": 10,
+      "updated": "2026-12-12T09:19",
       "status": "closed",
       "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
@@ -358,7 +358,7 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-12-11T08:48",
+      "updated": "2026-12-12T08:09",
       "status": "open",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) ab 28.03.26 wieder in Betrieb!",
       "lat": 47.6832,
@@ -406,8 +406,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 0,
-      "updated": "2026-12-11T09:00",
+      "snow": 3,
+      "updated": "2026-12-12T09:24",
       "status": "closed",
       "lat": 47.6595,
       "lon": 11.9782
