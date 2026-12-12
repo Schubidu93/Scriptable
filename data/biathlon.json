@@ -1,10 +1,83 @@
 {
- "generated": "2026-12-12T01:52:43.416Z",
+ "generated": "2026-12-12T17:18:28.127Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "2026-12-12-Verfolgung (12,5 km)",
+     "name": "Verfolgung 12,5 km",
+     "start": "2026-12-13T13:45:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "S. Holm Lægreid",
+       "nat": "NOR",
+       "time": ""
+      },
+      {
+       "name": "T. Giacomel",
+       "nat": "ITA",
+       "time": ""
+      },
+      {
+       "name": "É. Perrot",
+       "nat": "FRA",
+       "time": ""
+      }
+     ],
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true
+    },
+    {
+     "id": "lab-BT2627SWRLCP03SMPU",
+     "name": "Verfolgung 12,5 km",
+     "start": "2026-12-12T11:00:00.000Z",
+     "place": "Le Grand Bornand",
+     "nat": "",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "S. Holm Lægreid",
+       "nat": "NOR",
+       "time": "29:53,9"
+      },
+      {
+       "name": "T. Giacomel",
+       "nat": "ITA",
+       "time": "+6,8"
+      },
+      {
+       "name": "S. Samuelsson",
+       "nat": "SWE",
+       "time": "+7,7"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 11,
+       "name": "P. Nawrath",
+       "nat": "GER",
+       "time": "+1:00,9"
+      },
+      {
+       "rank": 14,
+       "name": "J. Strelow",
+       "nat": "GER",
+       "time": "+1:23,9"
+      },
+      {
+       "rank": 22,
+       "name": "P. Horn",
+       "nat": "GER",
+       "time": "+1:48,1"
+      }
+     ],
+     "source": "lab"
+    },
     {
      "id": "lab-BT2627SWRLCP03SMSP",
      "name": "Sprint 10 km",
@@ -51,94 +124,9 @@
      ],
      "source": "lab",
      "timed": true
-    },
-    {
-     "id": "2026-12-06-Staffel (4 × 7,5 km)",
-     "name": "Staffel 4×7,5 km",
-     "start": "2026-12-06T13:15:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "Norwegen",
-       "nat": "NOR",
-       "time": ""
-      },
-      {
-       "name": "Italien",
-       "nat": "ITA",
-       "time": ""
-      },
-      {
-       "name": "Schweden",
-       "nat": "SWE",
-       "time": ""
-      }
-     ],
-     "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
-     "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP02SMPU",
-     "name": "Verfolgung 12,5 km",
-     "start": "2026-12-05T13:30:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "É. Perrot",
-       "nat": "FRA",
-       "time": "31:32,6"
-      },
-      {
-       "name": "S. Holm Lægreid",
-       "nat": "NOR",
-       "time": "+22,7"
-      },
-      {
-       "name": "C. Wright",
-       "nat": "USA",
-       "time": "+28,4"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 9,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+59,5"
-      },
-      {
-       "rank": 13,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+1:31,6"
-      },
-      {
-       "rank": 18,
-       "name": "S. Kaiser",
-       "nat": "GER",
-       "time": "+1:43,9"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-12-Verfolgung (12,5 km)",
-     "name": "Verfolgung 12,5 km",
-     "start": "2026-12-13T13:45:00.000Z",
-     "place": "Le Grand-Bornand",
-     "nat": "FRA",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-13-Massenstart (15 km)",
      "name": "Massenstart 15 km",
@@ -159,11 +147,68 @@
      "type": "Weltcup",
      "podium": [],
      "page": null
+    },
+    {
+     "id": "2027-01-03-Staffel (4 × 7,5 km)",
+     "name": "Staffel 4×7,5 km",
+     "start": "2027-01-03T11:00:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   },
   "women": {
    "past": [
+    {
+     "id": "lab-BT2627SWRLCP03SWPU",
+     "name": "Verfolgung 10 km",
+     "start": "2026-12-12T11:15:00.000Z",
+     "place": "Le Grand Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "M. Kirkeeide",
+       "nat": "NOR",
+       "time": "27:14,3"
+      },
+      {
+       "name": "E. Öberg",
+       "nat": "SWE",
+       "time": "+18,0"
+      },
+      {
+       "name": "O. Michelon",
+       "nat": "FRA",
+       "time": "+24,5"
+      }
+     ],
+     "germans": [
+      {
+       "rank": 15,
+       "name": "M. Fichtner",
+       "nat": "GER",
+       "time": "+1:36,0"
+      },
+      {
+       "rank": 21,
+       "name": "J. Hettich-Walz",
+       "nat": "GER",
+       "time": "+2:07,0"
+      },
+      {
+       "rank": 29,
+       "name": "J. Kink",
+       "nat": "GER",
+       "time": "+2:48,9"
+      }
+     ],
+     "source": "lab",
+     "timed": true
+    },
     {
      "id": "lab-BT2627SWRLCP03SWSP",
      "name": "Sprint 7,5 km",
@@ -237,67 +282,9 @@
      ],
      "page": "Biathlon-Weltcup in Hochfilzen 2026/27",
      "timed": true
-    },
-    {
-     "id": "lab-BT2627SWRLCP02SWPU",
-     "name": "Verfolgung 10 km",
-     "start": "2026-12-05T11:15:00.000Z",
-     "place": "Hochfilzen",
-     "nat": "AUT",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "J. Simon",
-       "nat": "FRA",
-       "time": "28:58,3"
-      },
-      {
-       "name": "K. Knotten",
-       "nat": "NOR",
-       "time": "+5,8"
-      },
-      {
-       "name": "J. Hettich-Walz",
-       "nat": "GER",
-       "time": "+17,4"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 13,
-       "name": "J. Tannheimer",
-       "nat": "GER",
-       "time": "+1:25,1"
-      },
-      {
-       "rank": 19,
-       "name": "V. Voigt",
-       "nat": "GER",
-       "time": "+1:35,5"
-      },
-      {
-       "rank": 27,
-       "name": "M. Fichtner",
-       "nat": "GER",
-       "time": "+2:18,7"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
-    {
-     "id": "2026-12-12-Verfolgung (10 km)",
-     "name": "Verfolgung 10 km",
-     "start": "2026-12-12T11:15:00.000Z",
-     "place": "Le Grand-Bornand",
-     "nat": "FRA",
-     "type": "Weltcup",
-     "podium": [],
-     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
-     "timed": true
-    },
     {
      "id": "2026-12-13-Massenstart (12,5 km)",
      "name": "Massenstart 12,5 km",
@@ -313,6 +300,16 @@
      "id": "2027-01-02-Sprint (7,5 km)",
      "name": "Sprint 7,5 km",
      "start": "2027-01-02T11:00:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
+    },
+    {
+     "id": "2027-01-03-Staffel (4 × 6 km)",
+     "name": "Staffel 4×6 km",
+     "start": "2027-01-03T11:00:00.000Z",
      "place": "Pokljuka",
      "nat": "SLO",
      "type": "Weltcup",
@@ -395,63 +392,63 @@
      "rank": 1,
      "name": "E. Öberg",
      "nat": "SWE",
-     "score": 301
+     "score": 376
     },
     {
      "rank": 2,
      "name": "L. Vittozzi",
      "nat": "ITA",
-     "score": 284
+     "score": 339
     },
     {
      "rank": 3,
-     "name": "K. Knotten",
-     "nat": "NOR",
-     "score": 281
+     "name": "O. Michelon",
+     "nat": "FRA",
+     "score": 335
     }
    ],
    "germans": [
     {
-     "rank": 9,
+     "rank": 10,
      "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 143
+     "score": 163
     },
     {
-     "rank": 18,
+     "rank": 21,
      "name": "J. Tannheimer",
      "nat": "GER",
      "score": 88
     },
     {
-     "rank": 26,
-     "name": "J. Kink",
+     "rank": 23,
+     "name": "M. Fichtner",
      "nat": "GER",
-     "score": 69
+     "score": 86
     }
    ],
    "bestGermans": [
     {
-     "rank": 9,
+     "rank": 10,
      "name": "J. Hettich-Walz",
      "nat": "GER",
-     "score": 143
+     "score": 163
     },
     {
-     "rank": 18,
+     "rank": 21,
      "name": "J. Tannheimer",
      "nat": "GER",
      "score": 88
     },
     {
-     "rank": 26,
-     "name": "J. Kink",
+     "rank": 23,
+     "name": "M. Fichtner",
      "nat": "GER",
-     "score": 69
+     "score": 86
     }
    ],
    "nations": [],
-   "count": 69
+   "count": 71
   }
  }
 }
