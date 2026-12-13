@@ -1,7 +1,10 @@
 // Morgen-Nachricht – liefert der Kurzbefehle-Automation die Werte für die Guten-Morgen-Nachricht (Skriptname in Scriptable: "parkrun"):
 // letzter parkrun und Tage seitdem für bis zu mehrere parkrunner, der nächste parkrun zum Standort und ein täglicher Fakt.
-// Der Fakt ist montags und donnerstags ein markanter Berg, freitags der nächste parkrun, sonst zufällig: Brauerei, Stadion,
-// Laufbahn, Sehenswürdigkeit, Burg/Schloss, See, Aussichtspunkt oder etwas aus Wikipedia zu einem Ort in der Nähe. Ein Fakt kommt frühestens nach 30 Tagen wieder.
+// Der Fakt ist montags und donnerstags ein markanter Berg, dienstags der Reihe nach Brauerei, Stadion, Burg/Schloss, See,
+// Sehenswürdigkeit, Laufbahn (die erste Kategorie mit etwas Neuem), freitags der nächste parkrun, sonst zufällig: Brauerei, Stadion,
+// Laufbahn, Sehenswürdigkeit, Burg/Schloss, See, Aussichtspunkt oder etwas aus Wikipedia zu einem Ort in der Nähe.
+// Nie dieselbe Kategorie wie am Vortag, Neues hat Vorrang, ein Ziel kommt frühestens nach 30 Tagen wieder,
+// und die Formulierung wechselt reihum (jede Kategorie hat mehrere Textvorlagen).
 // Die parkrun-IDs werden beim ersten Start in der App abgefragt und nur in der Keychain dieses iPhones gespeichert
 // (nicht im Skript, nicht auf GitHub). Kein Menü zum Ändern, damit die Automation nie anhält.
 // Optional: Liegt in der Keychain ein Claude-API-Schlüssel unter "anthropic_key", formuliert Claude den Fakt jeden Tag neu.
@@ -183,7 +186,10 @@ async function nearestParkrun(pos) {
 
 // ---------- Täglicher Fakt: Verlauf ----------
 
-// Liste von { key, date }; Einträge älter als REPEAT_AFTER_DAYS fallen weg
+// Liste von { key, cat, tpl, date }; Einträge älter als REPEAT_AFTER_DAYS fallen weg.
+// key: das Ziel (kommt frühestens nach 30 Tagen wieder), cat: Kategorie (nie zwei Tage hintereinander dieselbe),
+// tpl: Nummer der Textvorlage (reihum, damit die Formulierung jedes Mal anders ist)
+let HISTORY = [];
 function loadHistory() {
     let history = [];
     try {
@@ -192,7 +198,26 @@ function loadHistory() {
         history = [];
     }
     let minDate = Date.now() - REPEAT_AFTER_DAYS * DAY;
-    return history.filter(x => x && x.key && x.date >= minDate);
+    HISTORY = history.filter(x => x && (x.key || x.cat) && x.date >= minDate)
+        .map(x => ({ ...x, cat: x.cat || (x.key ? x.key.split(":")[0] : null) }));
+    return HISTORY;
+}
+
+// Kategorie des letzten Fakts vor heute (bei mehreren Läufen am selben Tag zählt der Vortag)
+function yesterdaysCategory() {
+    let today = isoDate(new Date());
+    let earlier = HISTORY.filter(x => x.cat && isoDate(new Date(x.date)) < today).sort((a, b) => b.date - a.date);
+    return earlier.length ? earlier[0].cat : null;
+}
+
+// Textvorlage einer Kategorie: eine, die am längsten nicht dran war (unbenutzte zuerst, sonst zufällig unter ihnen)
+function pickTemplate(cat, count) {
+    let last = {};
+    for (let x of HISTORY) if (x.cat === cat && x.tpl != null && x.tpl < count) last[x.tpl] = Math.max(last[x.tpl] || 0, x.date);
+    let never = [...Array(count).keys()].filter(i => !(i in last));
+    if (never.length) return randomItem(never);
+    let oldest = Math.min(...Object.values(last));
+    return Number(Object.keys(last).find(i => last[i] === oldest));
 }
 
 function saveHistory(history) {
@@ -216,7 +241,9 @@ const OSM_CATEGORIES = {
             e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.`,
             e => `🥾 Gipfel-Tipp: ${e.name} (${eleOf(e)} m), ${fmtKm(e.dist)} km von mir.` + climbText(e),
             e => `⛰️ ${e.name} ragt ${eleOf(e)} m in den Himmel und liegt ${fmtKm(e.dist)} km von mir entfernt.` + climbText(e),
-            e => `🏔️ Berg des Tages: ${e.name}, ${eleOf(e)} m hoch, ${fmtKm(e.dist)} km von mir.` + compareText(e)
+            e => `🏔️ Berg des Tages: ${e.name}, ${eleOf(e)} m hoch, ${fmtKm(e.dist)} km von mir.` + compareText(e),
+            e => `🧗 Gipfelglück wartet: ${e.name} (${eleOf(e)} m) liegt ${fmtKm(e.dist)} km von mir entfernt.` + climbText(e),
+            e => `🏔️ Hoch hinaus: Bis ${e.name} mit ${eleOf(e)} m sind es von mir nur ${fmtKm(e.dist)} km.`
         ]
     },
     brauerei: {
@@ -225,7 +252,11 @@ const OSM_CATEGORIES = {
         sort: byDist,
         texts: [
             e => `🍺 Nach dem Laufen ein Bier? Die nächste Brauerei bei mir ist ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
-            e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt. Prost!`
+            e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt. Prost!`,
+            e => `🍺 Iso-Getränk mal anders: ${e.name} braut nur ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🍻 Für die Regeneration danach: ${e.name}, ${fmtKm(e.dist)} km von mir. Zum Wohl!`,
+            e => `🍺 Bierkultur vor der Haustür: Bis zu ${e.name} sind es von mir aus nur ${fmtKm(e.dist)} km.`,
+            e => `🍻 Kohlenhydrate in flüssiger Form gibt's bei ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     },
     stadion: {
@@ -235,7 +266,11 @@ const OSM_CATEGORIES = {
         sort: byDist,
         texts: [
             e => `🏟️ Stadion-Check: Das nächste Stadion bei mir ist ${e.name}, ${fmtKm(e.dist)} km entfernt.` + capacityText(e),
-            e => `⚽ Lust auf Flutlicht? ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e)
+            e => `⚽ Lust auf Flutlicht? ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e),
+            e => `🏟️ Groundhopping-Tipp: ${e.name}, nur ${fmtKm(e.dist)} km von mir.` + capacityText(e),
+            e => `📣 Hier wird gejubelt: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e),
+            e => `🏟️ Wer hier wohl spielt? ${e.name} ist ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e),
+            e => `⚽ Arena in der Nähe: Bis ${e.name} sind es von mir ${fmtKm(e.dist)} km.` + capacityText(e)
         ]
     },
     laufbahn: {
@@ -248,7 +283,11 @@ const OSM_CATEGORIES = {
         pool: 3,
         texts: [
             e => `🏃 Intervalle gefällig? Die nächste Laufbahn bei mir ist ${e.name ? e.name + ", " : "nur "}${fmtKm(e.dist)} km entfernt.`,
-            e => `⏱️ Tartanbahn-Alarm: ${e.name ? e.name : "Eine 400-m-Bahn"} liegt ${fmtKm(e.dist)} km von mir entfernt.`
+            e => `⏱️ Tartanbahn-Alarm: ${e.name ? e.name : "Eine 400-m-Bahn"} liegt ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🏃 Runden drehen auf Tartan: ${e.name || "Die nächste Laufbahn"} ist ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `⏱️ 400 Meter Wahrheit: ${e.name ? e.name + " liegt" : "Eine Laufbahn liegt"} nur ${fmtKm(e.dist)} km von mir.`,
+            e => `🏃 Bahntraining-Tipp: ${e.name ? e.name + ", " : ""}${fmtKm(e.dist)} km von mir – perfekt für 10 × 400 m.`,
+            e => `⏱️ Wer knackt hier die Bestzeit? ${e.name || "Eine Laufbahn"} wartet ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     },
     sehenswuerdigkeit: {
@@ -258,7 +297,11 @@ const OSM_CATEGORIES = {
         pool: 8,
         texts: [
             e => `📸 Sehenswürdigkeit des Tages: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `🗺️ Ausflugs-Tipp: ${e.name} ist nur ${fmtKm(e.dist)} km von mir entfernt.`
+            e => `🗺️ Ausflugs-Tipp: ${e.name} ist nur ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `📸 Fotomotiv gesucht? ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🧭 Kleiner Abstecher gefällig: ${e.name}, nur ${fmtKm(e.dist)} km von mir.`,
+            e => `🗺️ Kulturprogramm nach dem Lauf: ${e.name} ist ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `📸 Das sollte man gesehen haben: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`
         ]
     },
     burg: {
@@ -267,7 +310,11 @@ const OSM_CATEGORIES = {
         sort: byDist,
         texts: [
             e => `🏰 Ritter-Alarm! ${e.name} liegt nur ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `🏰 Burgen- und Schlösser-Tipp: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`
+            e => `🏰 Burgen- und Schlösser-Tipp: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `👑 Hier wurde früher regiert: ${e.name}, ${fmtKm(e.dist)} km von mir.`,
+            e => `🏰 Mittelalter-Feeling gefällig? ${e.name} ist ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🛡️ Burgfräulein und Ritter gesucht: ${e.name} liegt ${fmtKm(e.dist)} km von mir.`,
+            e => `👑 Königlicher Ausflug: Bis ${e.name} sind es von mir nur ${fmtKm(e.dist)} km.`
         ]
     },
     see: {
@@ -276,7 +323,11 @@ const OSM_CATEGORIES = {
         sort: byDist,
         texts: [
             e => `🏞️ Seen-Tipp für eine schöne Runde: ${e.name}, nur ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `💧 Wasser in Sicht: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`
+            e => `💧 Wasser in Sicht: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🦆 Einmal ums Ufer laufen? ${e.name} ist ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🏞️ Seeblick inklusive: ${e.name}, nur ${fmtKm(e.dist)} km von mir.`,
+            e => `🌊 Abkühlung nach dem Lauf: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `💧 Am Wasser läuft es sich am schönsten: ${e.name}, ${fmtKm(e.dist)} km von mir.`
         ]
     },
     aussicht: {
@@ -285,7 +336,11 @@ const OSM_CATEGORIES = {
         sort: byDist,
         texts: [
             e => `👀 Aussichts-Tipp: ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `🌄 Für den Weitblick: ${e.name} ist nur ${fmtKm(e.dist)} km von mir entfernt.`
+            e => `🌄 Für den Weitblick: ${e.name} ist nur ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🔭 Die Welt von oben: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🌅 Panorama gefällig? ${e.name}, nur ${fmtKm(e.dist)} km von mir.`,
+            e => `👀 Hier lohnt sich der Blick: ${e.name} ist ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🌄 Gute Aussichten: Bis ${e.name} sind es von mir ${fmtKm(e.dist)} km.`
         ]
     }
 };
@@ -474,7 +529,7 @@ async function warmOsmCache(pos, maxMs = 120000) {
     output.cacheWarmed = counts.join(", ");
 }
 
-async function osmFact(cat, pos, used) {
+async function osmFact(cat, pos, used, onlyNew = false) {
     let c = OSM_CATEGORIES[cat];
     let elements = await osmElements(cat, pos);
 
@@ -498,17 +553,20 @@ async function osmFact(cat, pos, used) {
     items.sort(c.sort);
 
     let fresh = items.filter(e => !used.includes(`${cat}:${e.id}`));
+    if (onlyNew && !fresh.length) return null;
     let pool = (fresh.length ? fresh : items).slice(0, c.pool || 5);
     if (!pool.length) return null;
     let e = randomItem(pool);
 
-    let text = randomItem(c.texts)(e);
+    let tpl = pickTemplate(cat, c.texts.length);
+    let text = c.texts[tpl](e);
     let snippet = await wikiSnippet(e.tags.wikipedia);
     let extra = snippet ? bestSentence(snippet, e) : null;
     if (extra) text += ` ${extra}`;
 
     return {
         key: `${cat}:${e.id}`,
+        tpl,
         text,
         details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
             (myAltitude != null ? `Höhe des Absenders: ${Math.round(myAltitude)} m. ` : "") +
@@ -530,6 +588,15 @@ async function wikiFullText(title) {
     return page && page.extract ? page.extract : null;
 }
 
+// Einleitungen für Wikipedia-Fakten, reihum wie die Texte der anderen Kategorien
+const WIKI_INTROS = ["📜 Wusstest du schon?", "🤓 Klugscheißer-Wissen:", "📚 Fun Fact aus meiner Ecke:", "🧐 Schon gewusst?",
+    "📜 Kleine Geschichtsstunde:", "💡 Heute gelernt:"];
+let WIKI_INTRO_USED = null;
+function wikiIntro() {
+    WIKI_INTRO_USED = pickTemplate("geschichte", WIKI_INTROS.length);
+    return WIKI_INTROS[WIKI_INTRO_USED];
+}
+
 async function wikiFact(pos, used) {
     let gs = await getJSON("https://de.wikipedia.org/w/api.php?action=query&list=geosearch&format=json" +
         `&gscoord=${pos.latitude}%7C${pos.longitude}&gsradius=10000&gslimit=50`);
@@ -546,7 +613,8 @@ async function wikiFact(pos, used) {
             let full = (await wikiFullText(p.title).catch(() => null)) || s.extract;
             return {
                 key: `geschichte:${p.title}`,
-                text: `📜 Wusstest du schon? ${shorten(s.extract, 260)}`,
+                text: `${wikiIntro()} ${shorten(s.extract, 260)}`,
+                tpl: WIKI_INTRO_USED,
                 funny: true,
                 details: `Kategorie: Kurioses aus der Gegend. Wikipedia-Artikel „${p.title}“ ` +
                     `(${fmtKm(p.dist / 1000)} km vom Absender entfernt):\n${full}`
@@ -558,7 +626,8 @@ async function wikiFact(pos, used) {
         if (!first) continue;
         return {
             key: `geschichte:${p.title}`,
-            text: `📜 Wusstest du schon? ${first}`,
+            text: `${wikiIntro()} ${first}`,
+            tpl: WIKI_INTRO_USED,
             details: `Kategorie: Wissenswertes. Wikipedia-Artikel „${p.title}“: ${shorten(s.extract, 1200)}`
         };
     }
@@ -623,22 +692,30 @@ async function dailyFact(pos) {
     let history = loadHistory();
     let used = history.map(x => x.key);
 
-    // Wochenplan: Mo + Do Berg, Fr parkrun (morgen ist Samstag), sonst zufällig aus den übrigen Kategorien
+    // Wochenplan: Mo + Do Berg, Di feste Reihenfolge, Fr parkrun (morgen ist Samstag), sonst zufällig.
+    // Nie dieselbe Kategorie wie am Vortag; zuerst nur Ziele, die noch nicht dran waren ("immer was Neues").
     let day = new Date().getDay();
     let others = ["brauerei", "stadion", "laufbahn", "sehenswuerdigkeit", "sehenswuerdigkeit", "burg", "see", "aussicht", "geschichte"];
+    const TUESDAY = ["brauerei", "stadion", "burg", "see", "sehenswuerdigkeit", "laufbahn"];
+    let yesterday = yesterdaysCategory();
     let tries;
     if (FORCE_CATEGORY) tries = [FORCE_CATEGORY];
     else if (day === 5) tries = ["parkrun"];
     else if (day === 1 || day === 4) tries = ["berg"].concat([...new Set(shuffle(others))]);
+    else if (day === 2) tries = TUESDAY.concat([...new Set(shuffle(others))], ["berg"]);
     else tries = [...new Set(shuffle(others))].concat(["berg"]);
     // Reserve in dieser Reihenfolge: Wikipedia (fast immer erreichbar), dann parkrun
     tries = [...new Set(tries.concat(["geschichte", "parkrun"]))];
+    if (!FORCE_CATEGORY && yesterday && yesterday !== "parkrun") tries = tries.filter(c => c !== yesterday).concat([yesterday]);
+    // Erster Durchgang nur mit Neuem, zweiter (falls nichts Neues in der Nähe) auch mit schon Dagewesenem
+    let osmTries = tries.filter(c => OSM_CATEGORIES[c]);
+    tries = tries.map(c => ({ cat: c, onlyNew: !!OSM_CATEGORIES[c] })).concat(osmTries.map(c => ({ cat: c, onlyNew: false })));
 
     let fact = null;
     let factErrors = [];
     let overpassDown = false;
     let started = Date.now();
-    for (let cat of tries) {
+    for (let { cat, onlyNew } of tries) {
         let isOsm = !!OSM_CATEGORIES[cat];
         // Overpass hat in diesem Lauf schon versagt: nur noch Kategorien mit gespeicherten Daten für hier versuchen
         if (isOsm && overpassDown && !loadOsmCache()[osmCacheKey(cat, pos)]) continue;
@@ -647,7 +724,7 @@ async function dailyFact(pos) {
         try {
             if (cat === "parkrun") fact = parkrunFact();
             else if (cat === "geschichte") fact = await wikiFact(pos, used);
-            else fact = await osmFact(cat, pos, used);
+            else fact = await osmFact(cat, pos, used, onlyNew);
         } catch (e) {
             factErrors.push(`${cat}: ${e}`);
             if (isOsm) overpassDown = true;
@@ -662,10 +739,8 @@ async function dailyFact(pos) {
     if (!fact) throw new Error(factErrors.join(" | ") || "nichts gefunden");
 
     output.dailyFact = (await polishWithClaude(fact.details, output.ort)) || fact.text;
-    if (fact.key) {
-        history.push({ key: fact.key, date: Date.now() });
-        saveHistory(history);
-    }
+    history.push({ key: fact.key || null, cat: output.dailyFactCategory, tpl: fact.tpl ?? null, date: Date.now() });
+    saveHistory(history);
 }
 
 // ---------- Protokoll ----------
