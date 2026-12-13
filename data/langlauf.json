@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T08:53:13.404Z",
+  "generated": "2026-12-13T01:22:25.594Z",
   "areas": [
     {
       "id": "vogt",
@@ -96,7 +96,7 @@
       "classic": 2,
       "skating": 2,
       "snow": null,
-      "updated": "2026-12-12",
+      "updated": "2026-12-13",
       "status": "open",
       "note": "offen: Langlaufstadion",
       "lat": 47.692,
@@ -404,11 +404,12 @@
       "url": "https://www.bayrischzell.de/schneebericht",
       "network": null,
       "groomed": 0,
-      "classic": null,
-      "skating": null,
+      "classic": 0,
+      "skating": 0,
       "snow": 3,
-      "updated": "2026-12-12T09:24",
-      "status": "closed",
+      "updated": "2026-12-12T10:04",
+      "status": "open",
+      "note": "befahrbar: Kloo-Ascher Runde, Streinalm Runde",
       "lat": 47.6595,
       "lon": 11.9782
     }
