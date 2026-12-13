@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-12T14:48:08.927Z",
+  "generated": "2026-12-13T06:25:58.688Z",
   "region": "Welt",
   "days": 7,
-  "from": "2026-12-05",
-  "to": "2026-12-12",
+  "from": "2026-12-06",
+  "to": "2026-12-13",
   "women": [
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14758189",
@@ -16,7 +16,7 @@
       "date": "06 DEC 2026",
       "score": 1256,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14758189"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14731840",
@@ -29,7 +29,7 @@
       "date": "06 DEC 2026",
       "score": 1249,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14731840"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14585818",
@@ -42,7 +42,7 @@
       "date": "06 DEC 2026",
       "score": 1247,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14585818"
     },
     {
       "athlete": "https://worldathletics.org/athletes/kenya/gladys-kwamboka-15071402",
@@ -55,7 +55,7 @@
       "date": "06 DEC 2026",
       "score": 1241,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/kenya/gladys-kwamboka-15071402"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14679812",
@@ -68,7 +68,7 @@
       "date": "06 DEC 2026",
       "score": 1230,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14679812"
     }
   ],
   "men": [
@@ -83,7 +83,7 @@
       "date": "06 DEC 2026",
       "score": 1257,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14774179"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14969014",
@@ -96,7 +96,7 @@
       "date": "06 DEC 2026",
       "score": 1251,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14969014"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14840778",
@@ -109,7 +109,7 @@
       "date": "06 DEC 2026",
       "score": 1248,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14840778"
     },
     {
       "athlete": "https://worldathletics.org/athletes/ethiopia/feyisa-mulu-15193715",
@@ -122,7 +122,7 @@
       "date": "06 DEC 2026",
       "score": 1229,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/ethiopia/feyisa-mulu-15193715"
     },
     {
       "athlete": "https://worldathletics.org/athletes/athlete=14855730",
@@ -135,7 +135,7 @@
       "date": "06 DEC 2026",
       "score": 1206,
       "event": "Marathon",
-      "url": "https://worldathletics.org/competition/calendar-results/results/7235578"
+      "url": "https://worldathletics.org/athletes/athlete=14855730"
     }
   ]
 }
