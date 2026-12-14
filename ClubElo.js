@@ -1,7 +1,7 @@
 // ClubElo – die besten Vereine nach Elo, mit Veränderung zum Vormonat.
 // Die Daten holt alle 6 Stunden ein GitHub-Workflow (scripts/clubelo.mjs); das Widget zeigt nur gespeicherte
 // Daten (GitHub-Datei oder der Stand auf dem iPhone). Antippen lädt in der App direkt von clubelo.com und speichert.
-// Kleines Widget: Top 5. Mittleres Widget: Top 14, großes Widget: Top 30 – je in zwei Spalten mit Flaggen und Elo-Änderung.
+// Kleines Widget: Top 5. Mittleres Widget: Top 16, großes Widget: Top 30 – je in zwei Spalten mit Flaggen und Elo-Änderung.
 
 const DATA_URL = "https://raw.githubusercontent.com/Schubidu93/Scriptable/main/data/clubelo.json";
 
@@ -188,6 +188,12 @@ function addHeader(widget, data, compact) {
     addLabel(header, compact ? "ClubElo" : "⚽️ ClubElo", Font.semiboldSystemFont(compact ? 13 : 15), WHITE);
     header.addSpacer();
     let info = `ggü. ${compact ? "Vormonat" : "vor 30 Tagen"}${data && data.stale ? " · älterer Stand" : ""}`;
+    // Im mittleren Widget steht die Uhrzeit oben, damit unten Platz für mehr Zeilen bleibt
+    if (data && FAMILY === "medium") {
+        let df = new DateFormatter();
+        df.dateFormat = new Date(UPDATED).toDateString() === new Date().toDateString() ? "HH:mm" : "dd.MM. HH:mm";
+        info += ` · ${df.string(new Date(UPDATED))}`;
+    }
     addLabel(header, info, Font.semiboldSystemFont(compact ? 8 : 10), WHITE, 0.55);
 }
 
@@ -217,7 +223,7 @@ function addMediumRow(stack, c) {
     row.centerAlignContent();
     let rank = row.addStack();
     rank.size = new Size(13, 0);
-    addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(10), WHITE, 0.6);
+    addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(10), WHITE, 0.6).minimumScaleFactor = 1;
     let change = rankChange(c);
     let changeCol = row.addStack();
     changeCol.size = new Size(16, 0);
@@ -228,7 +234,7 @@ function addMediumRow(stack, c) {
     name.minimumScaleFactor = 1;
     row.addSpacer(1);
     row.addSpacer();
-    addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(9), WHITE, 0.85);
+    addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(9), WHITE, 0.85).minimumScaleFactor = 1;
     let trend = eloTrend(c);
     let diff = addColumn(row, 29);
     let label = addLabel(diff, trend.text, Font.semiboldMonospacedSystemFont(9), trend.color);
@@ -247,15 +253,15 @@ function buildSmall(widget, data) {
 
 function buildMedium(widget, data) {
     addHeader(widget, data, false);
-    widget.addSpacer(6);
+    widget.addSpacer(FAMILY === "large" ? 6 : 4);
     let row = widget.addStack();
-    let rows = FAMILY === "large" ? 15 : 7;  // Zeilen je Spalte
+    let rows = FAMILY === "large" ? 15 : 8;  // Zeilen je Spalte
     [data.clubs.slice(0, rows), data.clubs.slice(rows, 2 * rows)].forEach((list, i) => {
         if (i > 0) row.addSpacer(10);
         let col = row.addStack();
         col.layoutVertically();
         list.forEach((c, j) => {
-            if (j > 0) col.addSpacer(FAMILY === "large" ? 5 : 2);
+            if (j > 0) col.addSpacer(FAMILY === "large" ? 5 : 1);
             addMediumRow(col, c);
         });
         col.addSpacer();
@@ -285,7 +291,7 @@ async function createWidget() {
     }
     if (FAMILY === "medium" || FAMILY === "large") buildMedium(widget, data);
     else buildSmall(widget, data);
-    addUpdated(widget);
+    if (FAMILY !== "medium") addUpdated(widget);
     return widget;
 }
 
