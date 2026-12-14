@@ -249,6 +249,25 @@ async function openMoreFilters(page) {
 }
 
 // Bereich aus der alten Abfrage: Welt, Land (Federations) oder Kontinent (Area)
+// Zur nächsten Seite blättern (Knopf „Next page“) und warten, bis andere Zeilen in der Tabelle stehen
+async function nextPage(page, firstCells) {
+    let next = page.locator("button[aria-label='Next page']").first();
+    if (!(await next.count()) || await next.isDisabled()) return false;
+    let key = c => `${c.position}|${c.athleteName}|${c.result}`;
+    let before = key(firstCells || {});
+    await next.focus();
+    await page.keyboard.press("Enter");
+    let changed = await page.waitForFunction(old => {
+        let row = document.querySelector("[role=row][row-index='0']");
+        if (!row) return false;
+        let cells = {};
+        for (let c of row.querySelectorAll("[role=gridcell][col-id]")) cells[c.getAttribute("col-id")] = c.innerText.replace(/\s+/g, " ").trim();
+        return cells.result && cells.result.replace(/[\s\u200b-\u200d\ufeff]/g, "") && `${cells.position}|${cells.athleteName}|${cells.result}` !== old;
+    }, before, { timeout: 15000 }).then(() => true).catch(() => false);
+    if (changed) await settle(page);
+    return changed;
+}
+
 function regionOf(query = "") {
     let params = new URLSearchParams(query);
     let type = params.get("regionType") || "world";
@@ -304,7 +323,8 @@ function toRow(cells) {
 //   bestOnly:  nur die beste Leistung je Athlet (sonst „All“)
 //   season:    Jahr – Saison-Topliste statt All-Time-Liste
 //   page:      Seite (je 50 Zeilen)
-export async function loadToplist(gender, [group, slug, label], { query, from, to, bestOnly = false, season, page: pageNo = 1 } = {}) {
+//   onPage:    (Zeilen, Seite) => true, wenn auch die nächste Seite gelesen werden soll (höchstens maxPages Seiten)
+export async function loadToplist(gender, [group, slug, label], { query, from, to, bestOnly = false, season, page: pageNo = 1, onPage, maxPages = 1 } = {}) {
     let event = NEW_EVENTS[slug];
     if (!event) return { label, status: "unbekannte Disziplin", rows: [] };
     let [code, waLabel] = event;
@@ -372,19 +392,27 @@ export async function loadToplist(gender, [group, slug, label], { query, from, t
         }
         if (problems.length) return { label, status: `falsche Liste: ${problems.join(", ")}`, rows: [] };
 
-        await page.locator("[role=row][row-index]").first().waitFor({ timeout: 8000 }).catch(() => {});
-        let cells = await readRows(page);
-        if (DEBUG && cells.length > 2 && !loadToplist.shown) {
-            loadToplist.shown = true;
-            console.log(`Spalten: ${Object.keys(cells[2]).join(" | ")} · Beispiel ${JSON.stringify(cells[2])}`);
+        // Seite für Seite lesen; onPage(Zeilen der Seite) entscheidet, ob die nächste Seite gebraucht wird
+        let all = [];
+        for (;;) {
+            await page.locator("[role=row][row-index]").first().waitFor({ timeout: 8000 }).catch(() => {});
+            let cells = await readRows(page);
+            if (DEBUG && cells.length > 2 && !loadToplist.shown) {
+                loadToplist.shown = true;
+                console.log(`Spalten: ${Object.keys(cells[2]).join(" | ")} · Beispiel ${JSON.stringify(cells[2])}`);
+            }
+            let rows = cells.map(toRow).filter(r => r.mark && r.name).map(r => ({ ...r, event: label }));
+            // Sicherheitsnetz: Leistungen außerhalb des Zeitraums heißen, dass der Filter nicht gegriffen hat
+            let day = r => parseDate(r.date) && isoDate(parseDate(r.date));
+            if (range && rows.some(r => day(r) && (day(r) < range[0] || day(r) > range[1])))
+                return { label, status: "falsche Liste: Zeitraum nicht angewendet", rows: [] };
+            if (DEBUG) console.log(`  ${gender} ${label}${season ? ` ${season}` : ""}${region ? ` ${region.label}` : ""} S.${pageNo}: ${rows.length} Zeilen`);
+            all = all.concat(rows);
+            if (!onPage || !rows.length || pageNo >= maxPages || !onPage(rows, pageNo)) break;
+            if (!(await nextPage(page, cells[0]))) break;
+            pageNo++;
         }
-        let rows = cells.map(toRow).filter(r => r.mark && r.name);
-        // Sicherheitsnetz: Leistungen außerhalb des Zeitraums heißen, dass der Filter nicht gegriffen hat
-        let day = r => parseDate(r.date) && isoDate(parseDate(r.date));
-        if (range && rows.some(r => day(r) && (day(r) < range[0] || day(r) > range[1])))
-            return { label, status: "falsche Liste: Zeitraum nicht angewendet", rows: [] };
-        if (DEBUG) console.log(`  ${gender} ${label}${season ? ` ${season}` : ""}${region ? ` ${region.label}` : ""} S.${pageNo}: ${rows.length} Zeilen`);
-        return { label, status: 200, rows: rows.map(r => ({ ...r, event: label })) };
+        return { label, status: 200, rows: all, pages: pageNo };
     } catch (e) {
         return { label, status: String(e.message || e).split("\n")[0], rows: [] };
     } finally {
