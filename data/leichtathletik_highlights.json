@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T06:27:16.355Z",
+  "generated": "2026-12-14T15:17:09.503Z",
   "items": [
     {
       "type": "ER",
@@ -230,28 +230,28 @@
     },
     {
       "type": "WT",
-      "label": "Platz 8 ewig Welt",
-      "priority": 62,
-      "rank": 8,
+      "label": "Platz 10 ewig Welt",
+      "priority": 60,
+      "rank": 10,
       "records": [],
       "badges": [
         {
           "type": "WT",
-          "rank": 8
+          "rank": 10
         }
       ],
       "lists": [
         "world"
       ],
-      "gender": "men",
+      "gender": "women",
       "event": "Halbmarathon",
-      "name": "Rodrigue KWIZERA",
-      "nat": "BDI",
-      "mark": "58:03",
+      "name": "Daisilah JERONO",
+      "nat": "KEN",
+      "mark": "1:04:11",
       "wind": "",
       "venue": "Valencia (ESP)",
       "date": "25 OCT 2026",
-      "score": 1266
+      "score": 1252
     }
   ],
   "scopes": {
@@ -433,31 +433,6 @@
       },
       {
         "type": "WT",
-        "label": "Platz 8 ewig Welt",
-        "priority": 62,
-        "rank": 8,
-        "records": [],
-        "badges": [
-          {
-            "type": "WT",
-            "rank": 8
-          }
-        ],
-        "lists": [
-          "world"
-        ],
-        "gender": "men",
-        "event": "Halbmarathon",
-        "name": "Rodrigue KWIZERA",
-        "nat": "BDI",
-        "mark": "58:03",
-        "wind": "",
-        "venue": "Valencia (ESP)",
-        "date": "25 OCT 2026",
-        "score": 1266
-      },
-      {
-        "type": "WT",
         "label": "Platz 10 ewig Welt",
         "priority": 60,
         "rank": 10,
@@ -480,6 +455,31 @@
         "venue": "Valencia (ESP)",
         "date": "25 OCT 2026",
         "score": 1252
+      },
+      {
+        "type": "WT",
+        "label": "Platz 10 ewig Welt",
+        "priority": 60,
+        "rank": 10,
+        "records": [],
+        "badges": [
+          {
+            "type": "WT",
+            "rank": 10
+          }
+        ],
+        "lists": [
+          "world"
+        ],
+        "gender": "men",
+        "event": "Halbmarathon",
+        "name": "Rodrigue KWIZERA",
+        "nat": "BDI",
+        "mark": "58:03",
+        "wind": "",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "score": 1266
       },
       {
         "type": "WT",
@@ -587,14 +587,14 @@
       },
       {
         "type": "ET",
-        "label": "Platz 6 ewig Europa",
-        "priority": 44,
-        "rank": 6,
+        "label": "Platz 7 ewig Europa",
+        "priority": 43,
+        "rank": 7,
         "records": [],
         "badges": [
           {
             "type": "ET",
-            "rank": 6
+            "rank": 7
           }
         ],
         "lists": [
@@ -677,21 +677,16 @@
           {
             "type": "ER",
             "rank": 1
-          },
-          {
-            "type": "WT",
-            "rank": 10
           }
         ],
         "lists": [
-          "europe",
-          "world"
+          "europe"
         ],
         "gender": "men",
         "event": "Halbmarathon",
         "name": "Andreas ALMGREN",
         "nat": "SWE",
-        "mark": "58:06",
+        "mark": "58:06 AR",
         "wind": "",
         "venue": "København (DEN)",
         "date": "20 SEP 2026",
@@ -838,7 +833,7 @@
         "mark": "1:07:24",
         "wind": "",
         "venue": "Köln (GER)",
-        "date": "04 OCT 2026",
+        "date": "4 OCT 2026",
         "score": 1184
       },
       {

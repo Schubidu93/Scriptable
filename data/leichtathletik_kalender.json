@@ -1,185 +1,185 @@
 {
-  "generated": "2026-12-13T06:27:55.372Z",
+  "generated": "2026-12-14T15:27:59.326Z",
   "track": [
     {
-      "id": 7242316,
+      "id": "2027-01-08|Oceania Combined Events and Pole Vault Championships",
       "name": "Oceania Combined Events and Pole Vault Championships",
       "venue": "QSAC State Athletics Facility, Nathan, Brisbane (AUS)",
       "category": "GL",
-      "group": "Area Senior Outdoor Championships, Area Senior CE Championships",
+      "group": null,
       "startDate": "2027-01-08",
       "endDate": "2027-01-10"
     },
     {
-      "id": 7240618,
+      "id": "2027-01-27|Belgrade Indoor Meeting",
       "name": "Belgrade Indoor Meeting",
       "venue": "Atletska dvorana, Beograd (SRB)",
       "category": "A",
-      "group": "World Athletics Indoor Tour – Gold",
+      "group": null,
       "startDate": "2027-01-27",
       "endDate": "2027-01-27"
     },
     {
-      "id": 7244483,
+      "id": "2027-01-27|International Jump-Meeting Cottbus",
       "name": "International Jump-Meeting Cottbus",
       "venue": "Lausitz-Arena, Cottbus (GER)",
       "category": "B",
-      "group": "World Athletics Indoor Tour – Silver",
+      "group": null,
       "startDate": "2027-01-27",
       "endDate": "2027-01-27"
     },
     {
-      "id": 7238588,
+      "id": "2027-02-02|Czech Indoor Gala",
       "name": "Czech Indoor Gala",
       "venue": "Atletická hala, Ostrava (CZE)",
       "category": "A",
-      "group": "World Athletics Indoor Tour – Gold",
+      "group": null,
       "startDate": "2027-02-02",
       "endDate": "2027-02-02"
     },
     {
-      "id": 7240482,
+      "id": "2027-02-04|World Indoor Tour Gold Madrid",
       "name": "World Indoor Tour Gold Madrid",
       "venue": "Gallur, Madrid (ESP)",
       "category": "A",
-      "group": "World Athletics Indoor Tour – Gold",
+      "group": null,
       "startDate": "2027-02-04",
       "endDate": "2027-02-04"
     },
     {
-      "id": 7244481,
+      "id": "2027-02-05|ISTAF Indoor",
       "name": "ISTAF Indoor",
       "venue": "Uber Arena, Berlin (GER)",
       "category": "B",
-      "group": "World Athletics Indoor Tour – Silver",
+      "group": null,
       "startDate": "2027-02-05",
       "endDate": "2027-02-05"
     },
     {
-      "id": 7242037,
+      "id": "2027-02-07|INIT Indoor Meeting Karlsruhe",
       "name": "INIT Indoor Meeting Karlsruhe",
       "venue": "Europahalle, Karlsruhe (GER)",
       "category": "A",
-      "group": "World Athletics Indoor Tour – Gold",
+      "group": null,
       "startDate": "2027-02-07",
       "endDate": "2027-02-07"
     },
     {
-      "id": 7240481,
+      "id": "2027-02-10|Meeting Hauts-de-France Pas-de-Calais Trophée EDF",
       "name": "Meeting Hauts-de-France Pas-de-Calais Trophée EDF",
       "venue": "Arena Stade Couvert, Liévin (FRA)",
       "category": "A",
-      "group": "World Athletics Indoor Tour – Gold",
+      "group": null,
       "startDate": "2027-02-10",
       "endDate": "2027-02-10"
     },
     {
-      "id": 7244478,
+      "id": "2027-02-13|ISTAF INDOOR Düsseldorf",
       "name": "ISTAF INDOOR Düsseldorf",
       "venue": "PSD Bank Dome, Düsseldorf (GER)",
       "category": "B",
-      "group": "World Athletics Indoor Tour – Silver",
+      "group": null,
       "startDate": "2027-02-13",
       "endDate": "2027-02-13"
     },
     {
-      "id": 7238748,
+      "id": "2027-02-14|ORLEN Copernicus Cup Toruń",
       "name": "ORLEN Copernicus Cup Toruń",
       "venue": "Arena Toruń, Toruń (POL)",
       "category": "A",
-      "group": "World Athletics Indoor Tour – Gold",
+      "group": null,
       "startDate": "2027-02-14",
       "endDate": "2027-02-14"
     }
   ],
   "road": [
     {
-      "id": 7238772,
+      "id": "2026-12-20|Bangsaen21",
       "name": "Bangsaen21",
       "venue": "Chon Buri (THA)",
       "category": "GL",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2026-12-20",
       "endDate": "2026-12-20"
     },
     {
-      "id": 7249329,
+      "id": "2027-01-10|2027 C&D Xiamen Marathon",
       "name": "2027 C&D Xiamen Marathon",
       "venue": "Xiamen (CHN)",
       "category": "GW",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-01-10",
       "endDate": "2027-01-10"
     },
     {
-      "id": 7249330,
+      "id": "2027-01-31|Osaka Women's Marathon",
       "name": "Osaka Women's Marathon",
       "venue": "Osaka (JPN)",
       "category": "GW",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-01-31",
       "endDate": "2027-01-31"
     },
     {
-      "id": 7249388,
+      "id": "2027-02-21|XLI Medio Maraton De Guadalajara Electrolit Nutrido Por Granvita",
       "name": "XLI Medio Maraton De Guadalajara Electrolit Nutrido Por Granvita",
       "venue": "Guadalajara (MEX)",
       "category": "GL",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-02-21",
       "endDate": "2027-02-21"
     },
     {
-      "id": 7249384,
+      "id": "2027-02-28|Meishan Renshou Half Marathon",
       "name": "Meishan Renshou Half Marathon",
       "venue": "Meishan (CHN)",
       "category": "GL",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-02-28",
       "endDate": "2027-02-28"
     },
     {
-      "id": 7249335,
+      "id": "2027-03-07|Tokyo Marathon",
       "name": "Tokyo Marathon",
       "venue": "Tokyo (JPN)",
       "category": "GW",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-03-07",
       "endDate": "2027-03-07"
     },
     {
-      "id": 7249336,
+      "id": "2027-03-14|Nagoya Women's Marathon",
       "name": "Nagoya Women's Marathon",
       "venue": "Nagoya (JPN)",
       "category": "GW",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-03-14",
       "endDate": "2027-03-14"
     },
     {
-      "id": 7249337,
+      "id": "2027-03-21|Seoul Marathon",
       "name": "Seoul Marathon",
       "venue": "Seoul (KOR)",
       "category": "GW",
-      "group": "World Athletics Label Road Races – Platinum",
+      "group": null,
       "startDate": "2027-03-21",
       "endDate": "2027-03-21"
     },
     {
-      "id": 7138986,
+      "id": "2027-03-28|World Athletics Road Running Championships Yangzhou 2027",
       "name": "World Athletics Road Running Championships Yangzhou 2027",
       "venue": "Yangzhou (CHN)",
       "category": "GW",
-      "group": "World Athletics Series, World Athletics Road Running Championships",
+      "group": null,
       "startDate": "2027-03-28",
       "endDate": "2027-03-28"
     },
     {
-      "id": 7249872,
+      "id": "2027-04-04|Generali Berliner Halbmarathon",
       "name": "Generali Berliner Halbmarathon",
       "venue": "Berlin (GER)",
       "category": "C",
-      "group": "World Athletics Label Road Races – Elite",
+      "group": null,
       "startDate": "2027-04-04",
       "endDate": "2027-04-04"
     }
