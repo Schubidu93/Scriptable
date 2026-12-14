@@ -1,0 +1,87 @@
+{
+  "generated": "2026-12-14T09:49:43.127Z",
+  "date": "2026-12-14",
+  "compareDate": "2026-11-14",
+  "clubs": [
+    {
+      "rank": 1,
+      "club": "Barcelona",
+      "country": "ESP",
+      "elo": 2049,
+      "prevRank": 3,
+      "prevElo": 2033
+    },
+    {
+      "rank": 2,
+      "club": "Arsenal",
+      "country": "ENG",
+      "elo": 2026,
+      "prevRank": 1,
+      "prevElo": 2047
+    },
+    {
+      "rank": 3,
+      "club": "Real Madrid",
+      "country": "ESP",
+      "elo": 2008,
+      "prevRank": 5,
+      "prevElo": 2001
+    },
+    {
+      "rank": 4,
+      "club": "Bayern München",
+      "country": "GER",
+      "elo": 1998,
+      "prevRank": 2,
+      "prevElo": 2047
+    },
+    {
+      "rank": 5,
+      "club": "Paris SG",
+      "country": "FRA",
+      "elo": 1994,
+      "prevRank": 6,
+      "prevElo": 1990
+    },
+    {
+      "rank": 6,
+      "club": "Man City",
+      "country": "ENG",
+      "elo": 1988,
+      "prevRank": 4,
+      "prevElo": 2003
+    },
+    {
+      "rank": 7,
+      "club": "Internazionale",
+      "country": "ITA",
+      "elo": 1942,
+      "prevRank": 7,
+      "prevElo": 1950
+    },
+    {
+      "rank": 8,
+      "club": "Liverpool",
+      "country": "ENG",
+      "elo": 1928,
+      "prevRank": 8,
+      "prevElo": 1938
+    },
+    {
+      "rank": 9,
+      "club": "Dortmund",
+      "country": "GER",
+      "elo": 1910,
+      "prevRank": 11,
+      "prevElo": 1901
+    },
+    {
+      "rank": 10,
+      "club": "Atlético",
+      "country": "ESP",
+      "elo": 1906,
+      "prevRank": 9,
+      "prevElo": 1911
+    }
+  ]
+}
