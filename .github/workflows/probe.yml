@@ -6,15 +6,10 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: ClubElo Links
+      - name: WA Toplists
         run: |
-          curl -sSL -m 25 -o y.html -A "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" https://clubelo.com/Ranking
-          python3 -c "
-          import re
-          t=open('y.html',errors='replace').read()
-          i=t.find('JSSortableEloTable'); 
-          for m in list(re.finditer('JSSortableEloTable',t))[:3]: print('JS:',re.sub(r'\s+',' ',t[m.start()-100:m.start()+700]))
-          print('HREFS:',[h for h in re.findall(r'href=\"(/[A-Za-z][^\"/]*)\"',t)][:60])
-          for k in ('Bayern','ManCity','Man City','Arsenal'):
-              for m in list(re.finditer(k,t))[:2]: print(k,':',re.sub(r'\s+',' ',t[max(0,m.start()-150):m.start()+150]))
-          "
+          for u in "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/men/senior/2026?regionType=world&page=1&bestResultsOnly=true" "https://worldathletics.org/records/toplists/middlelong/5000-metres/outdoor/women/senior/2026?regionType=world&page=1&bestResultsOnly=true"; do
+            curl -sS -L --max-redirs 10 -m 30 -A "Mozilla/5.0" -o p.html -w "RESULT %{http_code} redirects=%{num_redirects} size=%{size_download}\n" "$u" || echo "RESULT failed"
+            grep -c "data-th=\"Competitor\"\|<td" p.html | sed 's/^/RESULT cells=/' || true
+          done
+          node -e 'fetch("https://worldathletics.org/records/toplists/road-running/10-kilometres/all/men/senior/2026?regionType=world&page=1&bestResultsOnly=true",{headers:{"User-Agent":"Mozilla/5.0"}}).then(r=>r.text().then(t=>console.log("RESULT node",r.status,t.length))).catch(e=>console.log("RESULT node error",e.message,e.cause&&e.cause.message))'
