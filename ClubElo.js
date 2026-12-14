@@ -153,7 +153,7 @@ function background(widget) {
 // Kurznamen, damit die Vereine ins Widget passen (sonst der Name von ClubElo)
 const SHORT_NAMES = {
     "Barcelona": "Barça", "Real Madrid": "Real", "Bayern München": "Bayern", "Paris SG": "PSG",
-    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Dortmund": "BVB", "Liverpool": "LFC", "Leverkusen": "Leverkusen",
+    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Dortmund": "BVB", "Bournemouth": "B'mouth", "Leverkusen": "Bayer 04", "Liverpool": "LFC",
     "Aston Villa": "Villa", "Newcastle": "Newcastle", "Juventus": "Juve", "Tottenham": "Spurs",
     "RB Leipzig": "Leipzig", "Frankfurt": "Frankfurt", "Sporting": "Sporting", "Galatasaray": "Galata",
 };
@@ -222,16 +222,16 @@ function addMediumRow(stack, c) {
     let row = stack.addStack();
     row.centerAlignContent();
     let rank = row.addStack();
-    rank.size = new Size(13, 0);
+    rank.size = new Size(16, 0);
     addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(10), WHITE, 0.6).minimumScaleFactor = 1;
     let change = rankChange(c);
     let changeCol = row.addStack();
-    changeCol.size = new Size(16, 0);
+    changeCol.size = new Size(14, 0);
     if (change) addLabel(changeCol, change.text, Font.boldSystemFont(8), change.color);
     let flag = COUNTRY_FLAGS[c.country];
     // Name ohne Verkleinerung, damit alle Zeilen gleich groß sind (lieber „…“ am Ende)
     let name = addLabel(row, `${flag ? flag + " " : ""}${shortName(c)}`, Font.semiboldSystemFont(10), WHITE);
-    name.minimumScaleFactor = 1;
+    name.minimumScaleFactor = 0.9;  // lange Namen höchstens leicht verkleinert
     row.addSpacer(1);
     row.addSpacer();
     addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(9), WHITE, 0.85).minimumScaleFactor = 1;
