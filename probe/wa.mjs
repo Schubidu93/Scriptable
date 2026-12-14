@@ -1,21 +1,16 @@
-import { chromium } from "playwright";
-const browser = await chromium.launch();
-const ua = await (await browser.newPage()).evaluate(() => navigator.userAgent);
-const page = await browser.newPage({ userAgent: `${ua} Scriptable-Widget-Probe`, viewport: { width: 1400, height: 1000 } });
-for (const q of ["rankingCategoryId=7&countryCode=GER", "rankingCategoryId=1&areaCode=EUR", "rankingCategoryId=6"]) {
-  await page.goto(`https://www.worldathletics.org/en/competitions/calendar-results?toggle=upcoming&${q}`, { waitUntil: "networkidle", timeout: 60000 });
-  await page.waitForTimeout(2000);
-  const labels = await page.evaluate(() => [...document.querySelectorAll("button[role=combobox][aria-label]")].map(b => b.getAttribute("aria-label")).join(" ; "));
-  const t = (await page.innerText("body")).replace(/\s+/g, " ");
-  const i = t.indexOf("results Date");
-  console.log(`Q ${q} | ${labels} | ${t.slice(Math.max(0, i - 10), i + 700)}`);
-  const struct = await page.evaluate(() => {
-    const rows = [...document.querySelectorAll("[role=row][row-index]")];
-    if (rows.length) return "GRID " + rows.length + " " + JSON.stringify([...rows[0].querySelectorAll("[col-id]")].map(c => [c.getAttribute("col-id"), c.innerText.trim().replace(/\s+/g, " "), (c.querySelector("a") || {}).href || ""]));
-    const tr = [...document.querySelectorAll("tbody tr")];
-    if (tr.length) return "TABLE " + tr.length + " " + tr[0].outerHTML.replace(/class="[^"]*"/g, "").replace(/\s+/g, " ").slice(0, 1500);
-    return "NONE";
-  });
-  console.log(`S ${struct.slice(0, 1800)}`);
+// Gibt es für die Saison-Bestenlisten einen Zeitraum (startDate/endDate) in der Adresse? Nur Parameter-Namen, keine Schlüssel.
+const UA = "Mozilla/5.0 Scriptable-Widget-Probe";
+const html = await (await fetch("https://www.worldathletics.org/en/stats/top-lists", { headers: { "User-Agent": UA } })).text();
+const chunks = [...new Set([...html.matchAll(/src="(\/en\/_next\/static\/chunks\/[^"]+\.js)"/g)].map(m => m[1]))];
+for (const c of chunks) {
+  const js = await (await fetch("https://www.worldathletics.org" + c, { headers: { "User-Agent": UA } })).text();
+  for (const re of [/onStartDateChange/g, /startDate:[a-zA-Z.]+\.get\(|get\("startDate"\)|"startDate"|firstDay|lastDay|dateFrom|fromDate/g, /oversizedTrack/g]) {
+    let n = 0;
+    for (const m of js.matchAll(re)) {
+      if (n++ > 3) break;
+      const s = js.slice(Math.max(0, m.index - 400), m.index + 400).replace(/\s+/g, " ");
+      if (/da2-|apiKey|x-api-key/i.test(s)) continue;
+      console.log(`HIT ${re.source.slice(0, 20)} ${c} ${s}`);
+    }
+  }
 }
-await browser.close();
