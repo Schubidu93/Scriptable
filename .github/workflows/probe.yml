@@ -11,5 +11,6 @@ jobs:
           for u in https://worldathletics.org/ "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026"; do
             echo "== $u"; curl -sS -m 30 -o x.html -w "HTTP %{http_code} ip=%{remote_ip} t=%{time_total}\n" -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" "$u" 2>&1 | tail -3; head -c 300 x.html 2>/dev/null; echo
           done
-          getent hosts worldathletics.org || echo "DNS fehlgeschlagen"
-          node -e 'fetch("https://worldathletics.org/").then(r=>console.log("node",r.status)).catch(e=>console.log("node Fehler",e.message,e.cause&&(e.cause.code||e.cause.message)))'
+          curl -sS -m 30 -D - -o /dev/null "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" | grep -i "^location\|^HTTP\|^server\|^set-cookie" | cut -c1-200
+          curl -sSL -m 30 -o y.html -w "FINAL %{http_code} %{url_effective}\n" "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" 2>&1 | tail -2; head -c 600 y.html | tr '\n' ' '; echo
+          node -e 'fetch("https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026",{headers:{"User-Agent":"Mozilla/5.0"}}).then(async r=>console.log("node",r.status,r.url,(await r.text()).length)).catch(e=>console.log("node Fehler",e.message,e.cause&&(e.cause.code||e.cause.message)))'
