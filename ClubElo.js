@@ -1,7 +1,7 @@
 // ClubElo – die besten Vereine nach Elo, mit Veränderung zum Vormonat.
 // Die Daten holt alle 6 Stunden ein GitHub-Workflow (scripts/clubelo.mjs); das Widget zeigt nur gespeicherte
 // Daten (GitHub-Datei oder der Stand auf dem iPhone). Antippen lädt in der App direkt von clubelo.com und speichert.
-// Kleines Widget: Top 5. Mittleres Widget: Top 10 in zwei Spalten mit Flaggen und Elo-Änderung.
+// Kleines Widget: Top 5. Mittleres Widget: Top 14, großes Widget: Top 30 – je in zwei Spalten mit Flaggen und Elo-Änderung.
 
 const DATA_URL = "https://raw.githubusercontent.com/Schubidu93/Scriptable/main/data/clubelo.json";
 
@@ -64,7 +64,7 @@ async function loadDirect(stored) {
         generated: new Date().toISOString(),
         compareDate: stored ? stored.compareDate : null,
         previous: stored ? stored.previous : [],
-        clubs: clubs.slice(0, 10).map(c => ({
+        clubs: clubs.slice(0, 30).map(c => ({
             ...c,
             prevRank: previous[c.club] ? previous[c.club].rank : null,
             prevElo: previous[c.club] ? previous[c.club].elo : null,
@@ -249,12 +249,13 @@ function buildMedium(widget, data) {
     addHeader(widget, data, false);
     widget.addSpacer(6);
     let row = widget.addStack();
-    [data.clubs.slice(0, 5), data.clubs.slice(5, 10)].forEach((list, i) => {
+    let rows = FAMILY === "large" ? 15 : 7;  // Zeilen je Spalte
+    [data.clubs.slice(0, rows), data.clubs.slice(rows, 2 * rows)].forEach((list, i) => {
         if (i > 0) row.addSpacer(10);
         let col = row.addStack();
         col.layoutVertically();
         list.forEach((c, j) => {
-            if (j > 0) col.addSpacer(4);
+            if (j > 0) col.addSpacer(FAMILY === "large" ? 5 : 2);
             addMediumRow(col, c);
         });
         col.addSpacer();

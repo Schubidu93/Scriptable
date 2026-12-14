@@ -1,4 +1,4 @@
-// ClubElo-Rangliste: aktuelle Top 10 und der Stand vor einem Monat (Rang und Elo-Punkte).
+// ClubElo-Rangliste: aktuelle Top 30 und der Stand vor einem Monat (Rang und Elo-Punkte).
 // Läuft alle 6 Stunden per GitHub Actions und schreibt data/clubelo.json.
 // Quelle ist die Seite clubelo.com/Ranking (die Programmier-Schnittstelle api.clubelo.com
 // ist von GitHub aus nicht erreichbar). Der Stand vor 30 Tagen kommt aus den Elo-Verläufen
@@ -9,7 +9,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 
 const SITE = "https://clubelo.com";
 const OUTPUT = "data/clubelo.json";
-const TOP = 10;
+const TOP = 30;
 const HISTORY_CLUBS = 30;  // so viele Vereine werden für den Rang vor 30 Tagen verglichen
 const COMPARE_DAYS = 30;
 const HEADERS = { "User-Agent": "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" };
