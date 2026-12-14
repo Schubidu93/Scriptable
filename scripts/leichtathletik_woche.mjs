@@ -5,12 +5,13 @@
 // Das Widget Leichtathletik.js liest nur diese Dateien.
 
 import { writeFile, mkdir } from "node:fs/promises";
-import { EVENTS, CONCURRENCY, isoDate, parseDate, loadToplist, mapLimited } from "./wa_toplists.mjs";
+import { EVENTS, CONCURRENCY, isoDate, parseDate, loadToplist, mapLimited, closeBrowser } from "./wa_toplists.mjs";
 
 const TOP = 5;
-// Höchstens so viele Seiten (je 100 Zeilen) je Saisonliste
-const MAX_PAGES = 10;
-const PAGE_SIZE = 100;
+// Höchstens so viele Seiten (je 50 Zeilen) je Saisonliste – die neue WA-Seite kennt keinen Zeitraum-Filter,
+// deshalb werden die besten Leistungen der Saison gelesen und nach Datum gefiltert
+const MAX_PAGES = 2;
+const PAGE_SIZE = 50;
 // Zeitraum fest 7 Tage (früher bei zu wenigen Leistungen auf 14/30/90 erweitert); sonst ggf. weniger als 5
 const REGIONS = [
     { name: "Welt", query: "regionType=world", output: "data/leichtathletik_woche.json", windows: [7] },
@@ -177,4 +178,4 @@ async function main() {
     if (!written) process.exitCode = 1;
 }
 
-main();
+main().finally(closeBrowser);

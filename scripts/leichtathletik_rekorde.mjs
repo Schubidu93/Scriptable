@@ -5,7 +5,7 @@
 // Angezeigt werden die 10 jüngsten Einträge – je Leistung mit der bedeutendsten Auszeichnung.
 
 import { writeFile, mkdir } from "node:fs/promises";
-import { EVENTS, CONCURRENCY, DEBUG, parseDate, loadToplist, mapLimited } from "./wa_toplists.mjs";
+import { EVENTS, CONCURRENCY, DEBUG, parseDate, loadToplist, mapLimited, closeBrowser } from "./wa_toplists.mjs";
 
 const OUTPUT = "data/leichtathletik_highlights.json";
 const TOP = 10;           // ewige Top 10
@@ -128,4 +128,4 @@ async function main() {
     console.log(`Geschrieben: ${OUTPUT}`);
 }
 
-main();
+main().finally(closeBrowser);
