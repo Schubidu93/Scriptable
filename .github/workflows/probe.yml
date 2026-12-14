@@ -6,16 +6,10 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Intermaps Details
+      - name: World Athletics
         run: |
-          curl -sSL -m 30 -A "Scriptable-Langlauf-Widget/1.0 (github.com/Schubidu93/Scriptable)" -o x.html "https://sdds4.intermaps.com/hoernerdoerfer_srm/hoernerdoerfer.aspx"
-          python3 - <<'PY'
-          import re
-          t=open('x.html',encoding='utf-8',errors='replace').read()
-          i=t.find('Legende'); print("LEGENDE:",re.sub(r'\s+',' ',t[i-100:i+1500]))
-          print("HEADINGS:",re.findall(r'<h2>([^<]+)</h2>',t))
-          i=t.find('<table'); print("TABELLE:",re.sub(r'\s+',' ',t[i:i+1800]))
-          for k in ('Stand','aktualisiert','Aktualisiert','Datum','update'):
-              for m in list(re.finditer(k,t))[:3]: print(k,":",re.sub(r'\s+',' ',t[m.start()-150:m.start()+200]))
-          print("ICONS:",sorted(set(re.findall(r'icon_set/(\d+)\.png',t))))
-          PY
+          for u in https://worldathletics.org/ "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026"; do
+            echo "== $u"; curl -sS -m 30 -o x.html -w "HTTP %{http_code} ip=%{remote_ip} t=%{time_total}\n" -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" "$u" 2>&1 | tail -3; head -c 300 x.html 2>/dev/null; echo
+          done
+          getent hosts worldathletics.org || echo "DNS fehlgeschlagen"
+          node -e 'fetch("https://worldathletics.org/").then(r=>console.log("node",r.status)).catch(e=>console.log("node Fehler",e.message,e.cause&&(e.cause.code||e.cause.message)))'
