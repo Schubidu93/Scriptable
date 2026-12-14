@@ -6,11 +6,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: ClubElo
+      - name: ClubElo Hauptseite
         run: |
-          getent hosts api.clubelo.com || echo "DNS api fehlgeschlagen"
-          getent hosts clubelo.com || echo "DNS clubelo fehlgeschlagen"
-          for U in http://api.clubelo.com/2026-12-13 https://api.clubelo.com/2026-12-13 http://clubelo.com/ http://api.clubelo.com/Bayern; do
-            curl -sS -m 25 -o y.txt -w "$U -> %{http_code} ip=%{remote_ip} t=%{time_total}\n" "$U" 2>&1 | tail -1; head -c 200 y.txt 2>/dev/null | tr '\n' ' '; echo
+          curl -sS -m 20 -o r.txt -w "robots %{http_code}\n" https://clubelo.com/robots.txt; head -20 r.txt
+          for U in https://clubelo.com/ https://clubelo.com/Ranking https://clubelo.com/2026-12-13/Ranking https://clubelo.com/api https://clubelo.com/API; do
+            curl -sSL -m 25 -o y.html -A "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" -w "$U -> %{http_code} %{url_effective} %{size_download}\n" "$U" 2>&1 | tail -1
+            grep -o "<title>[^<]*" y.html | head -1
+            python3 -c "import re;t=open('y.html',errors='replace').read();print('cf-challenge' if 'challenge' in t.lower() and 'cloudflare' in t.lower() else '');print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t)))[:500])"
           done
-          node -e 'fetch("http://api.clubelo.com/2026-12-13",{signal:AbortSignal.timeout(20000)}).then(async r=>console.log("node",r.status,(await r.text()).slice(0,80))).catch(e=>console.log("node Fehler",e.message,e.cause&&(e.cause.code||e.cause.message)))'
