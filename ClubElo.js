@@ -2,8 +2,14 @@
 // Die Daten holt alle 6 Stunden ein GitHub-Workflow (scripts/clubelo.mjs); das Widget zeigt nur gespeicherte
 // Daten (GitHub-Datei oder der Stand auf dem iPhone). Antippen lädt in der App direkt von clubelo.com und speichert.
 // Kleines Widget: Top 5. Mittleres Widget: Top 16, großes Widget: Top 30 – je in zwei Spalten mit Flaggen und Elo-Änderung.
+// Widget-Parameter „GER“: nur deutsche Vereine (Rang innerhalb Deutschlands).
+// Der Lieblingsverein ist hervorgehoben und steht immer in der Liste (sonst in der letzten Zeile mit seinem Rang).
+// Antippen einer Zeile (mittel/groß) öffnet die Vereinsseite auf clubelo.com mit dem Elo-Verlauf.
 
 const DATA_URL = "https://raw.githubusercontent.com/Schubidu93/Scriptable/main/data/clubelo.json";
+
+const FAVORITE = "Bayern München";
+const GERMANY = String(args.widgetParameter || "").trim().toUpperCase() === "GER";
 
 const fm = FileManager.local();
 const cachePath = fm.joinPath(fm.cacheDirectory(), "clubelo.json");
@@ -47,7 +53,7 @@ function parseRanking(html) {
     while ((m = row.exec(html))) {
         if (seen.has(m[3])) continue;
         seen.add(m[3]);
-        clubs.push({ country: m[1], club: m[4].trim(), elo: Number(m[5]) });
+        clubs.push({ country: m[1], club: m[4].trim(), elo: Number(m[5]), path: m[3] });
     }
     clubs.sort((a, b) => b.elo - a.elo);
     clubs.forEach((c, i) => { c.rank = i + 1; });
@@ -58,17 +64,28 @@ function parseRanking(html) {
 async function loadDirect(stored) {
     let clubs = parseRanking(await loadPage("https://clubelo.com/Ranking"));
     if (clubs.length < 10) throw new Error("ClubElo: Rangliste nicht lesbar");
-    let previous = {};
-    ((stored && stored.previous) || []).forEach(c => { previous[c.club] = c; });
+    let lookup = list => {
+        let map = {};
+        (list || []).forEach(c => { map[c.club] = c; });
+        return map;
+    };
+    let previous = lookup(stored && stored.previous);
+    let previousGermany = lookup(stored && stored.previousGermany);
+    let withPrev = (c, rank, prev, extra = {}) => ({
+        ...c, rank, ...extra,
+        prevRank: prev[c.club] ? prev[c.club].rank : null,
+        prevElo: prev[c.club] ? prev[c.club].elo : null,
+    });
+    let german = clubs.filter(c => c.country === "GER");
+    let fav = clubs.find(c => c.club === FAVORITE);
     return {
         generated: new Date().toISOString(),
         compareDate: stored ? stored.compareDate : null,
         previous: stored ? stored.previous : [],
-        clubs: clubs.slice(0, 30).map(c => ({
-            ...c,
-            prevRank: previous[c.club] ? previous[c.club].rank : null,
-            prevElo: previous[c.club] ? previous[c.club].elo : null,
-        })),
+        previousGermany: stored ? stored.previousGermany : [],
+        clubs: clubs.slice(0, 30).map(c => withPrev(c, c.rank, previous)),
+        germany: german.slice(0, 20).map((c, i) => withPrev(c, i + 1, previousGermany, { worldRank: c.rank })),
+        favorite: fav ? withPrev(fav, fav.rank, previous) : null,
     };
 }
 
@@ -185,7 +202,8 @@ function rankChange(c) {
 function addHeader(widget, data, compact) {
     let header = widget.addStack();
     header.centerAlignContent();
-    addLabel(header, compact ? "ClubElo" : "⚽️ ClubElo", Font.semiboldSystemFont(compact ? 13 : 15), WHITE);
+    let title = GERMANY ? (compact ? "Elo 🇩🇪" : "⚽️ ClubElo 🇩🇪") : (compact ? "ClubElo" : "⚽️ ClubElo");
+    addLabel(header, title, Font.semiboldSystemFont(compact ? 13 : 15), WHITE);
     header.addSpacer();
     let info = `ggü. ${compact ? "Vormonat" : "vor 30 Tagen"}${data && data.stale ? " · älterer Stand" : ""}`;
     // Im mittleren Widget steht die Uhrzeit oben, damit unten Platz für mehr Zeilen bleibt
@@ -197,10 +215,18 @@ function addHeader(widget, data, compact) {
     addLabel(header, info, Font.semiboldSystemFont(compact ? 8 : 10), WHITE, 0.55);
 }
 
+// Lieblingsverein hervorheben (heller Balken hinter der Zeile)
+function highlight(row, c) {
+    if (c.club !== FAVORITE) return;
+    row.backgroundColor = new Color("#ffffff", 0.14);
+    row.cornerRadius = 4;
+}
+
 // Kleines Widget: Rang, Platzierungsänderung, Verein, Elo und Trend-Pfeil
 function addSmallRow(stack, c) {
     let row = stack.addStack();
     row.centerAlignContent();
+    highlight(row, c);
     let rank = row.addStack();
     rank.size = new Size(12, 0);
     addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(11), WHITE, 0.6);
@@ -221,6 +247,8 @@ function addSmallRow(stack, c) {
 function addMediumRow(stack, c) {
     let row = stack.addStack();
     row.centerAlignContent();
+    highlight(row, c);
+    if (c.path) row.url = `https://clubelo.com${c.path}`;
     let rank = row.addStack();
     rank.size = new Size(16, 0);
     addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(10), WHITE, 0.6).minimumScaleFactor = 1;
@@ -241,10 +269,18 @@ function addMediumRow(stack, c) {
     label.minimumScaleFactor = 1;
 }
 
+// Die angezeigten Vereine: Welt oder Deutschland; fehlt der Lieblingsverein, ersetzt er die letzte Zeile
+function visibleClubs(data, count) {
+    let list = ((GERMANY ? data.germany : data.clubs) || data.clubs).slice(0, count);
+    let fav = GERMANY ? (data.germany || []).find(c => c.club === FAVORITE) : data.favorite;
+    if (fav && list.length === count && !list.some(c => c.club === FAVORITE)) list[count - 1] = fav;
+    return list;
+}
+
 function buildSmall(widget, data) {
     addHeader(widget, data, true);
     widget.addSpacer(6);
-    data.clubs.slice(0, 5).forEach((c, i) => {
+    visibleClubs(data, 5).forEach((c, i) => {
         if (i > 0) widget.addSpacer(4);
         addSmallRow(widget, c);
     });
@@ -256,7 +292,9 @@ function buildMedium(widget, data) {
     widget.addSpacer(FAMILY === "large" ? 6 : 4);
     let row = widget.addStack();
     let rows = FAMILY === "large" ? 15 : 8;  // Zeilen je Spalte
-    [data.clubs.slice(0, rows), data.clubs.slice(rows, 2 * rows)].forEach((list, i) => {
+    let clubs = visibleClubs(data, 2 * rows);
+    if (GERMANY) rows = Math.ceil(clubs.length / 2);
+    [clubs.slice(0, rows), clubs.slice(rows, 2 * rows)].forEach((list, i) => {
         if (i > 0) row.addSpacer(10);
         let col = row.addStack();
         col.layoutVertically();
