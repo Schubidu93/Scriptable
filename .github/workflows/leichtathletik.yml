@@ -1,6 +1,7 @@
 name: Leichtathletik Woche
 
-# Alle 2 Stunden von World Athletics: Top-Leistungen der Woche, Rekorde und Bestleistungen, Wettkampfkalender
+# Alle 2 Stunden von World Athletics: Top-Leistungen der Woche, Wettkampfkalender; Rekorde und Bestleistungen einmal am Tag
+# (die neue WA-Website lädt ihre Daten erst im Browser – dafür ein unsichtbarer Chromium)
 on:
   schedule:
     - cron: "17 */2 * * *"
@@ -20,7 +21,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +40,7 @@ jobs:
         run: node scripts/leichtathletik_rekorde.mjs
         continue-on-error: true
         env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
           WA_EVENTS: ${{ github.ref != 'refs/heads/main' && '100-metres,800-metres,10000-metres,marathon,long-jump' || '' }}
       - name: Wettkampfkalender laden
