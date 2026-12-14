@@ -6,15 +6,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: ClubElo Ranking HTML
+      - name: ClubElo Historie
         run: |
-          curl -sS -m 20 -D - -o /dev/null https://clubelo.com/robots.txt | grep -i "^location\|^HTTP"
-          curl -sSL -m 25 -o y.html -A "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" https://clubelo.com/Ranking
-          python3 - <<'PY'
-          import re
+          for U in https://clubelo.com/2026-11-14/Ranking https://clubelo.com/2026-12-13/Ranking https://clubelo.com/2026-12-12/Ranking https://clubelo.com/Barcelona; do
+            curl -sSL -m 25 -o y.html -A "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" -w "$U -> %{http_code} %{size_download}\n" "$U" 2>&1 | tail -1
+            python3 -c "
+          import re,json
           t=open('y.html',errors='replace').read()
-          i=t.find('Barcelona'); print(re.sub(r'\s+',' ',t[i-2500:i+1500]))
-          print("====")
-          i=t.find('+/-'); print(re.sub(r'\s+',' ',t[i-600:i+400]))
-          print("==== Laendernamen:", re.findall(r'<h2[^>]*>([^<]{2,40})</h2>',t)[:60])
-          PY
+          m=re.search(r'var vegaJson = (\{.*?\});\s*//',t,re.S)
+          if not m: print('  kein vegaJson'); raise SystemExit
+          j=json.loads(m.group(1))
+          for k,v in j.get('datasets',{}).items():
+              print('  dataset',k[:12],len(v), json.dumps(v[:2],ensure_ascii=False)[:300], json.dumps(v[-1:],ensure_ascii=False)[:200])
+          "
+          done
