@@ -131,6 +131,7 @@ const COUNTRY_FLAGS = {
     ENG: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", SCO: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", WAL: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", GER: "🇩🇪", ESP: "🇪🇸", ITA: "🇮🇹", FRA: "🇫🇷",
     POR: "🇵🇹", NED: "🇳🇱", BEL: "🇧🇪", AUT: "🇦🇹", SUI: "🇨🇭", TUR: "🇹🇷", GRE: "🇬🇷", DEN: "🇩🇰",
     NOR: "🇳🇴", SWE: "🇸🇪", CZE: "🇨🇿", CRO: "🇭🇷", SRB: "🇷🇸", UKR: "🇺🇦", RUS: "🇷🇺", POL: "🇵🇱",
+    BRA: "🇧🇷", ARG: "🇦🇷",
 };
 
 const WHITE = Color.white();
