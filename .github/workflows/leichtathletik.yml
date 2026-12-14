@@ -33,9 +33,14 @@ jobs:
         run: node scripts/leichtathletik_woche.mjs
         env:
           DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
+          # Testläufe auf Zweigen nur mit wenigen Disziplinen
+          WA_EVENTS: ${{ github.ref != 'refs/heads/main' && '100-metres,800-metres,10000-metres,marathon,long-jump' || '' }}
       - name: Rekorde und Bestleistungen suchen
         run: node scripts/leichtathletik_rekorde.mjs
         continue-on-error: true
+        env:
+          DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
+          WA_EVENTS: ${{ github.ref != 'refs/heads/main' && '100-metres,800-metres,10000-metres,marathon,long-jump' || '' }}
       - name: Wettkampfkalender laden
         run: node scripts/leichtathletik_kalender.mjs
         continue-on-error: true

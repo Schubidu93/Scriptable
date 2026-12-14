@@ -70,6 +70,12 @@ export const NEW_EVENTS = {
     "half-marathon-race-walk": ["hmw", "Half marathon Race Walk"], "marathon-race-walk": ["marw", "Marathon Race Walk"],
 };
 
+// Nur zum Testen: WA_EVENTS="800-metres,marathon" lädt nur diese Disziplinen
+if (process.env.WA_EVENTS) {
+    let only = process.env.WA_EVENTS.split(",");
+    for (let g of Object.keys(EVENTS)) EVENTS[g] = EVENTS[g].filter(e => only.includes(e[1]));
+}
+
 export const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
 
 export function isoDate(date) {
@@ -296,6 +302,8 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
     let [code, waLabel] = event;
     let url = `${SITE}${season ? "" : "/all-time"}?${season ? `year=${season}&` : ""}gender=${gender}&discipline=${code}`;
     let page = await takePage();
+    let started = Date.now();
+    let step = name => DEBUG && console.log(`    ${label} ${name}: ${((Date.now() - started) / 1000).toFixed(1)} s`);
     try {
         let res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
         if (!res || res.status() !== 200) return { label, status: res ? res.status() : "keine Antwort", rows: [] };
@@ -306,15 +314,18 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
             await choose(page, "Event", exact);
         }
         await settle(page);
+        step("geladen");
         let region = regionOf(query);
         if (region) {
             if (!(await choose(page, "Area", region.scope))) return { label, status: "Bereich nicht wählbar", rows: [] };
             let regionButton = await page.locator("button[role=combobox][aria-label='Choose Region']").count();
             if (!regionButton || !(await choose(page, "Choose Region", region.name))) return { label, status: "Region nicht wählbar", rows: [] };
         }
+        if (region) step("Region");
         if (!bestOnly) {
             await openMoreFilters(page);
             await choose(page, "Best by athlete", /^all$/i);
+            step("alle Leistungen");
         }
         if (pageNo > 1) {
             let pager = page.locator(`button[aria-label="Page ${pageNo}"]`).first();
