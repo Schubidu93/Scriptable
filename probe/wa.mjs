@@ -1,15 +1,16 @@
+// Disziplin-Liste aus den mitgelieferten Seitendaten (Name, Kategorie, Geschlecht) – daraus ergeben sich die Adress-Namen
 const UA = "Mozilla/5.0 Scriptable-Widget-Probe";
-const html = await (await fetch("https://www.worldathletics.org/en/stats/top-lists", { headers: { "User-Agent": UA } })).text();
-const chunks = [...new Set([...html.matchAll(/src="(\/en\/_next\/static\/chunks\/[^"]+\.js)"/g)].map(m => m[1]))];
-for (const c of chunks) {
-  const js = await (await fetch("https://www.worldathletics.org" + c, { headers: { "User-Agent": UA } })).text();
-  let i = js.indexOf('"toDisciplineCategoryQuerySlug",0,');
-  if (i >= 0) console.log(`SLUG ${js.slice(Math.max(0, i - 1800), i).replace(/\s+/g, " ")}`);
-  let n = 0;
-  for (const m of js.matchAll(/areaScope/g)) {
-    if (n++ > 12) break;
-    const s = js.slice(Math.max(0, m.index - 200), m.index + 300).replace(/\s+/g, " ");
-    if (/da2-|apiKey|x-api-key/i.test(s)) continue;
-    console.log(`AREA ${s}`);
-  }
+const html = await (await fetch("https://www.worldathletics.org/en/stats/top-lists?year=2026&gender=men", { headers: { "User-Agent": UA } })).text();
+const flat = html.replace(/\\"/g, '"');
+const seen = new Set();
+for (const m of flat.matchAll(/\{[^{}]*"genderlessName":"[^"]*"[^{}]*(?:\{[^{}]*\}[^{}]*)?\}/g)) {
+  const o = m[0];
+  const g = k => (new RegExp(`"${k}":"([^"]*)"`).exec(o) || [])[1];
+  const cat = (/"category":\{[^}]*"name":"([^"]*)"/.exec(o) || [])[1];
+  const line = `${g("genderCode")} | ${g("genderlessName")} | ${g("code")} | ${cat}`;
+  if (!seen.has(line)) { seen.add(line); console.log("D", line); }
+}
+console.log("COUNT", seen.size);
+for (const k of ["regionCode", "areaScope", "startDate", "bestResultsOnly", "region="]) {
+  const i = flat.indexOf(k); console.log(`KEY ${k} ${i >= 0 ? flat.slice(Math.max(0, i - 150), i + 150).replace(/\s+/g, " ") : "-"}`);
 }
