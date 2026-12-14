@@ -153,7 +153,7 @@ function background(widget) {
 // Kurznamen, damit die Vereine ins Widget passen (sonst der Name von ClubElo)
 const SHORT_NAMES = {
     "Barcelona": "Barça", "Real Madrid": "Real", "Bayern München": "Bayern", "Paris SG": "PSG",
-    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Leverkusen": "Leverkusen",
+    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Dortmund": "BVB", "Leverkusen": "Leverkusen",
     "Aston Villa": "Villa", "Newcastle": "Newcastle", "Juventus": "Juve", "Tottenham": "Spurs",
     "RB Leipzig": "Leipzig", "Frankfurt": "Frankfurt", "Sporting": "Sporting", "Galatasaray": "Galata",
 };
@@ -224,13 +224,13 @@ function addMediumRow(stack, c) {
     if (change) addLabel(changeCol, change.text, Font.boldSystemFont(8), change.color);
     let flag = COUNTRY_FLAGS[c.country];
     // Name ohne Verkleinerung, damit alle Zeilen gleich groß sind (lieber „…“ am Ende)
-    let name = addLabel(row, `${flag ? flag + " " : ""}${shortName(c)}`, Font.semiboldSystemFont(11), WHITE);
+    let name = addLabel(row, `${flag ? flag + " " : ""}${shortName(c)}`, Font.semiboldSystemFont(10), WHITE);
     name.minimumScaleFactor = 1;
-    row.addSpacer(2);
+    row.addSpacer(1);
     row.addSpacer();
-    addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(10), WHITE, 0.85);
+    addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(9), WHITE, 0.85);
     let trend = eloTrend(c);
-    let diff = addColumn(row, 25);
+    let diff = addColumn(row, 29);
     let label = addLabel(diff, trend.text, Font.semiboldMonospacedSystemFont(9), trend.color);
     label.minimumScaleFactor = 1;
 }
