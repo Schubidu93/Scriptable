@@ -6,9 +6,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: World Athletics erneut
+      - name: ClubElo
         run: |
-          for U in "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" "https://www.worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" "https://worldathletics.org/records/toplists/sprints/100-metres/outdoor/women/senior/2026" "https://worldathletics.org/"; do
-            curl -sSL -m 30 --max-redirs 8 -o y.html -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" -w "%{http_code} redirects=%{num_redirects} %{url_effective}\n" "$U" 2>&1 | tail -1
-            curl -sS -m 30 -D - -o /dev/null -A "Mozilla/5.0" "$U" | grep -i "^location" | cut -c1-160
+          getent hosts api.clubelo.com || echo "DNS api fehlgeschlagen"
+          getent hosts clubelo.com || echo "DNS clubelo fehlgeschlagen"
+          for U in http://api.clubelo.com/2026-12-13 https://api.clubelo.com/2026-12-13 http://clubelo.com/ http://api.clubelo.com/Bayern; do
+            curl -sS -m 25 -o y.txt -w "$U -> %{http_code} ip=%{remote_ip} t=%{time_total}\n" "$U" 2>&1 | tail -1; head -c 200 y.txt 2>/dev/null | tr '\n' ' '; echo
           done
+          node -e 'fetch("http://api.clubelo.com/2026-12-13",{signal:AbortSignal.timeout(20000)}).then(async r=>console.log("node",r.status,(await r.text()).slice(0,80))).catch(e=>console.log("node Fehler",e.message,e.cause&&(e.cause.code||e.cause.message)))'
