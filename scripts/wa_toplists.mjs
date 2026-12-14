@@ -184,6 +184,9 @@ function returnPage(page) {
     if (!page.isClosed()) pool.push(page);
 }
 
+// Für andere Skripte (Kalender): ein Browser-Fenster leihen und zurückgeben
+export { takePage, returnPage };
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Gewählte Werte der Filter-Knöpfe (aria-label → angezeigter Text)
