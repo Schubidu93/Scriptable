@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T18:48:35.002Z",
+  "generated": "2026-12-14T19:28:17.470Z",
   "items": [
     {
       "type": "ER",
@@ -975,6 +975,31 @@
       },
       {
         "type": "DT",
+        "label": "Platz 10 ewig DE",
+        "priority": 20,
+        "rank": 10,
+        "records": [],
+        "badges": [
+          {
+            "type": "DT",
+            "rank": 10
+          }
+        ],
+        "lists": [
+          "germany"
+        ],
+        "gender": "women",
+        "event": "Speerwurf",
+        "name": "Julia ULBRICHT",
+        "nat": "GER",
+        "mark": "61.58",
+        "wind": "",
+        "venue": "Lohrheidestadion, Wattenscheid, Bochum (GER)",
+        "date": "26 JUL 2026",
+        "score": 1107
+      },
+      {
+        "type": "DT",
         "label": "Platz 5 ewig DE",
         "priority": 25,
         "rank": 5,
@@ -1022,33 +1047,6 @@
         "venue": "Lohrheidestadion, Wattenscheid, Bochum (GER)",
         "date": "25 JUL 2026",
         "score": 1201
-      },
-      {
-        "type": "DR",
-        "label": "Deutscher Rekord",
-        "priority": 80,
-        "rank": 1,
-        "records": [
-          "DR"
-        ],
-        "badges": [
-          {
-            "type": "DR",
-            "rank": 1
-          }
-        ],
-        "lists": [
-          "germany"
-        ],
-        "gender": "men",
-        "event": "1500 m",
-        "name": "Robert FARKEN",
-        "nat": "GER",
-        "mark": "3:30.09",
-        "wind": "",
-        "venue": "Olympic Stadium, London (GBR)",
-        "date": "18 JUL 2026",
-        "score": 1243
       }
     ]
   }
