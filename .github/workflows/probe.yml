@@ -6,10 +6,20 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: WA Toplists
+      - name: WA Struktur
         run: |
-          for u in "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/men/senior/2026?regionType=world&page=1&bestResultsOnly=true" "https://worldathletics.org/records/toplists/middlelong/5000-metres/outdoor/women/senior/2026?regionType=world&page=1&bestResultsOnly=true"; do
-            curl -sS -L --max-redirs 10 -m 30 -A "Mozilla/5.0" -o p.html -w "RESULT %{http_code} redirects=%{num_redirects} size=%{size_download}\n" "$u" || echo "RESULT failed"
-            grep -c "data-th=\"Competitor\"\|<td" p.html | sed 's/^/RESULT cells=/' || true
-          done
-          node -e 'fetch("https://worldathletics.org/records/toplists/road-running/10-kilometres/all/men/senior/2026?regionType=world&page=1&bestResultsOnly=true",{headers:{"User-Agent":"Mozilla/5.0"}}).then(r=>r.text().then(t=>console.log("RESULT node",r.status,t.length))).catch(e=>console.log("RESULT node error",e.message,e.cause&&e.cause.message))'
+          curl -sSL -m 30 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15" -o p.html "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/men/senior/2026?regionType=world&page=1&bestResultsOnly=true&maxResultsByCountry=all&ageCategory=senior"
+          python3 - <<'PY'
+          import re,json
+          t=open('p.html',errors='replace').read()
+          print('RESULT title',re.search(r'<title[^>]*>(.*?)</title>',t,re.S).group(1)[:100] if '<title' in t else None)
+          print('RESULT tables',t.count('<table'),'tr',t.count('<tr'),'next',('__NEXT_DATA__' in t),'len',len(t))
+          for k in ['Kiplimo','Competitor','competitor','toplist','Toplist','graphql','apiKey','endpoint']:
+              i=t.find(k); print('RESULT',k,t.count(k), re.sub(r'\s+',' ',t[max(0,i-200):i+200]) if i>=0 else '')
+          m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',t,re.S)
+          if m:
+              d=json.loads(m.group(1)); pp=d.get('props',{}).get('pageProps',{})
+              print('RESULT pageProps keys',list(pp.keys())[:30]); print('RESULT page',d.get('page'))
+              s=json.dumps(pp); i=s.find('competitor'); print('RESULT pp',len(s), s[:600])
+          scripts=re.findall(r'<script[^>]*src="([^"]+)"',t); print('RESULT scripts',scripts[:15])
+          PY
