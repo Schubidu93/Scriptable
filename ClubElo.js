@@ -150,6 +150,15 @@ function background(widget) {
     widget.backgroundGradient = gradient;
 }
 
+// Kurznamen, damit die Vereine ins Widget passen (sonst der Name von ClubElo)
+const SHORT_NAMES = {
+    "Barcelona": "Barça", "Real Madrid": "Real", "Bayern München": "Bayern", "Paris SG": "PSG",
+    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Leverkusen": "Leverkusen",
+    "Aston Villa": "Villa", "Newcastle": "Newcastle", "Juventus": "Juve", "Tottenham": "Spurs",
+    "RB Leipzig": "Leipzig", "Frankfurt": "Frankfurt", "Sporting": "Sporting", "Galatasaray": "Galata",
+};
+const shortName = c => SHORT_NAMES[c.club] || c.club;
+
 // Fester, schmaler Bereich mit rechtsbündigem Inhalt
 function addColumn(stack, width) {
     let col = stack.addStack();
@@ -193,7 +202,7 @@ function addSmallRow(stack, c) {
     let changeCol = row.addStack();
     changeCol.size = new Size(16, 0);
     if (change) addLabel(changeCol, change.text, Font.boldSystemFont(8), change.color);
-    addLabel(row, c.club, Font.semiboldSystemFont(12), WHITE);
+    addLabel(row, shortName(c), Font.semiboldSystemFont(12), WHITE);
     row.addSpacer(3);
     row.addSpacer();
     addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(11), WHITE, 0.85);
@@ -214,16 +223,16 @@ function addMediumRow(stack, c) {
     changeCol.size = new Size(18, 0);
     if (change) addLabel(changeCol, change.text, Font.boldSystemFont(9), change.color);
     let flag = COUNTRY_FLAGS[c.country];
-    addLabel(row, `${flag ? flag + " " : ""}${c.club}`, Font.semiboldSystemFont(12), WHITE);
+    addLabel(row, `${flag ? flag + " " : ""}${shortName(c)}`, Font.semiboldSystemFont(12), WHITE);
     row.addSpacer(3);
     row.addSpacer();
     addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(11), WHITE, 0.85);
     let trend = eloTrend(c);
-    let diff = addColumn(row, 30);
+    let diff = addColumn(row, 36);
     let diffRow = diff.addStack();
     diffRow.centerAlignContent();
-    addSymbol(diffRow, trend.symbol, 7, trend.color);
-    diffRow.addSpacer(2);
+    addSymbol(diffRow, trend.symbol, 6, trend.color);
+    diffRow.addSpacer(1);
     addLabel(diffRow, trend.text, Font.semiboldMonospacedSystemFont(9), trend.color);
 }
 
