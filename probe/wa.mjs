@@ -2,26 +2,26 @@ import { chromium } from "playwright";
 const browser = await chromium.launch();
 const ua = await (await browser.newPage()).evaluate(() => navigator.userAgent);
 const page = await browser.newPage({ userAgent: `${ua} Scriptable-Widget-Probe`, viewport: { width: 1400, height: 1000 } });
-const base = "https://www.worldathletics.org/en/stats/top-lists?year=2026&gender=men";
-for (const q of [
-  "&disciplineCategory=road-running&discipline=10-kilometres-road",
-  "&disciplineCategory=road-running&discipline=10km-road",
-  "&disciplineCategory=road-running&discipline=10km",
-  "&disciplineCategory=road-running",
-  "&discipline=800m",
-  "&discipline=800m&regionType=countries&region=ger",
-  "&discipline=800m&regionType=country&regionCode=ger",
-  "&discipline=800m&regionType=countries&region=GER",
-  "&discipline=800m&bestResultsOnly=false",
-  "&discipline=marathon&disciplineCategory=road-running",
-  "&discipline=half-marathon",
-]) {
-  await page.goto(base + q, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
+await page.goto("https://www.worldathletics.org/en/stats/top-lists?year=2026&gender=men&discipline=800m", { waitUntil: "networkidle", timeout: 60000 });
+await page.waitForTimeout(2000);
+async function openByKeyboard(label) {
+  await page.locator(`button[aria-label="${label}"]`).first().focus();
+  await page.keyboard.press("Enter");
   await page.waitForTimeout(1500);
-  const labels = await page.evaluate(() => [...document.querySelectorAll("button[aria-label]")].filter(b => /Season|Gender|Event|Area|Best|Limit/.test(b.getAttribute("aria-label"))).map(b => `${b.getAttribute("aria-label")}=${b.innerText.trim()}`));
-  const rows = await page.locator("[role=row][row-index]").count();
-  const first = (await page.locator("[role=row][row-index='0']").first().innerText().catch(() => "")).replace(/\s+/g, " ");
-  console.log(`TRY ${q} → ${page.url().replace(base, "…").replace("https://www.worldathletics.org/en/stats/top-lists", "")} | ${labels.join(" ; ")} | rows ${rows} | ${first}`);
-  await page.waitForTimeout(1500);
+  const opts = await page.evaluate(() => [...document.querySelectorAll("[role=option], [role=menuitemradio], [role=menuitem]")].map(o => o.innerText.trim().replace(/\s+/g, " ")));
+  console.log(`OPTS ${label} (${opts.length}): ${JSON.stringify(opts)}`);
+  return opts;
 }
+try { await openByKeyboard("Event"); await page.keyboard.press("Escape"); await page.waitForTimeout(500); } catch (e) { console.log("FEHLER Event", e.message.split("\n")[0]); }
+try {
+  const opts = await openByKeyboard("Area");
+  // per Tastatur zur Option "Countries" (o. ä.) gehen und auswählen
+  const idx = opts.findIndex(o => /countr/i.test(o));
+  for (let i = 0; i <= idx; i++) await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.waitForTimeout(2500);
+  console.log("URL nach Area", page.url());
+  console.log("LABELS", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("button[aria-label]")].slice(0, 12).map(b => `${b.getAttribute("aria-label")}=${b.innerText.trim()}`))));
+} catch (e) { console.log("FEHLER Area", e.message.split("\n")[0]); }
 await browser.close();
