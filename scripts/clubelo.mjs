@@ -1,65 +1,108 @@
 // ClubElo-Rangliste: aktuelle Top 10 und der Stand vor einem Monat (Rang und Elo-Punkte).
 // Läuft alle 6 Stunden per GitHub Actions und schreibt data/clubelo.json.
-// Ist ClubElo nicht erreichbar, bleibt die alte Datei stehen (kein Fehler – der nächste Lauf holt nach).
+// Quelle ist die Seite clubelo.com/Ranking (die Programmier-Schnittstelle api.clubelo.com
+// ist von GitHub aus nicht erreichbar). Der Stand vor 30 Tagen kommt aus den Elo-Verläufen
+// auf den Vereinsseiten der aktuell besten Vereine.
+// Ist ClubElo nicht erreichbar, bleibt die alte Datei stehen und der Lauf schlägt sichtbar fehl.
 
 import { writeFile, mkdir } from "node:fs/promises";
 
-const APIS = ["http://api.clubelo.com/", "https://api.clubelo.com/"];
+const SITE = "https://clubelo.com";
 const OUTPUT = "data/clubelo.json";
 const TOP = 10;
+const HISTORY_CLUBS = 30;  // so viele Vereine werden für den Rang vor 30 Tagen verglichen
 const COMPARE_DAYS = 30;
+const HEADERS = { "User-Agent": "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" };
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function isoDate(date) {
     return date.toISOString().slice(0, 10);
 }
 
-// CSV: Rank,Club,Country,Level,Elo,From,To – Vereine ohne Rang ("None") werden nach Elo eingeordnet.
-// Probiert http und https, bei Bedarf auch den Vortag.
-async function loadRanking(date) {
-    let dates = [date, new Date(date.getTime() - 86400000)];
-    let attempts = dates.flatMap(d => APIS.map(api => api + isoDate(d)));
-    for (let [attempt, url] of attempts.entries()) {
+async function page(path, tries = 3) {
+    for (let attempt = 1; ; attempt++) {
         try {
-            let res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+            let res = await fetch(SITE + path, { headers: HEADERS, signal: AbortSignal.timeout(25000) });
             if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
-            let lines = (await res.text()).trim().split(/\r?\n/);
-            let header = lines.shift().split(",");
-            let col = name => header.indexOf(name);
-            let clubs = lines.map(line => line.split(",")).map(c => ({
-                club: c[col("Club")],
-                country: c[col("Country")],
-                elo: Math.round(Number(c[col("Elo")])),
-            })).filter(c => c.club && c.elo);
-            clubs.sort((a, b) => b.elo - a.elo);
-            clubs.forEach((c, i) => { c.rank = i + 1; });
-            if (!clubs.length) throw new Error("leere Liste");
-            return clubs;
+            return await res.text();
         } catch (e) {
-            console.log(`ClubElo ${url}: ${e.message}`);
-            await new Promise(r => setTimeout(r, 3000 * (attempt + 1)));
+            console.log(`ClubElo ${path}: ${e.message}`);
+            if (attempt >= tries) return null;
+            await sleep(3000 * attempt);
         }
     }
-    return null;
+}
+
+// Tabellenzeilen der Rangliste: Flagge (alt = Länderkürzel), Rang, Link zur Vereinsseite, Name, Elo.
+function parseRanking(html) {
+    let clubs = [];
+    let row = /alt="([A-Z]{3})"[^>]*><\/a>\s*(?:<span[^>]*>)?\s*<small>\s*(\d+)\s*<\/small>\s*(?:<\/span>)?\s*<a href="(\/[^"]+)">([^<]+)<span[^>]*><\/span><\/a><\/td>',\s*'(\d+)'/g;
+    let seen = new Set();
+    for (let m of html.matchAll(row)) {
+        let path = m[3];
+        if (seen.has(path)) continue;
+        seen.add(path);
+        clubs.push({ country: m[1], path, club: m[4].trim(), elo: Number(m[5]) });
+    }
+    clubs.sort((a, b) => b.elo - a.elo);
+    clubs.forEach((c, i) => { c.rank = i + 1; });
+    return clubs;
+}
+
+// Elo-Verlauf einer Vereinsseite: [{ date: "JJJJ-MM-TT", elo }] aufsteigend.
+function parseHistory(html) {
+    let points = [];
+    for (let m of html.matchAll(/\{[^{}]*"Date"\s*:\s*"(\d{4}-\d{2}-\d{2})[^{}]*\}/g)) {
+        let elo = m[0].match(/"Elo"\s*:\s*(-?\d+(?:\.\d+)?)/);
+        if (elo) points.push({ date: m[1], elo: Number(elo[1]) });
+    }
+    points.sort((a, b) => a.date.localeCompare(b.date));
+    return points;
+}
+
+function eloAt(points, date) {
+    let value = null;
+    for (let p of points) {
+        if (p.date > date) break;
+        value = p.elo;
+    }
+    return value;
 }
 
 async function main() {
     let today = new Date();
-    let before = new Date(today.getTime() - COMPARE_DAYS * 86400000);
-    let [now, then] = await Promise.all([loadRanking(today), loadRanking(before)]);
-    if (!now) {
-        console.log("::warning::ClubElo nicht erreichbar – Datei bleibt unverändert, nächster Lauf versucht es erneut.");
+    let compareDate = isoDate(new Date(today.getTime() - COMPARE_DAYS * 86400000));
+
+    let html = await page("/Ranking");
+    let ranking = html ? parseRanking(html) : [];
+    if (ranking.length < TOP) {
+        console.log(`::error::ClubElo-Rangliste nicht lesbar (${ranking.length} Vereine) – Datei bleibt unverändert.`);
+        process.exitCode = 1;
         return;
     }
-    let previous = {};
-    (then || []).forEach(c => { previous[c.club] = c; });
 
-    let clubs = now.slice(0, TOP).map(c => ({
+    // Elo vor 30 Tagen für die besten Vereine; der Rang damals ergibt sich innerhalb dieser Gruppe.
+    let group = ranking.slice(0, HISTORY_CLUBS);
+    for (let c of group) {
+        let clubHtml = await page(c.path, 2);
+        let points = clubHtml ? parseHistory(clubHtml) : [];
+        c.prevElo = eloAt(points, compareDate);
+        if (c.prevElo != null) c.prevElo = Math.round(c.prevElo);
+        console.log(`${c.club}: ${points.length} Verlaufspunkte, Elo am ${compareDate}: ${c.prevElo ?? "–"}`);
+        await sleep(500);
+    }
+    let withPrev = group.filter(c => c.prevElo != null).sort((a, b) => b.prevElo - a.prevElo);
+    withPrev.forEach((c, i) => { c.prevRank = i + 1; });
+    let complete = withPrev.length >= HISTORY_CLUBS * 0.8;
+
+    let clubs = ranking.slice(0, TOP).map(c => ({
         rank: c.rank,
         club: c.club,
         country: c.country,
         elo: c.elo,
-        prevRank: previous[c.club] ? previous[c.club].rank : null,
-        prevElo: previous[c.club] ? previous[c.club].elo : null,
+        prevRank: complete && c.prevRank ? c.prevRank : null,
+        prevElo: c.prevElo ?? null,
     }));
     clubs.forEach(c => console.log(`${c.rank}. ${c.club} (${c.country}) ${c.elo} · vor ${COMPARE_DAYS} Tagen: ${c.prevRank ?? "–"}. / ${c.prevElo ?? "–"}`));
 
@@ -67,7 +110,7 @@ async function main() {
     await writeFile(OUTPUT, JSON.stringify({
         generated: today.toISOString(),
         date: isoDate(today),
-        compareDate: then ? isoDate(before) : null,
+        compareDate: withPrev.length ? compareDate : null,
         clubs,
     }, null, 2) + "\n");
     console.log(`Geschrieben: ${OUTPUT}`);
