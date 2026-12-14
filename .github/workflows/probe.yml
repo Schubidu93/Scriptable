@@ -6,11 +6,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: World Athletics
+      - name: World Athletics www
         run: |
-          for u in https://worldathletics.org/ "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026"; do
-            echo "== $u"; curl -sS -m 30 -o x.html -w "HTTP %{http_code} ip=%{remote_ip} t=%{time_total}\n" -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" "$u" 2>&1 | tail -3; head -c 300 x.html 2>/dev/null; echo
-          done
-          curl -sS -m 30 -D - -o /dev/null "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" | grep -i "^location\|^HTTP\|^server\|^set-cookie" | cut -c1-200
-          curl -sSL -m 30 -o y.html -w "FINAL %{http_code} %{url_effective}\n" "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" 2>&1 | tail -2; head -c 600 y.html | tr '\n' ' '; echo
-          node -e 'fetch("https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026",{headers:{"User-Agent":"Mozilla/5.0"}}).then(async r=>console.log("node",r.status,r.url,(await r.text()).length)).catch(e=>console.log("node Fehler",e.message,e.cause&&(e.cause.code||e.cause.message)))'
+          U="https://www.worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026"
+          curl -sS -m 30 -D - -o /dev/null -A "Mozilla/5.0" "$U" | grep -i "^location\|^HTTP" | cut -c1-200
+          curl -sS -m 30 -D - -o /dev/null -A "Mozilla/5.0" -H "Accept: text/html" -H "Accept-Language: de-DE" "https://worldathletics.org/records/toplists/road-running/10-kilometres/all/women/senior/2026" | grep -i "^location\|^HTTP" | cut -c1-200
+          curl -sSL -m 30 --max-redirs 6 -o y.html -w "FINAL %{http_code} %{url_effective} redirects=%{num_redirects}\n" -A "Mozilla/5.0" "$U" 2>&1 | tail -2
+          grep -o "<title>[^<]*" y.html | head -2
+          curl -sSL -m 30 --max-redirs 6 -o z.html -w "API %{http_code}\n" "https://worldathletics.org/competition/calendar-results" 2>&1 | tail -1
