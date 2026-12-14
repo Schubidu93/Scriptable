@@ -10,7 +10,7 @@
 import { chromium } from "playwright";
 
 export const SITE = "https://www.worldathletics.org/en/stats/top-lists";
-export const CONCURRENCY = 3;
+export const CONCURRENCY = 4;
 export const DEBUG = process.env.DEBUG === "1";
 
 // [Gruppe, Disziplin in der URL, Anzeige, Umgebung (Standard "all")] – nicht vorhandene Seiten werden übersprungen
@@ -212,7 +212,7 @@ async function waitForLabel(page, label, text, timeout = 20000) {
 }
 
 // Auswahlmenü per Tastatur öffnen und die passende Option wählen
-async function choose(page, label, match) {
+async function choose(page, label, match, wait = true) {
     let button = page.locator(`button[role=combobox][aria-label="${label}"]`).first();
     if (!(await button.count())) return false;
     await button.focus();
@@ -226,8 +226,13 @@ async function choose(page, label, match) {
         return false;
     }
     await options.nth(i).focus();
+    // Die Seite holt die neue Tabelle nach – auf diese Antwort warten, damit nicht die alte Tabelle gelesen wird
+    let reloaded = wait ? page.waitForResponse(r => ["fetch", "xhr"].includes(r.request().resourceType()), { timeout: 8000 }).catch(() => null) : null;
     await page.keyboard.press("Enter");
-    await settle(page);
+    if (wait) {
+        await reloaded;
+        await settle(page);
+    }
     return true;
 }
 
@@ -317,9 +322,11 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
         step("geladen");
         let region = regionOf(query);
         if (region) {
-            if (!(await choose(page, "Area", region.scope))) return { label, status: "Bereich nicht wählbar", rows: [] };
-            let regionButton = await page.locator("button[role=combobox][aria-label='Choose Region']").count();
-            if (!regionButton || !(await choose(page, "Choose Region", region.name))) return { label, status: "Region nicht wählbar", rows: [] };
+            // Erst den Bereich wählen (ohne auf die Zwischen-Tabelle zu warten), dann das Land bzw. den Kontinent
+            if (!(await choose(page, "Area", region.scope, false))) return { label, status: "Bereich nicht wählbar", rows: [] };
+            let regionButton = page.locator("button[role=combobox][aria-label='Choose Region']").first();
+            await regionButton.waitFor({ timeout: 8000 }).catch(() => {});
+            if (!(await regionButton.count()) || !(await choose(page, "Choose Region", region.name))) return { label, status: "Region nicht wählbar", rows: [] };
         }
         if (region) step("Region");
         if (!bestOnly) {
