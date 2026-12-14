@@ -1,6 +1,6 @@
 // ClubElo – die besten Vereine nach Elo, mit Veränderung zum Vormonat.
 // Die Daten holt alle 6 Stunden ein GitHub-Workflow (scripts/clubelo.mjs); das Widget zeigt nur gespeicherte
-// Daten (GitHub-Datei oder der Stand auf dem iPhone). Antippen lädt in der App direkt von ClubElo und speichert.
+// Daten (GitHub-Datei oder der Stand auf dem iPhone). Antippen lädt in der App direkt von clubelo.com und speichert.
 // Kleines Widget: Top 5. Mittleres Widget: Top 10 in zwei Spalten mit Flaggen und Elo-Änderung.
 
 const DATA_URL = "https://raw.githubusercontent.com/Schubidu93/Scriptable/main/data/clubelo.json";
@@ -24,62 +24,47 @@ function addUpdated(widget, note) {
     t.textOpacity = 0.5;
 }
 
-async function loadInBrowser(url) {
+// In der App: Rangliste direkt von clubelo.com/Ranking (die frühere Schnittstelle api.clubelo.com
+// ist nicht mehr zuverlässig erreichbar). Notfalls im unsichtbaren Browser laden.
+async function loadPage(url) {
+    try {
+        let req = new Request(url);
+        req.timeoutInterval = 15;
+        let html = await req.loadString();
+        if (req.response && req.response.statusCode === 200) return html;
+    } catch (e) {
+        console.log(`ClubElo: ${e}`);
+    }
     let wv = new WebView();
     await wv.loadURL(url);
-    for (let i = 0; i < 12; i++) {
-        let text = await wv.evaluateJavaScript("document.body ? document.body.innerText : ''");
-        if (/^\s*Rank,Club/.test(text || "")) return text;
-        await new Promise(resolve => Timer.schedule(1000, false, resolve));
-    }
-    throw new Error("ClubElo: Browser-Prüfung nicht bestanden");
+    return await wv.getHTML();
 }
 
-// Direkt bei ClubElo: CSV mit Rank,Club,Country,Level,Elo,From,To
-async function loadRanking(date) {
-    // Erst https, dann http (je nach Netz klappt nur eins von beiden)
-    let text = null, lastError;
-    for (let base of ["https://api.clubelo.com/", "http://api.clubelo.com/"]) {
-        try {
-            let req = new Request(base + date.toISOString().slice(0, 10));
-            req.timeoutInterval = 15;
-            text = await req.loadString();
-            if (req.response && req.response.statusCode === 200 && /^\s*Rank,Club/.test(text)) break;
-            text = null;
-        } catch (e) {
-            lastError = e;
-        }
+// Tabellenzeilen der Rangliste: Flagge (alt = Länderkürzel), Rang, Vereinsname, Elo
+function parseRanking(html) {
+    let row = /alt="([A-Z]{3})"[^>]*><\/a>\s*(?:<span[^>]*>)?\s*<small>\s*(\d+)\s*<\/small>\s*(?:<\/span>)?\s*<a href="(\/[^"]+)">([^<]+)<span[^>]*><\/span><\/a><\/td>',\s*'(\d+)'/g;
+    let clubs = [], seen = new Set(), m;
+    while ((m = row.exec(html))) {
+        if (seen.has(m[3])) continue;
+        seen.add(m[3]);
+        clubs.push({ country: m[1], club: m[4].trim(), elo: Number(m[5]) });
     }
-    // ClubElo steht teils hinter einer Cloudflare-Prüfung: dann im unsichtbaren Browser laden,
-    // der die Prüfung (JavaScript) selbst besteht, und den angezeigten CSV-Text lesen
-    if (!text) {
-        try {
-            text = await loadInBrowser("https://api.clubelo.com/" + date.toISOString().slice(0, 10));
-        } catch (e) {
-            lastError = e;
-        }
-    }
-    if (!text) throw lastError || new Error("ClubElo nicht erreichbar");
-    let lines = text.trim().split(/\r?\n/);
-    let header = lines.shift().split(",");
-    let col = name => header.indexOf(name);
-    let clubs = lines.map(l => l.split(",")).map(c => ({
-        club: c[col("Club")], country: c[col("Country")], elo: Math.round(Number(c[col("Elo")])),
-    })).filter(c => c.club && c.elo).sort((a, b) => b.elo - a.elo);
+    clubs.sort((a, b) => b.elo - a.elo);
     clubs.forEach((c, i) => { c.rank = i + 1; });
-    if (!clubs.length) throw new Error("ClubElo: leere Liste");
     return clubs;
 }
 
-async function loadDirect() {
-    let today = new Date();
-    let now = await loadRanking(today);
-    let then = await loadRanking(new Date(today.getTime() - 30 * 86400000)).catch(() => []);
+// Der Stand vor 30 Tagen kommt aus der gespeicherten Datei (der Workflow liest ihn aus den Vereinsseiten).
+async function loadDirect(stored) {
+    let clubs = parseRanking(await loadPage("https://clubelo.com/Ranking"));
+    if (clubs.length < 10) throw new Error("ClubElo: Rangliste nicht lesbar");
     let previous = {};
-    then.forEach(c => { previous[c.club] = c; });
+    ((stored && stored.previous) || []).forEach(c => { previous[c.club] = c; });
     return {
-        generated: today.toISOString(),
-        clubs: now.slice(0, 10).map(c => ({
+        generated: new Date().toISOString(),
+        compareDate: stored ? stored.compareDate : null,
+        previous: stored ? stored.previous : [],
+        clubs: clubs.slice(0, 10).map(c => ({
             ...c,
             prevRank: previous[c.club] ? previous[c.club].rank : null,
             prevElo: previous[c.club] ? previous[c.club].elo : null,
@@ -113,7 +98,7 @@ async function loadData() {
     let data = age(fromGitHub) <= age(cached) ? fromGitHub : cached;
     if (!config.runsInWidget && age(data) > 6 * 3600000) {
         try {
-            data = await loadDirect();
+            data = await loadDirect(data);
         } catch (e) {
             console.log(`ClubElo direkt: ${e}`);
         }
