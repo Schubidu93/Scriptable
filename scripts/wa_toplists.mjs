@@ -161,6 +161,21 @@ async function openBrowser() {
 export async function closeBrowser() {
     if (browserPromise) await (await browserPromise).close().catch(() => {});
     browserPromise = null;
+    context = null;
+    pool.length = 0;
+}
+
+// Wiederverwendete Browser-Fenster (eins je gleichzeitigem Abruf) – ein neues Fenster je Liste kostet viel Zeit
+const pool = [];
+let context = null;
+async function takePage() {
+    let browser = await openBrowser();
+    if (pool.length) return pool.pop();
+    if (!context) context = await browser.newContext({ userAgent, viewport: { width: 1400, height: 1000 }, locale: "en-US" });
+    return context.newPage();
+}
+function returnPage(page) {
+    if (!page.isClosed()) pool.push(page);
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -171,9 +186,23 @@ async function filterLabels(page) {
         .map(b => [b.getAttribute("aria-label").toLowerCase(), b.innerText.trim()])));
 }
 
+// Nach einer Auswahl: kurz warten, bis die Tabelle neu geladen ist (kein Warten auf völlige Netzruhe – das dauert)
 async function settle(page) {
-    await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
-    await sleep(800);
+    await sleep(500);
+    await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {});
+    // Erst wenn in der ersten Zeile eine echte Leistung steht (vorher Platzhalter), ist die Tabelle geladen
+    await page.waitForFunction(() => {
+        let cell = document.querySelector("[role=row][row-index='0'] [role=gridcell][col-id='result']");
+        return cell && cell.innerText.replace(/[\s\u200b-\u200d\ufeff]/g, "").length > 0;
+    }, null, { timeout: 8000 }).catch(() => {});
+}
+
+// Warten, bis ein Filter-Knopf den erwarteten Text zeigt
+async function waitForLabel(page, label, text, timeout = 20000) {
+    return page.waitForFunction(([l, t]) => {
+        let b = document.querySelector(`button[role=combobox][aria-label="${l}"]`);
+        return b && b.innerText.trim().toLowerCase() === t.toLowerCase();
+    }, [label, text], { timeout }).then(() => true, () => false);
 }
 
 // Auswahlmenü per Tastatur öffnen und die passende Option wählen
@@ -249,7 +278,8 @@ function toRow(cells) {
         name,
         nat,
         venue: get(/venue/i),
-        date: get(/^date$|date/i),
+        // Die Datumsspalte hat keinen sprechenden Namen – notfalls die Zelle im Format „13 FEB 2026“ nehmen
+        date: get(/date/i) || Object.values(cells).find(v => /^\d{1,2} [A-Z]{3} \d{4}$/.test(v)) || "",
         score: Number(get(/score/i).replace(/[^\d.]/g, "")) || 0,
     };
 }
@@ -265,13 +295,17 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
     if (!event) return { label, status: "unbekannte Disziplin", rows: [] };
     let [code, waLabel] = event;
     let url = `${SITE}${season ? "" : "/all-time"}?${season ? `year=${season}&` : ""}gender=${gender}&discipline=${code}`;
-    let browser = await openBrowser();
-    let context = await browser.newContext({ userAgent, viewport: { width: 1400, height: 1000 }, locale: "en-US" });
-    let page = await context.newPage();
+    let page = await takePage();
     try {
-        let res = await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
+        let res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
         if (!res || res.status() !== 200) return { label, status: res ? res.status() : "keine Antwort", rows: [] };
-        await sleep(600);
+        // Die Seite ist fertig, wenn der Disziplin-Knopf die gewünschte Disziplin zeigt und die Tabelle da ist
+        // Manche Kürzel führen auf die Hallen-Variante (z. B. „800 metres short track“) – dann im Menü wählen
+        if (!(await waitForLabel(page, "Event", waLabel, 12000))) {
+            let exact = new RegExp(`^${waLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+            await choose(page, "Event", exact);
+        }
+        await settle(page);
         let region = regionOf(query);
         if (region) {
             if (!(await choose(page, "Area", region.scope))) return { label, status: "Bereich nicht wählbar", rows: [] };
@@ -300,9 +334,9 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
 
         await page.locator("[role=row][row-index]").first().waitFor({ timeout: 8000 }).catch(() => {});
         let cells = await readRows(page);
-        if (DEBUG && cells.length && !loadToplist.shown) {
+        if (DEBUG && cells.length > 2 && !loadToplist.shown) {
             loadToplist.shown = true;
-            console.log(`Spalten: ${Object.keys(cells[0]).join(" | ")} · Beispiel ${JSON.stringify(cells[0])}`);
+            console.log(`Spalten: ${Object.keys(cells[2]).join(" | ")} · Beispiel ${JSON.stringify(cells[2])}`);
         }
         let rows = cells.map(toRow).filter(r => r.mark && r.name);
         if (DEBUG) console.log(`  ${gender} ${label}${season ? ` ${season}` : ""}${region ? ` ${region.label}` : ""} S.${pageNo}: ${rows.length} Zeilen`);
@@ -310,8 +344,8 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
     } catch (e) {
         return { label, status: String(e.message || e).split("\n")[0], rows: [] };
     } finally {
-        await context.close().catch(() => {});
-        await sleep(400);  // Pause zwischen den Abrufen
+        returnPage(page);
+        await sleep(300);  // Pause zwischen den Abrufen
     }
 }
 
