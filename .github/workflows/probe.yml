@@ -6,11 +6,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: ClubElo Hauptseite
+      - name: ClubElo Ranking HTML
         run: |
-          curl -sS -m 20 -o r.txt -w "robots %{http_code}\n" https://clubelo.com/robots.txt; head -20 r.txt
-          for U in https://clubelo.com/ https://clubelo.com/Ranking https://clubelo.com/2026-12-13/Ranking https://clubelo.com/api https://clubelo.com/API; do
-            curl -sSL -m 25 -o y.html -A "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" -w "$U -> %{http_code} %{url_effective} %{size_download}\n" "$U" 2>&1 | tail -1
-            grep -o "<title>[^<]*" y.html | head -1
-            python3 -c "import re;t=open('y.html',errors='replace').read();print('cf-challenge' if 'challenge' in t.lower() and 'cloudflare' in t.lower() else '');print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>',' ',t)))[:500])"
-          done
+          curl -sS -m 20 -D - -o /dev/null https://clubelo.com/robots.txt | grep -i "^location\|^HTTP"
+          curl -sSL -m 25 -o y.html -A "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" https://clubelo.com/Ranking
+          python3 - <<'PY'
+          import re
+          t=open('y.html',errors='replace').read()
+          i=t.find('Barcelona'); print(re.sub(r'\s+',' ',t[i-2500:i+1500]))
+          print("====")
+          i=t.find('+/-'); print(re.sub(r'\s+',' ',t[i-600:i+400]))
+          print("==== Laendernamen:", re.findall(r'<h2[^>]*>([^<]{2,40})</h2>',t)[:60])
+          PY
