@@ -1,10 +1,57 @@
 {
- "generated": "2026-12-13T23:06:15.498Z",
+ "generated": "2026-12-14T10:58:38.256Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "2026-12-13-Massenstart (15 km)",
+     "name": "Massenstart 15 km",
+     "start": "2026-12-14T13:45:00.000Z",
+     "place": "Le Grand-Bornand",
+     "nat": "FRA",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "M. Uldal",
+       "nat": "NOR",
+       "time": "34:46,1"
+      },
+      {
+       "name": "J. Botn",
+       "nat": "NOR",
+       "time": "+2,5"
+      },
+      {
+       "name": "É. Claude",
+       "nat": "FRA",
+       "time": "+12,5"
+      }
+     ],
+     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
+     "timed": true,
+     "germans": [
+      {
+       "rank": 12,
+       "name": "P. Horn",
+       "nat": "GER",
+       "time": "+36,7"
+      },
+      {
+       "rank": 17,
+       "name": "J. Strelow",
+       "nat": "GER",
+       "time": "+58,1"
+      },
+      {
+       "rank": 25,
+       "name": "P. Nawrath",
+       "nat": "GER",
+       "time": "+1:48,9"
+      }
+     ]
+    },
     {
      "id": "2026-12-12-Verfolgung (12,5 km)",
      "name": "Verfolgung 12,5 km",
@@ -94,52 +141,6 @@
        "name": "P. Nawrath",
        "nat": "GER",
        "time": "+1:48,9"
-      }
-     ],
-     "source": "lab"
-    },
-    {
-     "id": "lab-BT2627SWRLCP03SMPU",
-     "name": "Verfolgung 12,5 km",
-     "start": "2026-12-12T11:00:00.000Z",
-     "place": "Le Grand Bornand",
-     "nat": "",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "S. Holm Lægreid",
-       "nat": "NOR",
-       "time": "29:53,9"
-      },
-      {
-       "name": "T. Giacomel",
-       "nat": "ITA",
-       "time": "+6,8"
-      },
-      {
-       "name": "S. Samuelsson",
-       "nat": "SWE",
-       "time": "+7,7"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 11,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+1:00,9"
-      },
-      {
-       "rank": 14,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+1:23,9"
-      },
-      {
-       "rank": 22,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+1:48,1"
       }
      ],
      "source": "lab"
