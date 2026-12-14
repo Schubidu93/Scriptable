@@ -10,7 +10,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 const SITE = "https://clubelo.com";
 const OUTPUT = "data/clubelo.json";
 const TOP = 30;
-const HISTORY_CLUBS = 30;  // so viele Vereine werden für den Rang vor 30 Tagen verglichen
+const HISTORY_CLUBS = 50;  // so viele Vereine werden für den Rang vor 30 Tagen verglichen (mehr als angezeigt)
 const COMPARE_DAYS = 30;
 const HEADERS = { "User-Agent": "Scriptable-ClubElo-Widget/1.0 (github.com/Schubidu93/Scriptable)" };
 
