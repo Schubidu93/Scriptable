@@ -1,5 +1,5 @@
 // Beste Leichtathletik-Leistungen der letzten Tage, nach World-Athletics-Punkten ("Results Score").
-// Läuft per GitHub Actions, durchsucht die Toplisten aller Disziplinen, eingeschränkt auf den Zeitraum
+// Läuft per GitHub Actions, durchsucht die Toplisten aller Disziplinen (weltweit direkt auf den Zeitraum eingeschränkt)
 // und schreibt die Top 5 für Frauen und Männer – weltweit und nur deutsche Athleten:
 //   data/leichtathletik_woche.json, data/leichtathletik_woche_ger.json
 // Das Widget Leichtathletik.js liest nur diese Dateien.
@@ -8,14 +8,15 @@ import { writeFile, mkdir } from "node:fs/promises";
 import { EVENTS, CONCURRENCY, isoDate, parseDate, loadToplist, mapLimited, closeBrowser } from "./wa_toplists.mjs";
 
 const TOP = 5;
-// Höchstens so viele Seiten (je 50 Zeilen) je Liste – die Listen sind schon auf den Zeitraum eingeschränkt,
-// eine zweite Seite braucht es nur in Disziplinen mit sehr vielen Wettkämpfen
+// Höchstens so viele Seiten (je 50 Zeilen) je Liste
 const MAX_PAGES = 2;
 const PAGE_SIZE = 50;
 // Zeitraum fest 7 Tage (früher bei zu wenigen Leistungen auf 14/30/90 erweitert); sonst ggf. weniger als 5
+// dated: WA filtert den Zeitraum selbst. Für Länder liefert WA mit Zeitraum immer „keine Daten“ (Fehler der Seite) –
+// dort wird die Saisonliste gelesen und nach Datum gefiltert
 const REGIONS = [
-    { name: "Welt", query: "regionType=world", output: "data/leichtathletik_woche.json", windows: [7] },
-    { name: "Deutschland", query: "regionType=countries&region=ger", output: "data/leichtathletik_woche_ger.json", windows: [7] },
+    { name: "Welt", query: "regionType=world", output: "data/leichtathletik_woche.json", windows: [7], dated: true },
+    { name: "Deutschland", query: "regionType=countries&region=ger", output: "data/leichtathletik_woche_ger.json", windows: [7], dated: false },
 ];
 
 // Ergebnisseite des Wettkampfs: Die Toplisten verlinken nur den Athleten. Der World-Athletics-Kalender kennt je
@@ -78,11 +79,19 @@ async function collect(region, today) {
     let all = { women: [], men: [] };
     let stats = { ok: 0, empty: 0, failed: [] };
 
-    // Einmal den größten Zeitraum laden, danach lokal auf die kürzeren Zeiträume filtern. WA filtert den Zeitraum
-    // selbst (All-Time-Liste mit „From“/„To“) – auch über den Jahreswechsel hinweg
+    // Einmal den größten Zeitraum laden, danach lokal auf die kürzeren Zeiträume filtern
     maxFrom.setUTCHours(0, 0, 0, 0);
     let jobs = EVENTS.women.map(ev => ["women", ev]).concat(EVENTS.men.map(ev => ["men", ev]));
-    let load = ([gender, ev], page) => loadToplist(gender, ev, { query: region.query, from: maxFrom, to: today, page });
+    let load;
+    if (region.dated) {
+        // All-Time-Liste mit „From“/„To“ – auch über den Jahreswechsel hinweg
+        load = ([gender, ev], page) => loadToplist(gender, ev, { query: region.query, from: maxFrom, to: today, page });
+    } else {
+        // Saison-Toplisten je Jahr: reicht der Zeitraum ins Vorjahr (Januar), beide Jahre abfragen
+        let years = [...new Set([maxFrom.getUTCFullYear(), today.getUTCFullYear()])];
+        jobs = jobs.flatMap(job => years.map(year => [...job, year]));
+        load = ([gender, ev, year], page) => loadToplist(gender, ev, { query: region.query, season: year, page });
+    }
     let state = jobs.map(job => ({ job, gender: job[0], page: 1, last: null }));
     await mapLimited(state, CONCURRENCY, async st => { st.last = await load(st.job, 1); });
     for (let st of state) {
