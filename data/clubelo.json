@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T09:49:43.127Z",
+  "generated": "2026-12-14T09:56:48.261Z",
   "date": "2026-12-14",
   "compareDate": "2026-11-14",
   "clubs": [
@@ -82,6 +82,158 @@
       "elo": 1906,
       "prevRank": 9,
       "prevElo": 1911
+    }
+  ],
+  "previous": [
+    {
+      "club": "Arsenal",
+      "rank": 1,
+      "elo": 2047
+    },
+    {
+      "club": "Bayern München",
+      "rank": 2,
+      "elo": 2047
+    },
+    {
+      "club": "Barcelona",
+      "rank": 3,
+      "elo": 2033
+    },
+    {
+      "club": "Man City",
+      "rank": 4,
+      "elo": 2003
+    },
+    {
+      "club": "Real Madrid",
+      "rank": 5,
+      "elo": 2001
+    },
+    {
+      "club": "Paris SG",
+      "rank": 6,
+      "elo": 1990
+    },
+    {
+      "club": "Internazionale",
+      "rank": 7,
+      "elo": 1950
+    },
+    {
+      "club": "Liverpool",
+      "rank": 8,
+      "elo": 1938
+    },
+    {
+      "club": "Atlético",
+      "rank": 9,
+      "elo": 1911
+    },
+    {
+      "club": "Brighton",
+      "rank": 10,
+      "elo": 1910
+    },
+    {
+      "club": "Dortmund",
+      "rank": 11,
+      "elo": 1901
+    },
+    {
+      "club": "Aston Villa",
+      "rank": 12,
+      "elo": 1898
+    },
+    {
+      "club": "Bournemouth",
+      "rank": 13,
+      "elo": 1892
+    },
+    {
+      "club": "Flamengo",
+      "rank": 14,
+      "elo": 1891
+    },
+    {
+      "club": "Chelsea",
+      "rank": 15,
+      "elo": 1886
+    },
+    {
+      "club": "Benfica",
+      "rank": 16,
+      "elo": 1871
+    },
+    {
+      "club": "Roma",
+      "rank": 17,
+      "elo": 1865
+    },
+    {
+      "club": "Sporting",
+      "rank": 18,
+      "elo": 1863
+    },
+    {
+      "club": "Leverkusen",
+      "rank": 19,
+      "elo": 1863
+    },
+    {
+      "club": "Palmeiras",
+      "rank": 20,
+      "elo": 1862
+    },
+    {
+      "club": "Newcastle",
+      "rank": 21,
+      "elo": 1853
+    },
+    {
+      "club": "Brentford",
+      "rank": 22,
+      "elo": 1848
+    },
+    {
+      "club": "Porto",
+      "rank": 23,
+      "elo": 1844
+    },
+    {
+      "club": "Como",
+      "rank": 24,
+      "elo": 1838
+    },
+    {
+      "club": "Juventus",
+      "rank": 25,
+      "elo": 1830
+    },
+    {
+      "club": "Betis",
+      "rank": 26,
+      "elo": 1829
+    },
+    {
+      "club": "St Gillis",
+      "rank": 27,
+      "elo": 1826
+    },
+    {
+      "club": "Galatasaray",
+      "rank": 28,
+      "elo": 1824
+    },
+    {
+      "club": "Milan",
+      "rank": 29,
+      "elo": 1820
+    },
+    {
+      "club": "Leeds",
+      "rank": 30,
+      "elo": 1812
     }
   ]
 }
