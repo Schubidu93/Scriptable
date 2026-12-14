@@ -211,29 +211,28 @@ function addSmallRow(stack, c) {
     addSymbol(row, trend.symbol, 8, trend.color);
 }
 
-// Mittleres Widget: zusätzlich Flagge und Elo-Differenz als Zahl
+// Mittleres Widget: zusätzlich Flagge und Elo-Differenz als Zahl (Farbe zeigt die Richtung)
 function addMediumRow(stack, c) {
     let row = stack.addStack();
     row.centerAlignContent();
     let rank = row.addStack();
-    rank.size = new Size(15, 0);
-    addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(11), WHITE, 0.6);
+    rank.size = new Size(13, 0);
+    addLabel(rank, `${c.rank}`, Font.semiboldMonospacedSystemFont(10), WHITE, 0.6);
     let change = rankChange(c);
     let changeCol = row.addStack();
-    changeCol.size = new Size(18, 0);
-    if (change) addLabel(changeCol, change.text, Font.boldSystemFont(9), change.color);
+    changeCol.size = new Size(16, 0);
+    if (change) addLabel(changeCol, change.text, Font.boldSystemFont(8), change.color);
     let flag = COUNTRY_FLAGS[c.country];
-    addLabel(row, `${flag ? flag + " " : ""}${shortName(c)}`, Font.semiboldSystemFont(12), WHITE);
-    row.addSpacer(3);
+    // Name ohne Verkleinerung, damit alle Zeilen gleich groß sind (lieber „…“ am Ende)
+    let name = addLabel(row, `${flag ? flag + " " : ""}${shortName(c)}`, Font.semiboldSystemFont(11), WHITE);
+    name.minimumScaleFactor = 1;
+    row.addSpacer(2);
     row.addSpacer();
-    addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(11), WHITE, 0.85);
+    addLabel(row, `${c.elo}`, Font.mediumMonospacedSystemFont(10), WHITE, 0.85);
     let trend = eloTrend(c);
-    let diff = addColumn(row, 36);
-    let diffRow = diff.addStack();
-    diffRow.centerAlignContent();
-    addSymbol(diffRow, trend.symbol, 6, trend.color);
-    diffRow.addSpacer(1);
-    addLabel(diffRow, trend.text, Font.semiboldMonospacedSystemFont(9), trend.color);
+    let diff = addColumn(row, 25);
+    let label = addLabel(diff, trend.text, Font.semiboldMonospacedSystemFont(9), trend.color);
+    label.minimumScaleFactor = 1;
 }
 
 function buildSmall(widget, data) {
@@ -251,7 +250,7 @@ function buildMedium(widget, data) {
     widget.addSpacer(6);
     let row = widget.addStack();
     [data.clubs.slice(0, 5), data.clubs.slice(5, 10)].forEach((list, i) => {
-        if (i > 0) row.addSpacer(14);
+        if (i > 0) row.addSpacer(10);
         let col = row.addStack();
         col.layoutVertically();
         list.forEach((c, j) => {
