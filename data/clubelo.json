@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T10:24:50.224Z",
+  "generated": "2026-12-14T10:26:17.297Z",
   "date": "2026-12-14",
   "compareDate": "2026-11-14",
   "clubs": [
@@ -128,7 +128,7 @@
       "club": "Brentford",
       "country": "ENG",
       "elo": 1874,
-      "prevRank": 22,
+      "prevRank": 23,
       "prevElo": 1848
     },
     {
@@ -176,7 +176,7 @@
       "club": "Porto",
       "country": "POR",
       "elo": 1859,
-      "prevRank": 23,
+      "prevRank": 24,
       "prevElo": 1844
     },
     {
@@ -184,7 +184,7 @@
       "club": "Milan",
       "country": "ITA",
       "elo": 1844,
-      "prevRank": 29,
+      "prevRank": 35,
       "prevElo": 1820
     },
     {
@@ -200,7 +200,7 @@
       "club": "Juventus",
       "country": "ITA",
       "elo": 1842,
-      "prevRank": 25,
+      "prevRank": 29,
       "prevElo": 1830
     },
     {
@@ -208,7 +208,7 @@
       "club": "Galatasaray",
       "country": "TUR",
       "elo": 1833,
-      "prevRank": 28,
+      "prevRank": 33,
       "prevElo": 1824
     },
     {
@@ -216,7 +216,7 @@
       "club": "St Gillis",
       "country": "BEL",
       "elo": 1832,
-      "prevRank": 27,
+      "prevRank": 31,
       "prevElo": 1826
     },
     {
@@ -224,7 +224,7 @@
       "club": "Leeds",
       "country": "ENG",
       "elo": 1829,
-      "prevRank": 30,
+      "prevRank": 38,
       "prevElo": 1812
     },
     {
@@ -232,7 +232,7 @@
       "club": "Betis",
       "country": "ESP",
       "elo": 1829,
-      "prevRank": 26,
+      "prevRank": 30,
       "prevElo": 1829
     },
     {
@@ -240,7 +240,7 @@
       "club": "Como",
       "country": "ITA",
       "elo": 1829,
-      "prevRank": 24,
+      "prevRank": 26,
       "prevElo": 1838
     }
   ],
@@ -351,49 +351,144 @@
       "elo": 1853
     },
     {
-      "club": "Brentford",
+      "club": "Man United",
       "rank": 22,
+      "elo": 1851
+    },
+    {
+      "club": "Brentford",
+      "rank": 23,
       "elo": 1848
     },
     {
       "club": "Porto",
-      "rank": 23,
+      "rank": 24,
       "elo": 1844
     },
     {
+      "club": "Brugge",
+      "rank": 25,
+      "elo": 1839
+    },
+    {
       "club": "Como",
-      "rank": 24,
+      "rank": 26,
       "elo": 1838
     },
     {
+      "club": "RB Leipzig",
+      "rank": 27,
+      "elo": 1834
+    },
+    {
+      "club": "Everton",
+      "rank": 28,
+      "elo": 1831
+    },
+    {
       "club": "Juventus",
-      "rank": 25,
+      "rank": 29,
       "elo": 1830
     },
     {
       "club": "Betis",
-      "rank": 26,
+      "rank": 30,
       "elo": 1829
     },
     {
       "club": "St Gillis",
-      "rank": 27,
+      "rank": 31,
+      "elo": 1826
+    },
+    {
+      "club": "Zenit",
+      "rank": 32,
       "elo": 1826
     },
     {
       "club": "Galatasaray",
-      "rank": 28,
+      "rank": 33,
       "elo": 1824
     },
     {
+      "club": "Stuttgart",
+      "rank": 34,
+      "elo": 1822
+    },
+    {
       "club": "Milan",
-      "rank": 29,
+      "rank": 35,
       "elo": 1820
     },
     {
+      "club": "Napoli",
+      "rank": 36,
+      "elo": 1818
+    },
+    {
+      "club": "Tottenham",
+      "rank": 37,
+      "elo": 1816
+    },
+    {
       "club": "Leeds",
-      "rank": 30,
+      "rank": 38,
       "elo": 1812
+    },
+    {
+      "club": "Lazio",
+      "rank": 39,
+      "elo": 1809
+    },
+    {
+      "club": "Crystal Palace",
+      "rank": 40,
+      "elo": 1802
+    },
+    {
+      "club": "Forest",
+      "rank": 41,
+      "elo": 1801
+    },
+    {
+      "club": "Fulham",
+      "rank": 42,
+      "elo": 1800
+    },
+    {
+      "club": "Boca Juniors",
+      "rank": 43,
+      "elo": 1796
+    },
+    {
+      "club": "Freiburg",
+      "rank": 44,
+      "elo": 1796
+    },
+    {
+      "club": "Monaco",
+      "rank": 45,
+      "elo": 1791
+    },
+    {
+      "club": "Villarreal",
+      "rank": 46,
+      "elo": 1789
+    },
+    {
+      "club": "PSV",
+      "rank": 47,
+      "elo": 1783
+    },
+    {
+      "club": "Fenerbahçe",
+      "rank": 48,
+      "elo": 1779
+    },
+    {
+      "club": "Atalanta",
+      "rank": 49,
+      "elo": 1778
     }
   ]
 }
