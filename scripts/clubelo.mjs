@@ -87,12 +87,12 @@ async function main() {
     for (let c of group) {
         let clubHtml = await page(c.path, 2);
         let points = clubHtml ? parseHistory(clubHtml) : [];
-        c.prevElo = eloAt(points, compareDate);
-        if (c.prevElo != null) c.prevElo = Math.round(c.prevElo);
+        c.prevExact = eloAt(points, compareDate);  // ungerundet, damit Gleichstände sauber aufgelöst werden
+        c.prevElo = c.prevExact == null ? null : Math.round(c.prevExact);
         console.log(`${c.club}: ${points.length} Verlaufspunkte, Elo am ${compareDate}: ${c.prevElo ?? "–"}`);
         await sleep(500);
     }
-    let withPrev = group.filter(c => c.prevElo != null).sort((a, b) => b.prevElo - a.prevElo);
+    let withPrev = group.filter(c => c.prevElo != null).sort((a, b) => b.prevExact - a.prevExact);
     withPrev.forEach((c, i) => { c.prevRank = i + 1; });
     let complete = withPrev.length >= HISTORY_CLUBS * 0.8;
 
@@ -112,6 +112,8 @@ async function main() {
         date: isoDate(today),
         compareDate: withPrev.length ? compareDate : null,
         clubs,
+        // Vergleichsgruppe vor 30 Tagen – das Widget nutzt sie, wenn es in der App direkt lädt
+        previous: complete ? withPrev.map(c => ({ club: c.club, rank: c.prevRank, elo: c.prevElo })) : [],
     }, null, 2) + "\n");
     console.log(`Geschrieben: ${OUTPUT}`);
 }
