@@ -300,11 +300,11 @@ function toRow(cells) {
 
 // Eine Topliste laden.
 //   query:     "regionType=world", "regionType=countries&region=ger" oder "regionType=area&region=europe"
-//   from/to:   werden nicht mehr an WA übergeben (kein Zeitraum-Filter) – der Aufrufer filtert nach Datum
+//   from/to:   Zeitraum (Date) – nur auf der All-Time-Seite: dort gibt es die Felder „From“/„To“ (nicht in der Adresse)
 //   bestOnly:  nur die beste Leistung je Athlet (sonst „All“)
 //   season:    Jahr – Saison-Topliste statt All-Time-Liste
 //   page:      Seite (je 50 Zeilen)
-export async function loadToplist(gender, [group, slug, label], { query, bestOnly = false, season, page: pageNo = 1 } = {}) {
+export async function loadToplist(gender, [group, slug, label], { query, from, to, bestOnly = false, season, page: pageNo = 1 } = {}) {
     let event = NEW_EVENTS[slug];
     if (!event) return { label, status: "unbekannte Disziplin", rows: [] };
     let [code, waLabel] = event;
@@ -337,6 +337,21 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
             await choose(page, "Best by athlete", /^all$/i);
             step("alle Leistungen");
         }
+        let range = from && to && !season ? [isoDate(from), isoDate(to)] : null;
+        if (range) {
+            // Zeitraum in die beiden Datumsfelder schreiben; nach dem zweiten Feld lädt die Seite die gefilterte Liste
+            await openMoreFilters(page);
+            let inputs = page.locator("input.filter-date-input");
+            await inputs.nth(1).waitFor({ timeout: 8000 }).catch(() => {});
+            if ((await inputs.count()) < 2) return { label, status: "Zeitraum nicht wählbar", rows: [] };
+            await inputs.nth(0).fill(range[0]);
+            await sleep(300);
+            let reloaded = page.waitForResponse(r => ["fetch", "xhr"].includes(r.request().resourceType()), { timeout: 8000 }).catch(() => null);
+            await inputs.nth(1).fill(range[1]);
+            await reloaded;
+            await settle(page);
+            step("Zeitraum");
+        }
         if (pageNo > 1) {
             let pager = page.locator(`button[aria-label="Page ${pageNo}"]`).first();
             if (!(await pager.count())) return { label, status: 200, rows: [] };
@@ -351,6 +366,10 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
         if (!(shown["gender and category"] || "").toLowerCase().startsWith(gender)) problems.push(`Geschlecht „${shown["gender and category"]}“`);
         if (season && shown.season !== String(season)) problems.push(`Saison „${shown.season}“`);
         if (region && !new RegExp(region.label, "i").test(shown["choose region"] || "")) problems.push(`Region „${shown["choose region"]}“`);
+        if (range) {
+            let values = await page.locator("input.filter-date-input").evaluateAll(is => is.map(i => i.value));
+            if (values[0] !== range[0] || values[1] !== range[1]) problems.push(`Zeitraum „${values.join("–")}“`);
+        }
         if (problems.length) return { label, status: `falsche Liste: ${problems.join(", ")}`, rows: [] };
 
         await page.locator("[role=row][row-index]").first().waitFor({ timeout: 8000 }).catch(() => {});
@@ -360,6 +379,10 @@ export async function loadToplist(gender, [group, slug, label], { query, bestOnl
             console.log(`Spalten: ${Object.keys(cells[2]).join(" | ")} · Beispiel ${JSON.stringify(cells[2])}`);
         }
         let rows = cells.map(toRow).filter(r => r.mark && r.name);
+        // Sicherheitsnetz: Leistungen außerhalb des Zeitraums heißen, dass der Filter nicht gegriffen hat
+        let day = r => parseDate(r.date) && isoDate(parseDate(r.date));
+        if (range && rows.some(r => day(r) && (day(r) < range[0] || day(r) > range[1])))
+            return { label, status: "falsche Liste: Zeitraum nicht angewendet", rows: [] };
         if (DEBUG) console.log(`  ${gender} ${label}${season ? ` ${season}` : ""}${region ? ` ${region.label}` : ""} S.${pageNo}: ${rows.length} Zeilen`);
         return { label, status: 200, rows: rows.map(r => ({ ...r, event: label })) };
     } catch (e) {
