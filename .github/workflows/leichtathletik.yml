@@ -1,6 +1,7 @@
 name: Leichtathletik Woche
 
-# Alle 2 Stunden von World Athletics: Top-Leistungen der Woche, Rekorde und Bestleistungen, Wettkampfkalender
+# Alle 2 Stunden von World Athletics: Top-Leistungen der Woche, Wettkampfkalender; Rekorde und Bestleistungen einmal am Tag
+# (die neue WA-Website lädt ihre Daten erst im Browser – dafür ein unsichtbarer Chromium)
 on:
   schedule:
     - cron: "17 */2 * * *"
@@ -20,19 +21,28 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Die WA-Bestenlisten laden ihre Daten erst im Browser – dafür ein unsichtbarer Chromium
+      - name: Browser installieren
+        run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Toplisten durchsuchen
         run: node scripts/leichtathletik_woche.mjs
         env:
           DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
+          # Testläufe auf Zweigen nur mit wenigen Disziplinen
+          WA_EVENTS: ${{ github.ref != 'refs/heads/main' && '100-metres,800-metres,10000-metres,marathon,long-jump' || '' }}
       - name: Rekorde und Bestleistungen suchen
         run: node scripts/leichtathletik_rekorde.mjs
         continue-on-error: true
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
+          WA_EVENTS: ${{ github.ref != 'refs/heads/main' && '100-metres,800-metres,10000-metres,marathon,long-jump' || '' }}
       - name: Wettkampfkalender laden
         run: node scripts/leichtathletik_kalender.mjs
         continue-on-error: true

@@ -4,8 +4,8 @@
 // jede Leistung auf Platz 1–10 zählt, Platz 1 ist der Rekord (WR, ER, DR).
 // Angezeigt werden die 10 jüngsten Einträge – je Leistung mit der bedeutendsten Auszeichnung.
 
-import { writeFile, mkdir } from "node:fs/promises";
-import { EVENTS, CONCURRENCY, DEBUG, parseDate, loadToplist, mapLimited } from "./wa_toplists.mjs";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
+import { EVENTS, CONCURRENCY, DEBUG, parseDate, loadToplist, mapLimited, closeBrowser } from "./wa_toplists.mjs";
 
 const OUTPUT = "data/leichtathletik_highlights.json";
 const TOP = 10;           // ewige Top 10
@@ -106,8 +106,22 @@ function newest(list, count) {
         .map(({ time, ...h }) => h);
 }
 
+// Die ewigen Listen ändern sich selten, das Laden im Browser dauert aber lange: höchstens einmal in 20 Stunden
+// (von Hand gestartet oder mit FORCE=1 immer)
+const MIN_HOURS = 20;
+
 async function main() {
     let today = new Date();
+    if (!process.env.FORCE && !process.env.WA_EVENTS) {
+        try {
+            let old = JSON.parse(await readFile(OUTPUT, "utf8"));
+            let hours = (today - new Date(old.generated)) / 3600000;
+            if (hours < MIN_HOURS) {
+                console.log(`Rekorde zuletzt vor ${hours.toFixed(1)} Stunden geladen – diesmal übersprungen.`);
+                return;
+            }
+        } catch (e) {}
+    }
     let results = await loadLists();
     let all = entries(results, today);
     let items = newest(all, MAX_ITEMS);
@@ -128,4 +142,4 @@ async function main() {
     console.log(`Geschrieben: ${OUTPUT}`);
 }
 
-main();
+main().finally(closeBrowser);
