@@ -153,7 +153,7 @@ function background(widget) {
 // Kurznamen, damit die Vereine ins Widget passen (sonst der Name von ClubElo)
 const SHORT_NAMES = {
     "Barcelona": "Barça", "Real Madrid": "Real", "Bayern München": "Bayern", "Paris SG": "PSG",
-    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Dortmund": "BVB", "Leverkusen": "Leverkusen",
+    "Internazionale": "Inter", "Atlético": "Atlético", "Man United": "Man Utd", "Dortmund": "BVB", "Liverpool": "LFC", "Leverkusen": "Leverkusen",
     "Aston Villa": "Villa", "Newcastle": "Newcastle", "Juventus": "Juve", "Tottenham": "Spurs",
     "RB Leipzig": "Leipzig", "Frankfurt": "Frankfurt", "Sporting": "Sporting", "Galatasaray": "Galata",
 };
