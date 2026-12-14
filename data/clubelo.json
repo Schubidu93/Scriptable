@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T10:55:52.871Z",
+  "generated": "2026-12-14T14:51:51.307Z",
   "date": "2026-12-14",
   "compareDate": "2026-11-14",
   "clubs": [
@@ -34,7 +34,7 @@
       "rank": 4,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 1998,
+      "elo": 2000,
       "prevRank": 2,
       "prevElo": 2047,
       "path": "/Bayern"
@@ -61,7 +61,7 @@
       "rank": 7,
       "club": "Internazionale",
       "country": "ITA",
-      "elo": 1942,
+      "elo": 1941,
       "prevRank": 7,
       "prevElo": 1950,
       "path": "/Inter"
@@ -77,21 +77,21 @@
     },
     {
       "rank": 9,
-      "club": "Dortmund",
-      "country": "GER",
-      "elo": 1910,
-      "prevRank": 11,
-      "prevElo": 1901,
-      "path": "/Dortmund"
-    },
-    {
-      "rank": 10,
       "club": "Atlético",
       "country": "ESP",
       "elo": 1906,
       "prevRank": 9,
       "prevElo": 1911,
       "path": "/atletico"
+    },
+    {
+      "rank": 10,
+      "club": "Dortmund",
+      "country": "GER",
+      "elo": 1899,
+      "prevRank": 11,
+      "prevElo": 1901,
+      "path": "/Dortmund"
     },
     {
       "rank": 11,
@@ -113,21 +113,21 @@
     },
     {
       "rank": 13,
-      "club": "Leverkusen",
-      "country": "GER",
-      "elo": 1888,
-      "prevRank": 19,
-      "prevElo": 1863,
-      "path": "/Leverkusen"
-    },
-    {
-      "rank": 14,
       "club": "Flamengo",
       "country": "BRA",
       "elo": 1883,
       "prevRank": 14,
       "prevElo": 1891,
       "path": "/Flamengo"
+    },
+    {
+      "rank": 14,
+      "club": "Leverkusen",
+      "country": "GER",
+      "elo": 1882,
+      "prevRank": 19,
+      "prevElo": 1863,
+      "path": "/Leverkusen"
     },
     {
       "rank": 15,
@@ -257,28 +257,28 @@
     },
     {
       "rank": 29,
-      "club": "Betis",
-      "country": "ESP",
-      "elo": 1829,
-      "prevRank": 30,
-      "prevElo": 1829,
-      "path": "/Betis"
-    },
-    {
-      "rank": 30,
       "club": "Como",
       "country": "ITA",
       "elo": 1829,
       "prevRank": 26,
       "prevElo": 1838,
       "path": "/Como"
+    },
+    {
+      "rank": 30,
+      "club": "Betis",
+      "country": "ESP",
+      "elo": 1829,
+      "prevRank": 30,
+      "prevElo": 1829,
+      "path": "/Betis"
     }
   ],
   "favorite": {
     "rank": 4,
     "club": "Bayern München",
     "country": "GER",
-    "elo": 1998,
+    "elo": 2000,
     "prevRank": 2,
     "prevElo": 2047,
     "path": "/Bayern"
@@ -288,7 +288,7 @@
       "rank": 1,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 1998,
+      "elo": 2000,
       "prevRank": 1,
       "prevElo": 2047,
       "path": "/Bayern",
@@ -298,69 +298,69 @@
       "rank": 2,
       "club": "Dortmund",
       "country": "GER",
-      "elo": 1910,
+      "elo": 1899,
       "prevRank": 2,
       "prevElo": 1901,
       "path": "/Dortmund",
-      "worldRank": 9
+      "worldRank": 10
     },
     {
       "rank": 3,
       "club": "Leverkusen",
       "country": "GER",
-      "elo": 1888,
+      "elo": 1882,
       "prevRank": 3,
       "prevElo": 1863,
       "path": "/Leverkusen",
-      "worldRank": 13
+      "worldRank": 14
     },
     {
       "rank": 4,
       "club": "RB Leipzig",
       "country": "GER",
-      "elo": 1823,
+      "elo": 1829,
       "prevRank": 4,
       "prevElo": 1834,
       "path": "/RBLeipzig",
-      "worldRank": 34
+      "worldRank": 31
     },
     {
       "rank": 5,
       "club": "Freiburg",
       "country": "GER",
-      "elo": 1809,
+      "elo": 1811,
       "prevRank": 6,
       "prevElo": 1796,
       "path": "/Freiburg",
-      "worldRank": 40
+      "worldRank": 39
     },
     {
       "rank": 6,
       "club": "Stuttgart",
       "country": "GER",
-      "elo": 1798,
+      "elo": 1800,
       "prevRank": 5,
       "prevElo": 1822,
       "path": "/Stuttgart",
-      "worldRank": 43
+      "worldRank": 42
     },
     {
       "rank": 7,
       "club": "Frankfurt",
       "country": "GER",
-      "elo": 1755,
+      "elo": 1767,
       "prevRank": 7,
       "prevElo": 1745,
       "path": "/Frankfurt",
-      "worldRank": 64
+      "worldRank": 59
     },
     {
       "rank": 8,
       "club": "Hoffenheim",
       "country": "GER",
-      "elo": 1749,
+      "elo": 1748,
       "prevRank": 8,
-      "prevElo": 1737,
+      "prevElo": 1736,
       "path": "/Hoffenheim",
       "worldRank": 65
     },
@@ -368,11 +368,11 @@
       "rank": 9,
       "club": "Augsburg",
       "country": "GER",
-      "elo": 1731,
+      "elo": 1736,
       "prevRank": 11,
       "prevElo": 1708,
       "path": "/Augsburg",
-      "worldRank": 75
+      "worldRank": 73
     },
     {
       "rank": 10,
@@ -388,7 +388,7 @@
       "rank": 11,
       "club": "Werder",
       "country": "GER",
-      "elo": 1705,
+      "elo": 1704,
       "prevRank": 10,
       "prevElo": 1708,
       "path": "/Werder",
@@ -396,23 +396,23 @@
     },
     {
       "rank": 12,
-      "club": "Köln",
-      "country": "GER",
-      "elo": 1691,
-      "prevRank": 18,
-      "prevElo": 1665,
-      "path": "/Koeln",
-      "worldRank": 138
-    },
-    {
-      "rank": 13,
       "club": "Hertha",
       "country": "GER",
-      "elo": 1687,
+      "elo": 1685,
       "prevRank": 14,
       "prevElo": 1676,
       "path": "/Hertha",
-      "worldRank": 146
+      "worldRank": 147
+    },
+    {
+      "rank": 13,
+      "club": "Köln",
+      "country": "GER",
+      "elo": 1681,
+      "prevRank": 18,
+      "prevElo": 1665,
+      "path": "/Koeln",
+      "worldRank": 156
     },
     {
       "rank": 14,
@@ -422,7 +422,7 @@
       "prevRank": 17,
       "prevElo": 1665,
       "path": "/Elversberg",
-      "worldRank": 162
+      "worldRank": 164
     },
     {
       "rank": 15,
@@ -438,7 +438,7 @@
       "rank": 16,
       "club": "Hamburg",
       "country": "GER",
-      "elo": 1671,
+      "elo": 1672,
       "prevRank": 12,
       "prevElo": 1679,
       "path": "/Hamburg",
@@ -446,22 +446,22 @@
     },
     {
       "rank": 17,
-      "club": "Gladbach",
-      "country": "GER",
-      "elo": 1667,
-      "prevRank": 15,
-      "prevElo": 1670,
-      "path": "/Gladbach",
-      "worldRank": 183
-    },
-    {
-      "rank": 18,
       "club": "Paderborn",
       "country": "GER",
       "elo": 1659,
       "prevRank": 19,
       "prevElo": 1664,
       "path": "/Paderborn",
+      "worldRank": 194
+    },
+    {
+      "rank": 18,
+      "club": "Gladbach",
+      "country": "GER",
+      "elo": 1659,
+      "prevRank": 15,
+      "prevElo": 1670,
+      "path": "/Gladbach",
       "worldRank": 196
     },
     {
@@ -722,13 +722,18 @@
       "elo": 1783
     },
     {
-      "club": "Fenerbahçe",
+      "club": "Cruzeiro",
       "rank": 48,
+      "elo": 1781
+    },
+    {
+      "club": "Fenerbahçe",
+      "rank": 49,
       "elo": 1779
     },
     {
       "club": "Atalanta",
-      "rank": 49,
+      "rank": 50,
       "elo": 1778
     }
   ],
@@ -771,7 +776,7 @@
     {
       "club": "Hoffenheim",
       "rank": 8,
-      "elo": 1737
+      "elo": 1736
     },
     {
       "club": "Mainz",
@@ -856,7 +861,7 @@
     {
       "club": "Hannover",
       "rank": 25,
-      "elo": 1604
+      "elo": 1605
     },
     {
       "club": "Magdeburg",
@@ -876,7 +881,7 @@
     {
       "club": "Holstein",
       "rank": 29,
-      "elo": 1577
+      "elo": 1578
     },
     {
       "club": "Dresden",
