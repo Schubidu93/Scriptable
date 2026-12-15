@@ -579,7 +579,9 @@ async function osmFact(cat, pos, used, onlyNew = false) {
 
 // Ohne Claude nur Artikel, deren Anfang schon für sich spannend ist – Gemeinde-, Ortsteil- und Verwaltungsartikel
 // beginnen fast immer trocken ("X ist eine Gemeinde im Landkreis ..."). Mit Claude: ganzer Artikeltext, Claude sucht das Kurioseste.
-const DRY_DESCRIPTION = /Gemeinde|Ortsteil|Stadtteil|Ortschaft|Gemarkung|Dorf|Weiler|Einöde|Markt im|Stadt im|Kreisstadt|Landkreis|Pfarrei|Verwaltung|Bahnstrecke|Straße/i;
+// Nur die Art des Artikels zählt: „Schloss im Landkreis Ravensburg“ ist spannend, „Gemeinde im Landkreis …“ nicht.
+const DRY_DESCRIPTION = /^(Gemeinde|Ortsteil|Stadtteil|Ortschaft|Gemarkung|Dorf|Weiler|Einöde|Markt|Stadt|Kreisstadt|Große Kreisstadt|Landkreis|Pfarrei|Verwaltung\w*|Bahnstrecke|Straße)\b/i;
+const DRY_START = /^[^.]{0,80}\b(ist|war) (eine?|der|die|das) (ehemalige )?(Gemeinde|Ortsteil|Stadtteil|Ortschaft|Gemarkung|Dorf|Weiler|Einöde|Stadt|Kreisstadt|Markt|Pfarrei|Straße)\b/i;
 
 async function wikiFullText(title) {
     let q = await getJSON("https://de.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json" +
@@ -606,7 +608,7 @@ async function wikiFact(pos, used) {
     let fresh = pages.filter(p => !used.includes(`geschichte:${p.title}`));
     let withClaude = Keychain.contains(CLAUDE_KEY);
 
-    for (let p of shuffle(fresh.length ? fresh : pages).slice(0, withClaude ? 2 : 6)) {
+    for (let p of shuffle(fresh.length ? fresh : pages).slice(0, withClaude ? 2 : 12)) {
         let s = await getJSON(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.title.replace(/ /g, "_"))}`);
         if (!s.extract || s.extract.length < 60) continue;
         if (withClaude) {
@@ -621,7 +623,7 @@ async function wikiFact(pos, used) {
             };
         }
         // Ohne Claude: trockene Artikel überspringen, nur einen kurzen ganzen Satz nehmen
-        if (DRY_DESCRIPTION.test(s.description || "") || DRY_DESCRIPTION.test(s.extract.slice(0, 120))) continue;
+        if (DRY_DESCRIPTION.test(s.description || "") || DRY_START.test(s.extract)) continue;
         let first = sentences(s.extract).find(x => x.length <= 200);
         if (!first) continue;
         return {
