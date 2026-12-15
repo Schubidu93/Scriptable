@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T07:38:59.236Z",
+  "generated": "2026-12-15T14:24:03.204Z",
   "date": "2026-12-15",
   "compareDate": "2026-11-15",
   "clubs": [
@@ -362,7 +362,7 @@
       "prevRank": 8,
       "prevElo": 1736,
       "path": "/Hoffenheim",
-      "worldRank": 65
+      "worldRank": 66
     },
     {
       "rank": 9,
@@ -472,7 +472,7 @@
       "prevRank": 16,
       "prevElo": 1668,
       "path": "/UnionBerlin",
-      "worldRank": 213
+      "worldRank": 214
     },
     {
       "rank": 20,
