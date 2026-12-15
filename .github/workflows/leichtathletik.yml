@@ -13,6 +13,7 @@ on:
       - "scripts/leichtathletik_rekorde.mjs"
       - "scripts/wa_toplists.mjs"
       - "scripts/leichtathletik_kalender.mjs"
+      - "scripts/strasse.mjs"
       - ".github/workflows/leichtathletik.yml"
 
 permissions:
@@ -43,6 +44,11 @@ jobs:
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
           WA_EVENTS: ${{ github.ref != 'refs/heads/main' && '100-metres,800-metres,10000-metres,marathon,long-jump' || '' }}
+      - name: Straßenlauf-Bestenlisten (Marathon, Halbmarathon, 10 km)
+        run: node scripts/strasse.mjs
+        continue-on-error: true
+        env:
+          DEBUG: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
       - name: Wettkampfkalender laden
         run: node scripts/leichtathletik_kalender.mjs
         continue-on-error: true
@@ -51,5 +57,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/leichtathletik_*.json
+          git add data/leichtathletik_*.json data/strasse.json
           git diff --staged --quiet || (git commit -m "Leichtathletik: Daten aktualisiert" && git pull --rebase && git push)
