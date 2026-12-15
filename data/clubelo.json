@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-14T14:51:51.307Z",
-  "date": "2026-12-14",
-  "compareDate": "2026-11-14",
+  "generated": "2026-12-15T07:38:59.236Z",
+  "date": "2026-12-15",
+  "compareDate": "2026-11-15",
   "clubs": [
     {
       "rank": 1,
@@ -97,7 +97,7 @@
       "rank": 11,
       "club": "Aston Villa",
       "country": "ENG",
-      "elo": 1892,
+      "elo": 1891,
       "prevRank": 12,
       "prevElo": 1898,
       "path": "/AstonVilla"
@@ -158,21 +158,21 @@
     },
     {
       "rank": 18,
+      "club": "Benfica",
+      "country": "POR",
+      "elo": 1866,
+      "prevRank": 16,
+      "prevElo": 1871,
+      "path": "/benfica"
+    },
+    {
+      "rank": 19,
       "club": "Roma",
       "country": "ITA",
       "elo": 1866,
       "prevRank": 17,
       "prevElo": 1865,
       "path": "/Roma"
-    },
-    {
-      "rank": 19,
-      "club": "Benfica",
-      "country": "POR",
-      "elo": 1864,
-      "prevRank": 16,
-      "prevElo": 1871,
-      "path": "/benfica"
     },
     {
       "rank": 20,
@@ -185,21 +185,21 @@
     },
     {
       "rank": 21,
-      "club": "Newcastle",
-      "country": "ENG",
-      "elo": 1859,
-      "prevRank": 21,
-      "prevElo": 1853,
-      "path": "/Newcastle"
-    },
-    {
-      "rank": 22,
       "club": "Porto",
       "country": "POR",
       "elo": 1859,
       "prevRank": 24,
       "prevElo": 1844,
       "path": "/porto"
+    },
+    {
+      "rank": 22,
+      "club": "Newcastle",
+      "country": "ENG",
+      "elo": 1859,
+      "prevRank": 21,
+      "prevElo": 1853,
+      "path": "/Newcastle"
     },
     {
       "rank": 23,
@@ -223,7 +223,7 @@
       "rank": 25,
       "club": "Juventus",
       "country": "ITA",
-      "elo": 1842,
+      "elo": 1833,
       "prevRank": 29,
       "prevElo": 1830,
       "path": "/Juventus"
@@ -318,7 +318,7 @@
       "rank": 4,
       "club": "RB Leipzig",
       "country": "GER",
-      "elo": 1829,
+      "elo": 1828,
       "prevRank": 4,
       "prevElo": 1834,
       "path": "/RBLeipzig",
@@ -392,7 +392,7 @@
       "prevRank": 10,
       "prevElo": 1708,
       "path": "/Werder",
-      "worldRank": 112
+      "worldRank": 111
     },
     {
       "rank": 12,
@@ -432,7 +432,7 @@
       "prevRank": 13,
       "prevElo": 1677,
       "path": "/Wolfsburg",
-      "worldRank": 172
+      "worldRank": 173
     },
     {
       "rank": 16,
@@ -442,7 +442,7 @@
       "prevRank": 12,
       "prevElo": 1679,
       "path": "/Hamburg",
-      "worldRank": 174
+      "worldRank": 175
     },
     {
       "rank": 17,
@@ -472,7 +472,7 @@
       "prevRank": 16,
       "prevElo": 1668,
       "path": "/UnionBerlin",
-      "worldRank": 214
+      "worldRank": 213
     },
     {
       "rank": 20,
@@ -482,7 +482,7 @@
       "prevRank": 22,
       "prevElo": 1622,
       "path": "/Schalke",
-      "worldRank": 270
+      "worldRank": 269
     }
   ],
   "previous": [
