@@ -624,7 +624,9 @@ async function wikiFact(pos, used) {
         }
         // Ohne Claude: trockene Artikel überspringen, nur einen kurzen ganzen Satz nehmen
         if (DRY_DESCRIPTION.test(s.description || "") || DRY_START.test(s.extract)) continue;
-        let first = sentences(s.extract).find(x => x.length <= 200);
+        // Reine Lagesätze („… liegt auf dem Gebiet der Gemeinde X im Landkreis Y“) sagen nichts – den nächsten Satz nehmen
+        let LOCATION = /\b(liegt|befindet sich|gehört)\b[^.]*\b(Gemeinde|Landkreis|Gemarkung|Stadtgebiet|Ortsteil|Bundesland|Regierungsbezirk|Baden-Württemberg|Bayern)\b/i;
+        let first = sentences(s.extract).find(x => x.length <= 200 && !LOCATION.test(x));
         if (!first) continue;
         return {
             key: `geschichte:${p.title}`,
