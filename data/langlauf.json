@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T14:48:42.507Z",
+  "generated": "2026-12-15T02:20:28.403Z",
   "areas": [
     {
       "id": "vogt",
@@ -96,7 +96,7 @@
       "classic": 2,
       "skating": 2,
       "snow": null,
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "status": "open",
       "note": "offen: Langlaufstadion",
       "lat": 47.692,
@@ -261,7 +261,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-11T11:11",
+      "updated": "2026-12-14T08:39",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -309,7 +309,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-11T11:11",
+      "updated": "2026-12-14T08:40",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -324,8 +324,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 10,
-      "updated": "2026-12-12T09:19",
+      "snow": 0,
+      "updated": "2026-12-14T09:25",
       "status": "closed",
       "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
@@ -342,7 +342,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-11T11:10",
+      "updated": "2026-12-14T08:40",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -358,9 +358,9 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-12-13T09:05",
+      "updated": "2026-12-14T08:50",
       "status": "open",
-      "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) ab 28.03.26 wieder in Betrieb!",
+      "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) noch nicht in Betrieb!",
       "lat": 47.6832,
       "lon": 11.5764
     },
@@ -374,8 +374,8 @@
       "groomed": 0,
       "classic": null,
       "skating": null,
-      "snow": 1,
-      "updated": "2026-12-11T11:10",
+      "snow": 2,
+      "updated": "2026-12-14T08:40",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -404,12 +404,11 @@
       "url": "https://www.bayrischzell.de/schneebericht",
       "network": null,
       "groomed": 0,
-      "classic": 0,
-      "skating": 0,
-      "snow": 3,
-      "updated": "2026-12-12T10:04",
-      "status": "open",
-      "note": "befahrbar: Kloo-Ascher Runde, Streinalm Runde",
+      "classic": null,
+      "skating": null,
+      "snow": 0,
+      "updated": "2026-12-14T11:48",
+      "status": "closed",
       "lat": 47.6595,
       "lon": 11.9782
     }
