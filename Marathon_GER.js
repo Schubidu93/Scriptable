@@ -1,6 +1,6 @@
 // Straßenlauf – die 3 besten Ergebnisse der letzten 90 Tage (Frauen & Männer),
 // wahlweise nur Deutschland (Standard) oder weltweit
-// Quelle: World Athletics Saison-Toplisten (ggf. Vorjahr dazu). Mittleres Widget, im Stil der iOS-Widgets.
+// Quelle: World Athletics Saison-Toplisten, gesammelt von GitHub (data/strasse.json). Mittleres Widget, im Stil der iOS-Widgets.
 //
 // Strecke wählen: "marathon" (Standard), "halbmarathon" oder "10km" –
 // entweder im Loader per Function("DISTANZ", code)("10km")
@@ -51,13 +51,14 @@ const CONFIG = {
     days: 90,
     count: 3,
     lists: [
-        { title: "Frauen", gender: "women", eventId: DISTANCE.eventIds.women },
-        { title: "Männer", gender: "men", eventId: DISTANCE.eventIds.men },
+        { title: "Frauen", gender: "women" },
+        { title: "Männer", gender: "men" },
     ],
 };
 
+const DATA_URL = "https://raw.githubusercontent.com/Schubidu93/Scriptable/main/data/strasse.json";
 const fm = FileManager.local();
-const cachePath = fm.joinPath(fm.cacheDirectory(), `strasse-${REGION_INFO.cache}-${DISTANCE.path}.json`);
+const cachePath = fm.joinPath(fm.cacheDirectory(), "strasse-daten.json");
 
 // Zeitpunkt der angezeigten Daten (bei Offline-Anzeige der des Zwischenspeichers)
 let UPDATED = Date.now();
@@ -73,119 +74,6 @@ function addUpdated(widget, note) {
     t.font = Font.mediumSystemFont(8);
     t.textColor = Color.white();
     t.textOpacity = 0.5;
-}
-
-function isoDate(date) {
-    let pad = n => String(n).padStart(2, "0");
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-function windowStart() {
-    let from = new Date(Date.now() - CONFIG.days * 24 * 60 * 60 * 1000);
-    from.setHours(0, 0, 0, 0);
-    return from;
-}
-
-// Saison-Toplisten (reichen tiefer als die All-Time-Listen, die erst bei Spitzenleistungen beginnen). Reicht der
-// Zeitraum ins Vorjahr (Januar bis März), beide Jahre abfragen; gefiltert wird danach nach Datum.
-function listUrls(list) {
-    let today = new Date();
-    let from = windowStart();
-    let years = [...new Set([from.getFullYear(), today.getFullYear()])];
-    return years.map(year => `https://worldathletics.org/records/toplists/road-running/${DISTANCE.path}/all/`
-        + `${list.gender}/senior/${year}?${REGION_INFO.query}&page=1&bestResultsOnly=false`
-        + `&firstDay=${isoDate(year === from.getFullYear() ? from : new Date(year, 0, 1))}`
-        + `&lastDay=${isoDate(year === today.getFullYear() ? today : new Date(year, 11, 31))}&maxResultsByCountry=all`
-        + `&ageCategory=senior`);
-}
-
-const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
-
-// "25 OCT 2026" → Date
-function parseDate(text) {
-    let m = /(\d{1,2})\s+([A-Z]{3})\s+(\d{4})/i.exec(text || "");
-    return m && MONTHS[m[2].toUpperCase()] != null ? new Date(Number(m[3]), MONTHS[m[2].toUpperCase()], Number(m[1])) : null;
-}
-
-// "2:05:46" → Sekunden (zum Sortieren über beide Jahre)
-function markSeconds(mark) {
-    let parts = String(mark).replace(/[^\d:.]/g, "").split(":").map(Number);
-    return parts.some(isNaN) ? Infinity : parts.reduce((sum, n) => sum * 60 + n, 0);
-}
-
-// Die besten Zeiten im Zeitraum: nach Datum filtern, nach Zeit sortieren, doppelte Zeilen einmal
-function bestInWindow(rows) {
-    let from = windowStart();
-    let seen = new Set();
-    return rows
-        .filter(r => { let d = parseDate(r.date); return d && d >= from; })
-        .sort((a, b) => markSeconds(a.mark) - markSeconds(b.mark))
-        .filter(r => {
-            let key = `${r.name}|${r.date}|${r.mark}`;
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-        })
-        .slice(0, CONFIG.count);
-}
-
-function cleanCell(html) {
-    return html
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&nbsp;/g, " ")
-        .replace(/&amp;/g, "&")
-        .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
-// Tabelle über die Spaltenüberschriften auslesen – unabhängig von CSS-Klassen
-function parseResults(html) {
-    let table = (html.match(/<table[\s\S]*?<\/table>/gi) || []).find(t => /Competitor/i.test(t));
-    if (!table) return [];
-
-    let headers = (table.match(/<th[\s\S]*?<\/th>/gi) || []).map(h => cleanCell(h).toLowerCase());
-    let col = name => headers.findIndex(h => h.startsWith(name));
-    let idx = { mark: col("mark"), name: col("competitor"), venue: col("venue"), date: col("date") };
-    idx.nat = col("nat") >= 0 ? col("nat") : col("country");
-
-    let body = (table.match(/<tbody[\s\S]*?<\/tbody>/i) || [table])[0];
-    return (body.match(/<tr[\s\S]*?<\/tr>/gi) || [])
-        .map(row => (row.match(/<td[\s\S]*?<\/td>/gi) || []))
-        .map(raw => ({ raw, cells: raw.map(cleanCell) }))
-        .filter(({ cells }) => cells.length > idx.date && cells[idx.mark])
-        .map(({ raw, cells }) => ({
-            mark: cells[idx.mark],
-            name: cells[idx.name],
-            venue: cells[idx.venue],
-            date: cells[idx.date],
-            nat: findNat(raw, cells, idx),
-        }));
-}
-
-// Länderkürzel (IOC, z. B. "KEN") aus Text, Bild-Attributen oder Flaggen-Dateinamen
-function natFromHtml(html) {
-    let text = cleanCell(html);
-    if (/^[A-Z]{3}$/.test(text)) return text;
-    let attr = /(?:alt|title|data-[\w-]+)="([A-Z]{3})"/.exec(html);
-    if (attr) return attr[1];
-    let file = /flags?[^"']*?\/([a-z]{3})\.(?:svg|png|gif|jpe?g|webp)/i.exec(html);
-    if (file) return file[1].toUpperCase();
-    let cls = /class="[^"]*flag[^"]*\b([a-z]{3})\b[^"]*"/i.exec(html);
-    return cls ? cls[1].toUpperCase() : "";
-}
-
-function findNat(raw, cells, idx) {
-    if (idx.nat >= 0) {
-        let nat = natFromHtml(raw[idx.nat]);
-        if (nat) return nat;
-    }
-    // Ohne eigene Spalte: Flagge im Namensfeld oder eine Zelle, die nur aus dem Kürzel besteht
-    let nat = natFromHtml(raw[idx.name] || "");
-    if (nat) return nat;
-    let skip = [idx.mark, idx.venue, idx.date];
-    let cell = cells.findIndex((c, i) => !skip.includes(i) && /^[A-Z]{3}$/.test(c));
-    return cell >= 0 ? cells[cell] : "";
 }
 
 // IOC-Kürzel → Flaggen-Emoji (Länder, die im Laufsport häufig vorkommen)
@@ -207,28 +95,26 @@ function flag(ioc) {
     return String.fromCodePoint(...[...iso].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
 }
 
-// Alle Listen laden – fällt eine aus, wird ihr letzter Stand verwendet
+// Die Listen sammelt GitHub (scripts/strasse.mjs, unsichtbarer Browser – die neue WA-Seite lädt ihre Daten erst im
+// Browser). Hier nur die fertige Datei laden; ohne Netz den letzten Stand zeigen.
 async function loadResults() {
-    let cache = fm.fileExists(cachePath) ? JSON.parse(fm.readString(cachePath)) : {};
-    let results = await Promise.all(CONFIG.lists.map(async list => {
-        try {
-            let pages = await Promise.all(listUrls(list).map(url => {
-                let req = new Request(url);
-                req.headers = { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" };
-                return req.loadString();
-            }));
-            let entries = bestInWindow(pages.flatMap(parseResults));
-            cache[list.gender] = entries;
-            return { ...list, entries, stale: false };
-        } catch (e) {
-            console.log(`${list.title}: Abruf fehlgeschlagen: ${e}`);
-            return { ...list, entries: cache[list.gender] || null, stale: true };
-        }
-    }));
-    if (results.some(r => !r.stale)) cache.updated = Date.now();
-    else if (cache.updated) UPDATED = cache.updated;
-    fm.writeString(cachePath, JSON.stringify(cache));
-    return results;
+    let data = null, stale = false;
+    try {
+        let req = new Request(DATA_URL);
+        req.timeoutInterval = 20;
+        data = await req.loadJSON();
+        if (!data || !data.lists) throw new Error("keine Daten");
+        fm.writeString(cachePath, JSON.stringify(data));
+    } catch (e) {
+        console.log(`Abruf fehlgeschlagen: ${e}`);
+        stale = true;
+        data = fm.fileExists(cachePath) ? JSON.parse(fm.readString(cachePath)) : null;
+    }
+    if (data && data.generated) UPDATED = new Date(data.generated).getTime();
+    return CONFIG.lists.map(list => {
+        let entries = data && data.lists ? data.lists[`${DISTANCES[distanceKey] ? distanceKey : "marathon"}|${REGIONS[regionKey] ? regionKey : "deutschland"}|${list.gender}`] : null;
+        return { ...list, entries: entries ?? null, stale };
+    });
 }
 
 // Schreibweise wie bei World Athletics: erster Vorname, Nachname in Großbuchstaben
