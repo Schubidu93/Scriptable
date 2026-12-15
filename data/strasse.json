@@ -1,0 +1,319 @@
+{
+  "generated": "2026-12-15T08:52:20.101Z",
+  "days": 90,
+  "from": "2026-09-16",
+  "lists": {
+    "marathon|deutschland|women": [
+      {
+        "mark": "2:20:46",
+        "name": "Blanka DÖRFEL",
+        "nat": "GER",
+        "venue": "Frankfurt (GER)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/blanka-dorfel-14706228/"
+      },
+      {
+        "mark": "2:27:24",
+        "name": "Kiara NAHEN",
+        "nat": "GER",
+        "venue": "Amsterdam (NED)",
+        "date": "18 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/kiara-nahen-14813036/"
+      },
+      {
+        "mark": "2:27:31",
+        "name": "Anna LANGERWISCH",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "27 SEP 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/anna-langerwisch-15152622/"
+      }
+    ],
+    "marathon|deutschland|men": [
+      {
+        "mark": "2:05:46",
+        "name": "Amanal PETROS",
+        "nat": "GER",
+        "venue": "Frankfurt (GER)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/amanal-petros-14572523/"
+      },
+      {
+        "mark": "2:07:07",
+        "name": "Richard RINGER",
+        "nat": "GER",
+        "venue": "Frankfurt (GER)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/richard-ringer-14193865/"
+      },
+      {
+        "mark": "2:08:25",
+        "name": "Haftom WELDAY",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "27 SEP 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/haftom-welday-14767712/"
+      }
+    ],
+    "marathon|welt|women": [
+      {
+        "mark": "2:11:04",
+        "name": "Tigst ASSEFA",
+        "nat": "ETH",
+        "venue": "Berlin (GER)",
+        "date": "27 SEP 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/tigst-assefa-14388506/"
+      },
+      {
+        "mark": "2:13:33",
+        "name": "Hawi FEYSA",
+        "nat": "ETH",
+        "venue": "Chicago, IL (USA)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/hawi-feysa-14786742/"
+      },
+      {
+        "mark": "2:14:07",
+        "name": "Sharon LOKEDI",
+        "nat": "KEN",
+        "venue": "Chicago, IL (USA)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/sharon-lokedi-14684778/"
+      }
+    ],
+    "marathon|welt|men": [
+      {
+        "mark": "2:01:09",
+        "name": "Amos KIPRUTO",
+        "nat": "KEN",
+        "venue": "Chicago, IL (USA)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/amos-kipruto-14694013/"
+      },
+      {
+        "mark": "2:02:50",
+        "name": "Guye Idemo ADOLA",
+        "nat": "ETH",
+        "venue": "Berlin (GER)",
+        "date": "27 SEP 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/guye-idemo-adola-14629097/"
+      },
+      {
+        "mark": "2:02:56",
+        "name": "Tadese TAKELE",
+        "nat": "ETH",
+        "venue": "Chicago, IL (USA)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/tadese-takele-14894746/"
+      }
+    ],
+    "halbmarathon|deutschland|women": [
+      {
+        "mark": "1:07:24",
+        "name": "Esther PFEIFFER",
+        "nat": "GER",
+        "venue": "Köln (GER)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/esther-pfeiffer-14545770/"
+      },
+      {
+        "mark": "1:09:29",
+        "name": "Melat Yisak KEJETA",
+        "nat": "GER",
+        "venue": "Boston, MA (USA)",
+        "date": "8 NOV 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/melat-yisak-kejeta-14466358/"
+      },
+      {
+        "mark": "1:09:57",
+        "name": "Lisa MERKEL",
+        "nat": "GER",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/lisa-merkel-14878272/"
+      }
+    ],
+    "halbmarathon|deutschland|men": [
+      {
+        "mark": "1:01:30",
+        "name": "Jan Lukas BECKER",
+        "nat": "GER",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/jan-lukas-becker-14432206/"
+      },
+      {
+        "mark": "1:01:50",
+        "name": "Richard RINGER",
+        "nat": "GER",
+        "venue": "Köln (GER)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/richard-ringer-14193865/"
+      },
+      {
+        "mark": "1:02:30",
+        "name": "Jona BODIRSKY",
+        "nat": "GER",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/jona-bodirsky-14905358/"
+      }
+    ],
+    "halbmarathon|welt|women": [
+      {
+        "mark": "1:03:51",
+        "name": "Sheila CHEPKIRUI",
+        "nat": "KEN",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/sheila-chepkirui-15221351/"
+      },
+      {
+        "mark": "1:03:52",
+        "name": "Diana WANZA",
+        "nat": "KEN",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/diana-wanza-14974968/"
+      },
+      {
+        "mark": "1:04:11",
+        "name": "Daisilah JERONO",
+        "nat": "KEN",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/daisilah-jerono-15092325/"
+      }
+    ],
+    "halbmarathon|welt|men": [
+      {
+        "mark": "58:03",
+        "name": "Rodrigue KWIZERA",
+        "nat": "BDI",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/rodrigue-kwizera-14786905/"
+      },
+      {
+        "mark": "58:06",
+        "name": "Andreas ALMGREN",
+        "nat": "SWE",
+        "venue": "København (DEN)",
+        "date": "20 SEP 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/andreas-almgren-14460738/"
+      },
+      {
+        "mark": "58:09",
+        "name": "Thierry NDIKUMWENAYO",
+        "nat": "ESP",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/thierry-ndikumwenayo-14661449/"
+      }
+    ],
+    "10km|deutschland|women": [
+      {
+        "mark": "32:07",
+        "name": "Alina REH",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/alina-reh-14507612/"
+      },
+      {
+        "mark": "32:48",
+        "name": "Lili SCHAU",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/lili-schau-15348629/"
+      },
+      {
+        "mark": "32:58",
+        "name": "Mia JURENKA",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/mia-jurenka-14943814/"
+      }
+    ],
+    "10km|deutschland|men": [
+      {
+        "mark": "29:09",
+        "name": "Kurt LAUER",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/kurt-lauer-14902641/"
+      },
+      {
+        "mark": "29:18",
+        "name": "Robin MÜLLER",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/robin-muller-14918022/"
+      },
+      {
+        "mark": "29:29",
+        "name": "Tristan KAUFHOLD",
+        "nat": "GER",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/tristan-kaufhold-14984322/"
+      }
+    ],
+    "10km|welt|women": [
+      {
+        "mark": "29:57",
+        "name": "Peruth CHEMUTAI",
+        "nat": "UGA",
+        "venue": "Berlin (GER)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/peruth-chemutai-14707661/"
+      },
+      {
+        "mark": "30:16",
+        "name": "Asefu ABREHA",
+        "nat": "ETH",
+        "venue": "Brasov (ROU)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/asefu-abreha-14848747/"
+      },
+      {
+        "mark": "30:19",
+        "name": "Aynadis MEBRATU",
+        "nat": "ETH",
+        "venue": "Brasov (ROU)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/aynadis-mebratu-14923883/"
+      }
+    ],
+    "10km|welt|men": [
+      {
+        "mark": "27:01",
+        "name": "Khairi BEJIGA",
+        "nat": "ETH",
+        "venue": "Brasov (ROU)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/khairi-bejiga-15156595/"
+      },
+      {
+        "mark": "27:02",
+        "name": "Nibret KINDE",
+        "nat": "ETH",
+        "venue": "Brasov (ROU)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/nibret-kinde-15058748/"
+      },
+      {
+        "mark": "27:10",
+        "name": "Ayele TADESSE",
+        "nat": "ETH",
+        "venue": "Brasov (ROU)",
+        "date": "4 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/ayele-tadesse-15079802/"
+      }
+    ]
+  }
+}
