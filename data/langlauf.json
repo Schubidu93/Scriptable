@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T02:20:28.403Z",
+  "generated": "2026-12-15T21:56:56.187Z",
   "areas": [
     {
       "id": "vogt",
@@ -96,7 +96,7 @@
       "classic": 2,
       "skating": 2,
       "snow": null,
-      "updated": "2026-12-14",
+      "updated": "2026-12-15",
       "status": "open",
       "note": "offen: Langlaufstadion",
       "lat": 47.692,
@@ -228,9 +228,9 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-10T09:51",
+      "updated": "2026-12-15T09:13",
       "status": "closed",
-      "note": "Loipen rund um Roggersdorf nicht mehr fahrbar.",
+      "note": "Loipen nicht mehr fahrbar.",
       "lat": 47.8772,
       "lon": 11.7016
     },
@@ -261,7 +261,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-14T08:39",
+      "updated": "2026-12-15T09:01",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -309,7 +309,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-14T08:40",
+      "updated": "2026-12-15T09:00",
       "status": "closed",
       "lat": 47.7128,
       "lon": 11.7255
@@ -325,7 +325,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-14T09:25",
+      "updated": "2026-12-15T09:58",
       "status": "closed",
       "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
@@ -342,7 +342,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-14T08:40",
+      "updated": "2026-12-15T09:00",
       "status": "closed",
       "lat": 47.691,
       "lon": 11.7707
@@ -358,7 +358,7 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-12-14T08:50",
+      "updated": "2026-12-15T08:28",
       "status": "open",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) noch nicht in Betrieb!",
       "lat": 47.6832,
@@ -375,7 +375,7 @@
       "classic": null,
       "skating": null,
       "snow": 2,
-      "updated": "2026-12-14T08:40",
+      "updated": "2026-12-15T09:00",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -407,7 +407,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-14T11:48",
+      "updated": "2026-12-15T09:01",
       "status": "closed",
       "lat": 47.6595,
       "lon": 11.9782
