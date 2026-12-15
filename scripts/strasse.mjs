@@ -38,7 +38,10 @@ function bestInWindow(rows, from) {
             return true;
         })
         .slice(0, COUNT)
-        .map(({ mark, name, nat, venue, date, athlete }) => ({ mark, name, nat, venue, date, athlete }));
+        .map(({ mark, name, nat, venue, date, athlete }) => ({
+            mark: mark.replace(/(\s+=?[A-Z]{2,3})+$/, ""),  // Rekord-Kürzel („58:06 AR“) weglassen
+            name, nat, venue, date, athlete,
+        }));
 }
 
 async function main() {
