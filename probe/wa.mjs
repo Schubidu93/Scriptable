@@ -1,36 +1,23 @@
-// Saison-Topliste: Zeilen je Seite, Blättern, virtuelle Zeilen (nur lesen/Tastatur)
-import { chromium } from "playwright";
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const browser = await chromium.launch();
-const page = await (await browser.newContext()).newPage();
-async function settle() {
-  await sleep(800); await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
-  await page.waitForFunction(() => { let c = document.querySelector("[role=row][row-index='0'] [role=gridcell][col-id='result']"); return c && c.innerText.replace(/[\s​-‍﻿]/g, "").length > 0; }, null, { timeout: 10000 }).catch(() => {});
+// Morgen-Nachricht: Was finden Wikipedia und Overpass rund um Kißlegg?
+const UA = "Scriptable-Morgen-Probe (github.com/Schubidu93/Scriptable)";
+const lat = 47.789, lon = 9.884;
+const DRY = /Gemeinde|Ortsteil|Stadtteil|Ortschaft|Gemarkung|Dorf|Weiler|Einöde|Markt im|Stadt im|Kreisstadt|Landkreis|Pfarrei|Verwaltung|Bahnstrecke|Straße/i;
+const boring = /^Liste\b|Schutzgebiet|FFH|Vogelschutz|Natura 2000|Wasserschutz|Bahnhof|Haltepunkt|Bundesstraße|Landesstraße|Kreisstraße|Verwaltungsverband|Gemeindeverwaltungsverband|Wahlkreis|Postleitzahl/;
+let gs = await (await fetch(`https://de.wikipedia.org/w/api.php?action=query&list=geosearch&format=json&gscoord=${lat}%7C${lon}&gsradius=10000&gslimit=50`, { headers: { "User-Agent": UA } })).json();
+let pages = gs.query.geosearch.filter(p => !boring.test(p.title));
+console.log("Wikipedia Artikel:", gs.query.geosearch.length, "nach Filter:", pages.length);
+let ok = 0;
+for (let p of pages) {
+  let s = await (await fetch(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.title.replace(/ /g, "_"))}`, { headers: { "User-Agent": UA } })).json();
+  let dry = !s.extract || s.extract.length < 60 || DRY.test(s.description || "") || DRY.test(s.extract.slice(0, 120));
+  if (!dry) ok++;
+  console.log(dry ? "  trocken" : "  OK     ", p.title, "|", (s.description || "").slice(0, 60));
 }
-async function info(tag) {
-  let d = await page.evaluate(() => {
-    let rows = [...document.querySelectorAll("[role=row][row-index]")];
-    let idx = rows.map(r => +r.getAttribute("row-index"));
-    let pagerBtns = [...document.querySelectorAll("button[aria-label^='Page'], nav button, [class*=pagin] button")].map(b => b.getAttribute("aria-label") || b.innerText.trim()).slice(0, 20);
-    let pagText = [...document.querySelectorAll("[class*=pagin], nav")].map(n => n.innerText.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 5);
-    let first = rows.find(r => r.getAttribute("row-index") === "0");
-    let pos = r => r?.querySelector("[col-id=position]")?.innerText.trim();
-    let last = rows.find(r => +r.getAttribute("row-index") === Math.max(...idx));
-    let combos = [...document.querySelectorAll("button[role=combobox]")].map(b => `${b.getAttribute("aria-label")}:${b.innerText.trim()}`);
-    let sel = [...document.querySelectorAll("select")].map(s => [...s.options].map(o => o.text).join("/"));
-    return { n: rows.length, minI: Math.min(...idx), maxI: Math.max(...idx), firstPos: pos(first), lastPos: pos(last), lastRes: last?.querySelector("[col-id=result]")?.innerText.trim(), pagerBtns, pagText, combos, sel, h: document.documentElement.scrollHeight };
-  });
-  console.log(`== ${tag} URL ${page.url()}\n${JSON.stringify(d)}`);
-}
-await page.goto("https://www.worldathletics.org/en/stats/top-lists?year=2026&gender=men&discipline=60m", { waitUntil: "domcontentloaded" });
-await settle(); await info("start");
-await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await sleep(1500); await info("nach Scrollen");
-let p2 = page.locator(`button[aria-label="Page 2"]`).first();
-console.log("Page2 Knopf", await p2.count());
-if (await p2.count()) { await p2.focus(); await page.keyboard.press("Enter"); await settle(); await info("Seite 2"); }
-await page.goto("https://www.worldathletics.org/en/stats/top-lists?year=2026&gender=men&discipline=60m&page=5", { waitUntil: "domcontentloaded" });
-await settle(); await info("URL page=5");
-await page.setViewportSize({ width: 1280, height: 4000 });
-await page.goto("https://www.worldathletics.org/en/stats/top-lists?year=2026&gender=men&discipline=60m", { waitUntil: "domcontentloaded" });
-await settle(); await info("hohes Fenster");
-await browser.close();
+console.log("brauchbar ohne Claude:", ok);
+let t = Date.now();
+let q = `[out:json][timeout:25];(nwr["craft"="brewery"](around:30000,${lat},${lon});nwr["leisure"="stadium"](around:40000,${lat},${lon}););out tags center 50;`;
+try {
+  let r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "User-Agent": UA } });
+  let j = await r.json();
+  console.log("Overpass", r.status, j.elements.length, "Treffer in", (Date.now() - t) / 1000, "s:", j.elements.slice(0, 8).map(e => e.tags.name).join(", "));
+} catch (e) { console.log("Overpass Fehler", e.message, (Date.now() - t) / 1000, "s"); }
