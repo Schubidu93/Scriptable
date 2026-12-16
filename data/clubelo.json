@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-15T14:24:03.204Z",
-  "date": "2026-12-15",
-  "compareDate": "2026-11-15",
+  "generated": "2026-12-16T08:48:50.928Z",
+  "date": "2026-12-16",
+  "compareDate": "2026-11-16",
   "clubs": [
     {
       "rank": 1,
       "club": "Barcelona",
       "country": "ESP",
-      "elo": 2049,
+      "elo": 2050,
       "prevRank": 3,
       "prevElo": 2033,
       "path": "/Barcelona"
@@ -25,7 +25,7 @@
       "rank": 3,
       "club": "Real Madrid",
       "country": "ESP",
-      "elo": 2008,
+      "elo": 2007,
       "prevRank": 5,
       "prevElo": 2001,
       "path": "/realmadrid"
@@ -43,7 +43,7 @@
       "rank": 5,
       "club": "Paris SG",
       "country": "FRA",
-      "elo": 1994,
+      "elo": 1993,
       "prevRank": 6,
       "prevElo": 1990,
       "path": "/ParisSG"
@@ -52,7 +52,7 @@
       "rank": 6,
       "club": "Man City",
       "country": "ENG",
-      "elo": 1988,
+      "elo": 1989,
       "prevRank": 4,
       "prevElo": 2003,
       "path": "/ManCity"
@@ -79,7 +79,7 @@
       "rank": 9,
       "club": "Atlético",
       "country": "ESP",
-      "elo": 1906,
+      "elo": 1905,
       "prevRank": 9,
       "prevElo": 1911,
       "path": "/atletico"
@@ -221,21 +221,21 @@
     },
     {
       "rank": 25,
-      "club": "Juventus",
-      "country": "ITA",
-      "elo": 1833,
-      "prevRank": 29,
-      "prevElo": 1830,
-      "path": "/Juventus"
-    },
-    {
-      "rank": 26,
       "club": "Galatasaray",
       "country": "TUR",
       "elo": 1833,
       "prevRank": 33,
       "prevElo": 1824,
       "path": "/Galatasaray"
+    },
+    {
+      "rank": 26,
+      "club": "Juventus",
+      "country": "ITA",
+      "elo": 1833,
+      "prevRank": 29,
+      "prevElo": 1830,
+      "path": "/Juventus"
     },
     {
       "rank": 27,
@@ -248,6 +248,15 @@
     },
     {
       "rank": 28,
+      "club": "Betis",
+      "country": "ESP",
+      "elo": 1832,
+      "prevRank": 30,
+      "prevElo": 1829,
+      "path": "/Betis"
+    },
+    {
+      "rank": 29,
       "club": "Leeds",
       "country": "ENG",
       "elo": 1829,
@@ -256,22 +265,13 @@
       "path": "/Leeds"
     },
     {
-      "rank": 29,
+      "rank": 30,
       "club": "Como",
       "country": "ITA",
       "elo": 1829,
       "prevRank": 26,
       "prevElo": 1838,
       "path": "/Como"
-    },
-    {
-      "rank": 30,
-      "club": "Betis",
-      "country": "ESP",
-      "elo": 1829,
-      "prevRank": 30,
-      "prevElo": 1829,
-      "path": "/Betis"
     }
   ],
   "favorite": {
@@ -332,7 +332,7 @@
       "prevRank": 6,
       "prevElo": 1796,
       "path": "/Freiburg",
-      "worldRank": 39
+      "worldRank": 38
     },
     {
       "rank": 6,
@@ -432,7 +432,7 @@
       "prevRank": 13,
       "prevElo": 1677,
       "path": "/Wolfsburg",
-      "worldRank": 173
+      "worldRank": 174
     },
     {
       "rank": 16,
@@ -442,7 +442,7 @@
       "prevRank": 12,
       "prevElo": 1679,
       "path": "/Hamburg",
-      "worldRank": 175
+      "worldRank": 176
     },
     {
       "rank": 17,
@@ -452,7 +452,7 @@
       "prevRank": 19,
       "prevElo": 1664,
       "path": "/Paderborn",
-      "worldRank": 194
+      "worldRank": 195
     },
     {
       "rank": 18,
@@ -462,7 +462,7 @@
       "prevRank": 15,
       "prevElo": 1670,
       "path": "/Gladbach",
-      "worldRank": 196
+      "worldRank": 197
     },
     {
       "rank": 19,
@@ -482,7 +482,7 @@
       "prevRank": 22,
       "prevElo": 1622,
       "path": "/Schalke",
-      "worldRank": 269
+      "worldRank": 268
     }
   ],
   "previous": [
