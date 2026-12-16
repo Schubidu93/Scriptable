@@ -1,23 +1,36 @@
-// Morgen-Nachricht: Was finden Wikipedia und Overpass rund um Kißlegg?
-const UA = "Scriptable-Morgen-Probe (github.com/Schubidu93/Scriptable)";
-const lat = 47.789, lon = 9.884;
-const DRY = /Gemeinde|Ortsteil|Stadtteil|Ortschaft|Gemarkung|Dorf|Weiler|Einöde|Markt im|Stadt im|Kreisstadt|Landkreis|Pfarrei|Verwaltung|Bahnstrecke|Straße/i;
-const boring = /^Liste\b|Schutzgebiet|FFH|Vogelschutz|Natura 2000|Wasserschutz|Bahnhof|Haltepunkt|Bundesstraße|Landesstraße|Kreisstraße|Verwaltungsverband|Gemeindeverwaltungsverband|Wahlkreis|Postleitzahl/;
-let gs = await (await fetch(`https://de.wikipedia.org/w/api.php?action=query&list=geosearch&format=json&gscoord=${lat}%7C${lon}&gsradius=10000&gslimit=50`, { headers: { "User-Agent": UA } })).json();
-let pages = gs.query.geosearch.filter(p => !boring.test(p.title));
-console.log("Wikipedia Artikel:", gs.query.geosearch.length, "nach Filter:", pages.length);
-let ok = 0;
-for (let p of pages) {
-  let s = await (await fetch(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.title.replace(/ /g, "_"))}`, { headers: { "User-Agent": UA } })).json();
-  let dry = !s.extract || s.extract.length < 60 || DRY.test(s.description || "") || DRY.test(s.extract.slice(0, 120));
-  if (!dry) ok++;
-  console.log(dry ? "  trocken" : "  OK     ", p.title, "|", (s.description || "").slice(0, 60));
+// Morgen-Nachricht in Node mit nachgebauter Scriptable-Umgebung ausführen (Standort Memmingen, ohne parkrun-IDs/Claude)
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+const dir = "/tmp/morgen"; mkdirSync(dir, { recursive: true });
+globalThis.Request = class {
+  constructor(url) { this.url = url; this.method = "GET"; this.headers = {}; this.timeoutInterval = 60; }
+  async _go() {
+    let t = Date.now();
+    try {
+      let r = await fetch(this.url, { method: this.method, headers: this.headers, body: this.body, signal: AbortSignal.timeout(this.timeoutInterval * 1000) });
+      this.response = { statusCode: r.status };
+      let text = await r.text();
+      console.log(`  NETZ ${r.status} ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)}`);
+      return text;
+    } catch (e) { console.log(`  NETZ FEHLER ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)} ${e.message}`); throw e; }
+  }
+  async loadString() { return this._go(); }
+  async loadJSON() { return JSON.parse(await this._go()); }
+};
+const fmObj = { cacheDirectory: () => dir, documentsDirectory: () => dir, joinPath: (a, b) => `${a}/${b}`, fileExists: p => existsSync(p), readString: p => readFileSync(p, "utf8"), writeString: (p, s) => writeFileSync(p, s) };
+globalThis.FileManager = { local: () => fmObj, iCloud: () => fmObj };
+globalThis.Keychain = { contains: () => false, get: () => "", set: () => {} };
+globalThis.Location = { setAccuracyToHundredMeters() {}, current: async () => ({ latitude: 47.9837, longitude: 10.1810 }), reverseGeocode: async () => [{ locality: "Memmingen" }] };
+globalThis.Timer = { schedule: (ms, rep, fn) => setTimeout(fn, ms) };
+globalThis.WebView = class { async loadURL() {} async evaluateJavaScript() { return ""; } };
+globalThis.config = { runsInApp: false, runsWithSiri: false };
+globalThis.args = { plainTexts: [], shortcutParameter: null };
+let done;
+const finished = new Promise(r => done = r);
+globalThis.Script = { setShortcutOutput: o => console.log("AUSGABE", JSON.stringify(o, null, 1)), complete: () => done() };
+const code = readFileSync("Morgen_Nachricht.js", "utf8");
+for (let run = 1; run <= 2; run++) {
+  console.log(`##### Lauf ${run} (${new Date().toISOString()})`);
+  done = null; let p = new Promise(r => done = r);
+  new Function(code)();
+  await p;
 }
-console.log("brauchbar ohne Claude:", ok);
-let t = Date.now();
-let q = `[out:json][timeout:25];(nwr["craft"="brewery"](around:30000,${lat},${lon});nwr["leisure"="stadium"](around:40000,${lat},${lon}););out tags center 50;`;
-try {
-  let r = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "User-Agent": UA } });
-  let j = await r.json();
-  console.log("Overpass", r.status, j.elements.length, "Treffer in", (Date.now() - t) / 1000, "s:", j.elements.slice(0, 8).map(e => e.tags.name).join(", "));
-} catch (e) { console.log("Overpass Fehler", e.message, (Date.now() - t) / 1000, "s"); }
