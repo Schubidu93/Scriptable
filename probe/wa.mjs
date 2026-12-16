@@ -1,14 +1,36 @@
-// Welche Overpass-Server antworten? Kleine Testabfrage (Brauereien um Memmingen)
-const q = `[out:json][timeout:25];nwr["craft"="brewery"](around:30000,47.9837,10.1810);out center tags 20;`;
-const servers = ["https://overpass-api.de/api/interpreter", "https://lz4.overpass-api.de/api/interpreter", "https://z.overpass-api.de/api/interpreter",
-  "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.openstreetmap.ru/api/interpreter", "https://overpass.private.coffee/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter", "https://overpass.osm.jp/api/interpreter", "https://overpass.openstreetmap.fr/api/interpreter"];
-for (let round = 1; round <= 2; round++) for (let s of servers) {
-  let t = Date.now();
-  try {
-    let r = await fetch(s, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Scriptable-Morgen-Nachricht" }, signal: AbortSignal.timeout(30000) });
-    let text = await r.text(); let n = "-";
-    try { n = JSON.parse(text).elements.length; } catch (e) { n = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 100); }
-    console.log(`R${round} ${r.status} ${((Date.now() - t) / 1000).toFixed(1)}s ${s.split("/")[2]}: ${n}`);
-  } catch (e) { console.log(`R${round} FEHLER ${((Date.now() - t) / 1000).toFixed(1)}s ${s.split("/")[2]}: ${e.cause?.code || e.message}`); }
+// Morgen-Nachricht in Node mit nachgebauter Scriptable-Umgebung ausführen (Standort Memmingen, ohne parkrun-IDs/Claude)
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+const dir = "/tmp/morgen"; mkdirSync(dir, { recursive: true });
+globalThis.Request = class {
+  constructor(url) { this.url = url; this.method = "GET"; this.headers = {}; this.timeoutInterval = 60; }
+  async _go() {
+    let t = Date.now();
+    try {
+      let r = await fetch(this.url, { method: this.method, headers: this.headers, body: this.body, signal: AbortSignal.timeout(this.timeoutInterval * 1000) });
+      this.response = { statusCode: r.status };
+      let text = await r.text();
+      console.log(`  NETZ ${r.status} ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)}`);
+      return text;
+    } catch (e) { console.log(`  NETZ FEHLER ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)} ${e.message}`); throw e; }
+  }
+  async loadString() { return this._go(); }
+  async loadJSON() { return JSON.parse(await this._go()); }
+};
+const fmObj = { cacheDirectory: () => dir, documentsDirectory: () => dir, joinPath: (a, b) => `${a}/${b}`, fileExists: p => existsSync(p), readString: p => readFileSync(p, "utf8"), writeString: (p, s) => writeFileSync(p, s) };
+globalThis.FileManager = { local: () => fmObj, iCloud: () => fmObj };
+globalThis.Keychain = { contains: () => false, get: () => "", set: () => {} };
+globalThis.Location = { setAccuracyToHundredMeters() {}, current: async () => ({ latitude: 47.9837, longitude: 10.1810 }), reverseGeocode: async () => [{ locality: "Memmingen" }] };
+globalThis.Timer = { schedule: (ms, rep, fn) => setTimeout(fn, ms) };
+globalThis.WebView = class { async loadURL() {} async evaluateJavaScript() { return ""; } };
+globalThis.config = { runsInApp: false, runsWithSiri: false };
+globalThis.args = { plainTexts: [], shortcutParameter: null };
+let done;
+const finished = new Promise(r => done = r);
+globalThis.Script = { setShortcutOutput: o => console.log("AUSGABE", JSON.stringify(o, null, 1)), complete: () => done() };
+const code = readFileSync("Morgen_Nachricht.js", "utf8");
+for (let run = 1; run <= 3; run++) {
+  console.log(`##### Lauf ${run} (${new Date().toISOString()})`);
+  done = null; let p = new Promise(r => done = r);
+  new Function(code)();
+  await p;
 }

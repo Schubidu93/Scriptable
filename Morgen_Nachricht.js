@@ -30,10 +30,12 @@ const REPEAT_AFTER_DAYS = 30; // ein Fakt darf frühestens nach so vielen Tagen 
 // "aussicht", "geschichte" oder "parkrun"
 const FORCE_CATEGORY = null;
 
-// Mehrere Overpass-Server. Der Hauptserver ist zur vollen Stunde oft ausgelastet (HTTP 502/Timeout),
-// private.coffee und kumi.systems hatten zeitweise keine Datenbank ("open64 ... osm3s_osm_base")
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+// Mehrere Overpass-Server, der zuverlässigste zuerst. Der Hauptserver ist morgens oft ausgelastet (HTTP 502/Timeout),
+// mail.ru antwortet mal, mal nicht, private.coffee und kumi.systems hatten im Dezember 2026 keine Datenbank
+// ("open64 ... osm3s_osm_base"). openstreetmap.fr antwortete im Test immer in unter einer Sekunde.
+const OVERPASS = ["https://overpass.openstreetmap.fr/api/interpreter", "https://overpass-api.de/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"];
 const UA = "Scriptable-Morgen-Nachricht";
 const DAY = 86400000;
 
