@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T09:54:40.444Z",
+  "generated": "2026-12-16T19:59:01.871Z",
   "areas": [
     {
       "id": "vogt",
@@ -312,7 +312,8 @@
       "updated": "2026-12-15T09:00",
       "status": "closed",
       "lat": 47.7128,
-      "lon": 11.7255
+      "lon": 11.7255,
+      "stale": true
     },
     {
       "id": "schliersee",
@@ -404,11 +405,12 @@
       "url": "https://www.bayrischzell.de/schneebericht",
       "network": null,
       "groomed": 0,
-      "classic": null,
-      "skating": null,
+      "classic": 0,
+      "skating": 0,
       "snow": 0,
-      "updated": "2026-12-16T08:39",
-      "status": "closed",
+      "updated": "2026-12-16T16:55",
+      "status": "open",
+      "note": "befahrbar: Kloo-Ascher Runde",
       "lat": 47.6595,
       "lon": 11.9782
     }
