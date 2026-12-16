@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T06:23:01.143Z",
+  "generated": "2026-12-16T17:29:39.461Z",
   "track": [
     {
       "id": "2027-01-08|Oceania Combined Events and Pole Vault Championships",
@@ -112,6 +112,15 @@
       "endDate": "2027-01-10"
     },
     {
+      "id": "2027-01-15|Doha Marathon by Ooredoo",
+      "name": "Doha Marathon by Ooredoo",
+      "venue": "Doha (QAT)",
+      "category": "GW",
+      "group": null,
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-15"
+    },
+    {
       "id": "2027-01-31|Osaka Women's Marathon",
       "name": "Osaka Women's Marathon",
       "venue": "Osaka (JPN)",
@@ -173,15 +182,6 @@
       "group": null,
       "startDate": "2027-03-28",
       "endDate": "2027-03-28"
-    },
-    {
-      "id": "2027-04-04|Generali Berliner Halbmarathon",
-      "name": "Generali Berliner Halbmarathon",
-      "venue": "Berlin (GER)",
-      "category": "C",
-      "group": null,
-      "startDate": "2027-04-04",
-      "endDate": "2027-04-04"
     }
   ]
 }
