@@ -259,7 +259,9 @@ const OSM_CATEGORIES = {
             }
         },
         filter: e => !isNaN(parseFloat(e.tags.ele)) && e.iso >= MIN_DOMINANCE_KM,
-        sort: (a, b) => b.iso - a.iso, // markanteste zuerst
+        // Markanteste zuerst: Dominanz und Höhe zusammen, sonst gewinnen im Flachland Kuppen, die nur weit und breit
+        // allein stehen (Taxberg, 558 m), vor echten Bergen (Benediktenwand, 1800 m)
+        sort: (a, b) => Math.sqrt(b.iso) * parseFloat(b.tags.ele) - Math.sqrt(a.iso) * parseFloat(a.tags.ele),
         pool: 6,
         nearPlace: true, // „Höllberg bei Gauting“ – Gipfelnamen allein sagen oft nicht, wo das ist
         texts: [
@@ -377,7 +379,7 @@ let myAltitude = null;
 const MIN_DOMINANCE_KM = 3;
 
 function dominanceText(e) {
-    return e.iso >= 5 ? ` Kein höherer Gipfel im Umkreis von ${Math.round(e.iso)} km – da gibt's Aussicht. 👀` : "";
+    return e.iso >= 5 ? ` Im Umkreis von ${Math.round(e.iso)} km gibt es keinen höheren Gipfel.` : "";
 }
 
 function climbText(e) {
