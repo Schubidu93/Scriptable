@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T08:39:56.358Z",
+  "generated": "2026-12-17T15:55:08.246Z",
   "areas": [
     {
       "id": "vogt",
@@ -96,7 +96,7 @@
       "classic": 2,
       "skating": 2,
       "snow": null,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "status": "open",
       "note": "offen: Langlaufstadion",
       "lat": 47.692,
@@ -326,7 +326,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-16T09:47",
+      "updated": "2026-12-17T09:38",
       "status": "closed",
       "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
@@ -408,7 +408,7 @@
       "classic": 0,
       "skating": 0,
       "snow": 0,
-      "updated": "2026-12-17T07:50",
+      "updated": "2026-12-17T16:05",
       "status": "open",
       "note": "befahrbar: Kloo-Ascher Runde",
       "lat": 47.6595,
