@@ -238,6 +238,7 @@ const OSM_CATEGORIES = {
         filter: e => !isNaN(parseFloat(e.tags.ele)),
         sort: (a, b) => parseFloat(b.tags.ele) - parseFloat(a.tags.ele), // höchste zuerst = markanteste
         pool: 12,
+        nearPlace: true, // „Höllberg bei Gauting“ – Gipfelnamen allein sagen oft nicht, wo das ist
         texts: [
             e => `⛰️ Markanter Berg in meiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km von mir entfernt.`,
             e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.`,
@@ -531,6 +532,17 @@ async function warmOsmCache(pos, maxMs = 120000) {
     output.cacheWarmed = counts.join(", ");
 }
 
+// Nächster Ort zu einem Punkt (Geocoding des iPhones, keine weitere Abfrage im Netz nötig)
+async function placeNear(lat, lon) {
+    try {
+        let geo = await Location.reverseGeocode(lat, lon, "de_DE");
+        let g = geo && geo[0];
+        return g ? (g.locality || g.subLocality || g.subAdministrativeArea || null) : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 async function osmFact(cat, pos, used, onlyNew = false) {
     let c = OSM_CATEGORIES[cat];
     let elements = await osmElements(cat, pos);
@@ -560,6 +572,10 @@ async function osmFact(cat, pos, used, onlyNew = false) {
     if (!pool.length) return null;
     let e = randomItem(pool);
 
+    if (c.nearPlace) {
+        let place = await placeNear(e.lat, e.lon);
+        if (place && !e.name.includes(place)) e = { ...e, name: `${e.name} bei ${place}` };
+    }
     let tpl = pickTemplate(cat, c.texts.length);
     let text = c.texts[tpl](e);
     let snippet = await wikiSnippet(e.tags.wikipedia);
