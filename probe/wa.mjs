@@ -1,36 +1,6 @@
-// Morgen-Nachricht in Node mit nachgebauter Scriptable-Umgebung ausführen (Standort Memmingen, ohne parkrun-IDs/Claude)
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-const dir = "/tmp/morgen"; mkdirSync(dir, { recursive: true });
-globalThis.Request = class {
-  constructor(url) { this.url = url; this.method = "GET"; this.headers = {}; this.timeoutInterval = 60; }
-  async _go() {
-    let t = Date.now();
-    try {
-      let r = await fetch(this.url, { method: this.method, headers: this.headers, body: this.body, signal: AbortSignal.timeout(this.timeoutInterval * 1000) });
-      this.response = { statusCode: r.status };
-      let text = await r.text();
-      console.log(`  NETZ ${r.status} ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)}`);
-      return text;
-    } catch (e) { console.log(`  NETZ FEHLER ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)} ${e.message}`); throw e; }
-  }
-  async loadString() { return this._go(); }
-  async loadJSON() { return JSON.parse(await this._go()); }
-};
-const fmObj = { cacheDirectory: () => dir, documentsDirectory: () => dir, joinPath: (a, b) => `${a}/${b}`, fileExists: p => existsSync(p), readString: p => readFileSync(p, "utf8"), writeString: (p, s) => writeFileSync(p, s) };
-globalThis.FileManager = { local: () => fmObj, iCloud: () => fmObj };
-globalThis.Keychain = { contains: () => false, get: () => "", set: () => {} };
-globalThis.Location = { setAccuracyToHundredMeters() {}, current: async () => ({ latitude: 47.9837, longitude: 10.1810 }), reverseGeocode: async () => [{ locality: "Memmingen" }] };
-globalThis.Timer = { schedule: (ms, rep, fn) => setTimeout(fn, ms) };
-globalThis.WebView = class { async loadURL() {} async evaluateJavaScript() { return ""; } };
-globalThis.config = { runsInApp: false, runsWithSiri: false };
-globalThis.args = { plainTexts: [], shortcutParameter: null };
-let done;
-const finished = new Promise(r => done = r);
-globalThis.Script = { setShortcutOutput: o => console.log("AUSGABE", JSON.stringify(o, null, 1)), complete: () => done() };
-const code = readFileSync("Morgen_Nachricht.js", "utf8");
-for (let run = 1; run <= 3; run++) {
-  console.log(`##### Lauf ${run} (${new Date().toISOString()})`);
-  done = null; let p = new Promise(r => done = r);
-  new Function(code)();
-  await p;
-}
+// Wo liegen Gipfel namens Höllberg (Bayern/BW)? Entfernung zu München-Trudering und Memmingen
+const q = `[out:json][timeout:25];node[natural=peak][name~"^Höllberg"](47.2,8.9,49.0,12.5);out tags;`;
+const r = await fetch("https://overpass.openstreetmap.fr/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Scriptable-Morgen-Nachricht" } });
+const j = await r.json();
+const d = (a, b, c, e) => { const t = x => x * Math.PI / 180; const s = Math.sin(t(c - a) / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(t(e - b) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(s)); };
+for (const e of j.elements) console.log(`GIPFEL ${e.tags.name} ${e.tags.ele} m @ ${e.lat.toFixed(4)},${e.lon.toFixed(4)} · München-Zentrum ${d(48.137, 11.575, e.lat, e.lon).toFixed(1)} km · Trudering ${d(48.125, 11.665, e.lat, e.lon).toFixed(1)} km · Memmingen ${d(47.984, 10.181, e.lat, e.lon).toFixed(1)} km`);
