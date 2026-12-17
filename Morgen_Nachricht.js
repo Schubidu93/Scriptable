@@ -235,18 +235,41 @@ const OSM_CATEGORIES = {
     berg: {
         match: t => t.natural === "peak" && t.name && t.ele,
         query: `node(AROUND)[natural=peak][name][ele];`,
-        filter: e => !isNaN(parseFloat(e.tags.ele)),
-        sort: (a, b) => parseFloat(b.tags.ele) - parseFloat(a.tags.ele), // höchste zuerst = markanteste
-        pool: 12,
+        // Nicht einfach die höchsten Gipfel im Umkreis (rund um München wären das Hügel wie der Höllberg, 90 m vom
+        // nächsthöheren Punkt), sondern die markantesten: Dominanz = Entfernung zum nächsthöheren Gipfel.
+        // Gesucht wird bis 60 km, geladen bis 75 km, damit die Dominanz am Rand nicht zu groß ausfällt.
+        radiusKm: 60,
+        fetchKm: 75,
+        cacheVersion: 2,
+        prepare: items => {
+            // Höchste zuerst; für jeden Gipfel nur die höheren davor prüfen (vereinfachte Entfernung, reicht hier)
+            let peaks = items.filter(e => !isNaN(parseFloat(e.tags.ele)))
+                .map(e => ({ e, ele: parseFloat(e.tags.ele), y: e.lat * 110.57, x: e.lon * 111.32 * Math.cos(e.lat * Math.PI / 180) }))
+                .sort((a, b) => b.ele - a.ele);
+            for (let i = 0; i < peaks.length; i++) {
+                let p = peaks[i], best = Infinity;
+                for (let j = 0; j < i; j++) {
+                    let q = peaks[j];
+                    if (q.ele <= p.ele) continue;
+                    let d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+                    if (d < best) best = d;
+                }
+                // Kein höherer Gipfel in den Daten: nur bis zum Rand der geladenen Fläche gesichert
+                p.e.iso = Math.min(Math.sqrt(best), Math.max(1, 75 - p.e.dist));
+            }
+        },
+        filter: e => !isNaN(parseFloat(e.tags.ele)) && e.iso >= MIN_DOMINANCE_KM,
+        sort: (a, b) => b.iso - a.iso, // markanteste zuerst
+        pool: 6,
         nearPlace: true, // „Höllberg bei Gauting“ – Gipfelnamen allein sagen oft nicht, wo das ist
         texts: [
-            e => `⛰️ Markanter Berg in meiner Nähe: ${e.name} mit ${eleOf(e)} m, nur ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `⛰️ Markanter Berg in meiner Nähe: ${e.name} mit ${eleOf(e)} m, ${fmtKm(e.dist)} km von mir entfernt.` + dominanceText(e),
+            e => `🏔️ Lust auf Höhenmeter? ${e.name} ist ${eleOf(e)} m hoch und ${fmtKm(e.dist)} km von mir entfernt.` + dominanceText(e),
             e => `🥾 Gipfel-Tipp: ${e.name} (${eleOf(e)} m), ${fmtKm(e.dist)} km von mir.` + climbText(e),
             e => `⛰️ ${e.name} ragt ${eleOf(e)} m in den Himmel und liegt ${fmtKm(e.dist)} km von mir entfernt.` + climbText(e),
             e => `🏔️ Berg des Tages: ${e.name}, ${eleOf(e)} m hoch, ${fmtKm(e.dist)} km von mir.` + compareText(e),
             e => `🧗 Gipfelglück wartet: ${e.name} (${eleOf(e)} m) liegt ${fmtKm(e.dist)} km von mir entfernt.` + climbText(e),
-            e => `🏔️ Hoch hinaus: Bis ${e.name} mit ${eleOf(e)} m sind es von mir nur ${fmtKm(e.dist)} km.`
+            e => `🏔️ Hoch hinaus: Bis ${e.name} mit ${eleOf(e)} m sind es von mir ${fmtKm(e.dist)} km.` + dominanceText(e)
         ]
     },
     brauerei: {
@@ -350,6 +373,13 @@ const OSM_CATEGORIES = {
 
 // Höhenunterschied zu meinem Standort (Location liefert die Höhe meist mit)
 let myAltitude = null;
+// Ein Berg muss mindestens so weit vom nächsthöheren Gipfel entfernt sein, um als Tipp zu taugen
+const MIN_DOMINANCE_KM = 3;
+
+function dominanceText(e) {
+    return e.iso >= 5 ? ` Kein höherer Gipfel im Umkreis von ${Math.round(e.iso)} km – da gibt's Aussicht. 👀` : "";
+}
+
 function climbText(e) {
     if (myAltitude == null) return "";
     let diff = eleOf(e) - Math.round(myAltitude);
@@ -466,7 +496,8 @@ function loadOsmCache() {
 }
 
 function osmCacheKey(cat, pos) {
-    return `${cat}@${(Math.round(pos.latitude * 20) / 20).toFixed(2)},${(Math.round(pos.longitude * 20) / 20).toFixed(2)}`;
+    let v = OSM_CATEGORIES[cat] && OSM_CATEGORIES[cat].cacheVersion;
+    return `${cat}${v ? "v" + v : ""}@${(Math.round(pos.latitude * 20) / 20).toFixed(2)},${(Math.round(pos.longitude * 20) / 20).toFixed(2)}`;
 }
 
 // Je Kategorie eine kleine Abfrage (eine große Sammelabfrage war Overpass zu schwer) mit eigenem Speicher
@@ -478,7 +509,7 @@ async function osmElements(cat, pos, allowFetch = true) {
     if (hit && Date.now() - hit.time < OSM_CACHE_DAYS * DAY) return hit.elements;
     if (!allowFetch && hit) return hit.elements;
 
-    let around = `around:${(c.radiusKm || FACT_RADIUS_KM) * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
+    let around = `around:${(c.fetchKm || c.radiusKm || FACT_RADIUS_KM) * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
     try {
         let elements = await overpass(`[out:json][timeout:25];(${c.query.replace(/AROUND/g, around)});out center tags;`);
         let slim = elements
@@ -560,6 +591,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         })
         .filter(e => (e.name || c.unnamedOk) && e.lat != null && !seen.has(e.id) && seen.add(e.id));
     items.forEach(e => { e.dist = distanceKm(pos.latitude, pos.longitude, e.lat, e.lon); });
+    if (c.prepare) c.prepare(items);
     // Gespeicherte Daten können von einem Standort ein paar km weiter stammen: nur nehmen, was von HIER im Umkreis liegt
     let maxKm = c.radiusKm || FACT_RADIUS_KM;
     items = items.filter(e => e.dist <= maxKm);
@@ -587,6 +619,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         tpl,
         text,
         details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
+            (e.iso != null ? `Dominanz (Entfernung zum nächsthöheren Gipfel): ${fmtKm(e.iso)} km. ` : "") +
             (myAltitude != null ? `Höhe des Absenders: ${Math.round(myAltitude)} m. ` : "") +
             `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}` +
             (snippet ? `\nWikipedia: ${shorten(snippet, 1000)}` : "")
