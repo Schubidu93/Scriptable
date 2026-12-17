@@ -29,7 +29,7 @@ const finished = new Promise(r => done = r);
 globalThis.Script = { setShortcutOutput: o => console.log("AUSGABE", JSON.stringify(o, null, 1)), complete: () => done() };
 const code = readFileSync("Morgen_Nachricht.js", "utf8");
 const places = [["München", "48.137,11.575"], ["Memmingen", "47.984,10.181"], ["Garmisch", "47.492,11.095"]];
-for (let run = 0; run < 9; run++) {
+for (let run = 0; run < 9; run += 3) {
   let [pn, ll] = places[Math.floor(run / 3)];
   globalThis.args = { plainTexts: [ll], shortcutParameter: null };
   console.log(`##### ${pn} Lauf ${run % 3 + 1}`); let t0 = Date.now();
