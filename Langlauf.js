@@ -193,7 +193,10 @@ function statusColor(area) {
 
 function km(value) {
     if (value === null || value === undefined) return "–";
-    return value === 0 ? "0" : String(Math.round(value * 10) / 10).replace(".", ",");
+    if (value === 0) return "0";
+    // Ab 10 km ganze Kilometer, abgerundet („15 km“ statt „15,5 km“), darunter mit einer Nachkommastelle
+    if (value >= 10) return String(Math.floor(value));
+    return String(Math.round(value * 10) / 10).replace(".", ",");
 }
 
 function background(widget) {
