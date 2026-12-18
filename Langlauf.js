@@ -178,9 +178,10 @@ function formatStand(iso) {
     if (days === 0) return time ? time.trim() : "heute";
     if (days === 1) return "gestern";
     let pad = n => String(n).padStart(2, "0");
-    // Älter als ein knappes Jahr (z. B. Bad Waldsee 03.12.2023): mit Jahr, damit es nicht aktuell wirkt
-    let year = days > 300 ? String(date.getFullYear()).slice(2) : "";
-    return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${year}`;
+    // Älter als ein knappes Jahr (z. B. Bad Waldsee 03.12.2023): Monat und Jahr („12/23“), damit es nicht aktuell
+    // wirkt und in die Spalte passt („03.12.23“ wurde zu „03.12.…“)
+    if (days > 300) return `${pad(date.getMonth() + 1)}/${String(date.getFullYear()).slice(2)}`;
+    return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.`;
 }
 
 // Ampel: grün = gespurt und Bericht höchstens 2 Tage alt, gelb = gespurt, aber älter, grau = zu / unbekannt
@@ -292,10 +293,13 @@ function addAreaRow(widget, area, large) {
             : area.status === "closed" ? "geschlossen" : "keine Info";
         addCenteredCell(row, word, COL.classic + COL.skating, Font.mediumSystemFont(11), WHITE, open ? 0.9 : 0.55);
     } else {
-        addCenteredCell(row, `${km(area.classic)} km`, COL.classic, num, WHITE, area.classic ? 1 : 0.5);
-        addCenteredCell(row, `${km(area.skating)} km`, COL.skating, num, WHITE, area.skating ? 1 : 0.5);
+        // Zweistellige Kilometer („15,5 km“) leicht verkleinern statt „15,5…“
+        addCenteredCell(row, `${km(area.classic)} km`, COL.classic, num, WHITE, area.classic ? 1 : 0.5).minimumScaleFactor = 0.75;
+        addCenteredCell(row, `${km(area.skating)} km`, COL.skating, num, WHITE, area.skating ? 1 : 0.5).minimumScaleFactor = 0.75;
     }
-    if (large) addCenteredCell(row, area.snow === null || area.snow === undefined ? "–" : `${area.snow} cm`, COL.snow, num, WHITE, area.snow ? 1 : 0.5);
+    // 0 cm bei gespurter Loipe ist die Schneehöhe im Tal (Balderschwang spurt oben am Riedbergpass) – dann lieber „–“
+    let snow = area.snow === null || area.snow === undefined || (open && area.snow === 0) ? null : area.snow;
+    if (large) addCenteredCell(row, snow === null ? "–" : `${snow} cm`, COL.snow, num, WHITE, snow ? 1 : 0.5);
     // "03.12.23" ist die breiteste Angabe – darf leicht schrumpfen statt "…"
     addStand(row, formatStand(area.updated), Font.mediumSystemFont(11), area.stale ? 0.45 : 0.75);
     (area.noteLines || []).forEach(text => {
