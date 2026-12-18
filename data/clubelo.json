@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T13:19:32.865Z",
+  "generated": "2026-12-18T22:25:09.662Z",
   "date": "2026-12-18",
   "compareDate": "2026-11-18",
   "clubs": [
@@ -232,7 +232,7 @@
       "rank": 26,
       "club": "Galatasaray",
       "country": "TUR",
-      "elo": 1832,
+      "elo": 1833,
       "prevRank": 33,
       "prevElo": 1824,
       "path": "/Galatasaray"
