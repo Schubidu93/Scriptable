@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T15:55:08.246Z",
+  "generated": "2026-12-18T06:50:54.224Z",
   "areas": [
     {
       "id": "vogt",
@@ -189,13 +189,14 @@
       "name": "Balderschwang",
       "url": "https://www.hoernerdoerfer.de/winterurlaub-allgaeu/wintersportbericht",
       "network": 53.8,
-      "groomed": 0,
-      "classic": 0,
-      "skating": 0,
+      "groomed": 1.7,
+      "classic": 1.7,
+      "skating": 1.7,
       "snow": 0,
-      "updated": "2026-12-11T20:29",
+      "updated": "2026-12-18T07:50",
       "live": true,
-      "status": "closed",
+      "status": "open",
+      "note": "gespurt: Dorfloipe Balderschwang",
       "pinned": true,
       "lat": 47.4355,
       "lon": 10.1207
