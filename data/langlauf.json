@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T19:55:03.247Z",
+  "generated": "2026-12-19T23:13:55.423Z",
   "areas": [
     {
       "id": "vogt",
@@ -90,15 +90,15 @@
       "region": "allgaeu",
       "km": 22.5,
       "name": "Isny",
-      "url": "http://www.loipen-allgaeu.de/loipen.php?name=Isny%20%2F%20Maierhoefen",
-      "network": 97.7,
-      "groomed": 0,
-      "classic": 0,
-      "skating": 0,
-      "snow": 0,
-      "updated": "2026-11-28T14:52",
-      "status": "closed",
-      "source": "Loipen-Allgäu",
+      "url": "https://www.isny.de/freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html",
+      "network": 45.4,
+      "groomed": 2,
+      "classic": 2,
+      "skating": 2,
+      "snow": null,
+      "updated": "2026-12-19",
+      "status": "open",
+      "note": "offen: Langlaufstadion",
       "lat": 47.692,
       "lon": 10.0395
     },
