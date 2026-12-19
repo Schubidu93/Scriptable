@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-18T23:43:08.649Z",
+  "generated": "2026-12-19T05:12:06.633Z",
   "region": "Deutschland",
   "days": 7,
-  "from": "2026-12-11",
-  "to": "2026-12-18",
+  "from": "2026-12-12",
+  "to": "2026-12-19",
   "women": [
     {
       "athlete": "https://www.worldathletics.org/en/athletes/delisha-benelisa-domingos-15019158/",
@@ -19,21 +19,8 @@
       "url": "https://www.worldathletics.org/en/athletes/delisha-benelisa-domingos-15019158/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/friedelinde-petershofen-14477527/",
-      "rank": 2,
-      "mark": "4.45",
-      "wind": "",
-      "name": "Friedelinde PETERSHOFEN",
-      "nat": "GER",
-      "venue": "Leichtathletikhalle Luftschiffhafen, Potsdam (GER) (i)",
-      "date": "11 DEC 2026",
-      "score": 1099,
-      "event": "Stabhochsprung",
-      "url": "https://www.worldathletics.org/en/athletes/friedelinde-petershofen-14477527/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/helena-allegra-bendig-14997162/",
-      "rank": 3,
+      "rank": 2,
       "mark": "7.37",
       "wind": "",
       "name": "Helena Allegra BENDIG",
@@ -46,7 +33,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/delisha-benelisa-domingos-15019158/",
-      "rank": 4,
+      "rank": 3,
       "mark": "7.49",
       "wind": "",
       "name": "Delisha Benelisa DOMINGOS",
@@ -59,7 +46,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/helena-allegra-bendig-14997162/",
-      "rank": 5,
+      "rank": 4,
       "mark": "7.53",
       "wind": "",
       "name": "Helena Allegra BENDIG",
@@ -69,25 +56,25 @@
       "score": 1042,
       "event": "60 m",
       "url": "https://www.worldathletics.org/en/athletes/helena-allegra-bendig-14997162/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/anna-hinkelmann-14924502/",
+      "rank": 5,
+      "mark": "24.80",
+      "wind": "",
+      "name": "Anna HINKELMANN",
+      "nat": "GER",
+      "venue": "Leichtathletikhalle Luftschiffhafen, Potsdam (GER) (i)",
+      "date": "12 DEC 2026",
+      "score": 1010,
+      "event": "200 m",
+      "url": "https://www.worldathletics.org/en/athletes/anna-hinkelmann-14924502/"
     }
   ],
   "men": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/fabio-wunsche-14806478/",
-      "rank": 1,
-      "mark": "5.40",
-      "wind": "",
-      "name": "Fabio WÜNSCHE",
-      "nat": "GER",
-      "venue": "Leichtathletikhalle Luftschiffhafen, Potsdam (GER) (i)",
-      "date": "11 DEC 2026",
-      "score": 1102,
-      "event": "Stabhochsprung",
-      "url": "https://www.worldathletics.org/en/athletes/fabio-wunsche-14806478/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/lennox-schmidt-15164305/",
-      "rank": 2,
+      "rank": 1,
       "mark": "6.71",
       "wind": "",
       "name": "Lennox SCHMIDT",
@@ -100,7 +87,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/lennox-schmidt-15164305/",
-      "rank": 3,
+      "rank": 2,
       "mark": "6.76",
       "wind": "",
       "name": "Lennox SCHMIDT",
@@ -113,7 +100,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/henning-prufer-14473576/",
-      "rank": 4,
+      "rank": 3,
       "mark": "18.48",
       "wind": "",
       "name": "Henning PRÜFER",
@@ -126,7 +113,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/devin-meyrer-14729321/",
-      "rank": 5,
+      "rank": 4,
       "mark": "2:15:40",
       "wind": "",
       "name": "Devin MEYRER",
@@ -136,6 +123,19 @@
       "score": 1030,
       "event": "Marathon",
       "url": "https://www.worldathletics.org/en/athletes/devin-meyrer-14729321/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/ron-greenwood-15122861/",
+      "rank": 5,
+      "mark": "6.85",
+      "wind": "",
+      "name": "Ron GREENWOOD",
+      "nat": "GER",
+      "venue": "Helmut-Körnig-Halle, Dortmund (GER) (i)",
+      "date": "13 DEC 2026",
+      "score": 1016,
+      "event": "60 m",
+      "url": "https://www.worldathletics.org/en/athletes/ron-greenwood-15122861/"
     }
   ]
 }

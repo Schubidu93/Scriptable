@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-18T23:43:08.649Z",
+  "generated": "2026-12-19T05:12:06.633Z",
   "region": "Welt",
   "days": 7,
-  "from": "2026-12-11",
-  "to": "2026-12-18",
+  "from": "2026-12-12",
+  "to": "2026-12-19",
   "women": [
     {
       "athlete": "https://www.worldathletics.org/en/athletes/ejgayehu-taye-14848746/",
@@ -32,21 +32,8 @@
       "url": "https://www.worldathletics.org/en/athletes/yeshi-kalayu-chekole-14613273/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/jaslyn-mulibea-14596387/",
-      "rank": 3,
-      "mark": "7.07",
-      "wind": "",
-      "name": "Jaslyn MULIBEA",
-      "nat": "USA",
-      "venue": "Smith Fieldhouse, BYU, Provo, UT (USA) (i)",
-      "date": "11 DEC 2026",
-      "score": 1195,
-      "event": "60 m",
-      "url": "https://www.worldathletics.org/en/athletes/jaslyn-mulibea-14596387/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/debash-desta-15006149/",
-      "rank": 4,
+      "rank": 3,
       "mark": "2:22:12",
       "wind": "",
       "name": "Debash DESTA",
@@ -59,7 +46,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/rebecca-chelangat-14885455/",
-      "rank": 5,
+      "rank": 4,
       "mark": "1:07:37",
       "wind": "",
       "name": "Rebecca CHELANGAT",
@@ -69,25 +56,25 @@
       "score": 1179,
       "event": "Halbmarathon",
       "url": "https://www.worldathletics.org/en/athletes/rebecca-chelangat-14885455/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/hanne-mjen-maridal-14630180/",
+      "rank": 5,
+      "mark": "1:07:46",
+      "wind": "",
+      "name": "Hanne Mjøen MARIDAL",
+      "nat": "NOR",
+      "venue": "Sevilla (ESP)",
+      "date": "13 DEC 2026",
+      "score": 1176,
+      "event": "Halbmarathon",
+      "url": "https://www.worldathletics.org/en/athletes/hanne-mjen-maridal-14630180/"
     }
   ],
   "men": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/cameron-myers-14962470/",
-      "rank": 1,
-      "mark": "7:36.09",
-      "wind": "",
-      "name": "Cameron MYERS",
-      "nat": "AUS",
-      "venue": "Lakeside Stadium, Melbourne (AUS)",
-      "date": "11 DEC 2026",
-      "score": 1201,
-      "event": "3000 m",
-      "url": "https://www.worldathletics.org/en/athletes/cameron-myers-14962470/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/chala-regasa-14650107/",
-      "rank": 2,
+      "rank": 1,
       "mark": "2:06:07",
       "wind": "",
       "name": "Chala REGASA",
@@ -100,7 +87,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/brian-kibet-15299958/",
-      "rank": 3,
+      "rank": 2,
       "mark": "59:59",
       "wind": "",
       "name": "Brian KIBET",
@@ -113,7 +100,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/jonathan-kipkoech-kamosong-14808790/",
-      "rank": 4,
+      "rank": 3,
       "mark": "1:00:01",
       "wind": "",
       "name": "Jonathan Kipkoech KAMOSONG",
@@ -126,7 +113,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/juan-caicedo-14428732/",
-      "rank": 5,
+      "rank": 4,
       "mark": "66.79",
       "wind": "",
       "name": "Juan CAICEDO",
@@ -136,6 +123,19 @@
       "score": 1185,
       "event": "Diskuswurf",
       "url": "https://www.worldathletics.org/en/athletes/juan-caicedo-14428732/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/mahamed-mahamed-14642902/",
+      "rank": 5,
+      "mark": "1:00:04",
+      "wind": "",
+      "name": "Mahamed MAHAMED",
+      "nat": "GBR",
+      "venue": "Sevilla (ESP)",
+      "date": "13 DEC 2026",
+      "score": 1184,
+      "event": "Halbmarathon",
+      "url": "https://www.worldathletics.org/en/athletes/mahamed-mahamed-14642902/"
     }
   ]
 }
