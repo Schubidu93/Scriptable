@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-18T22:25:09.662Z",
-  "date": "2026-12-18",
-  "compareDate": "2026-11-18",
+  "generated": "2026-12-19T05:42:07.832Z",
+  "date": "2026-12-19",
+  "compareDate": "2026-11-19",
   "clubs": [
     {
       "rank": 1,
@@ -34,7 +34,7 @@
       "rank": 4,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 2001,
+      "elo": 2002,
       "prevRank": 2,
       "prevElo": 2047,
       "path": "/Bayern"
@@ -61,7 +61,7 @@
       "rank": 7,
       "club": "Internazionale",
       "country": "ITA",
-      "elo": 1942,
+      "elo": 1945,
       "prevRank": 7,
       "prevElo": 1950,
       "path": "/Inter"
@@ -241,7 +241,7 @@
       "rank": 27,
       "club": "Betis",
       "country": "ESP",
-      "elo": 1832,
+      "elo": 1833,
       "prevRank": 30,
       "prevElo": 1829,
       "path": "/Betis"
@@ -257,28 +257,28 @@
     },
     {
       "rank": 29,
+      "club": "Lazio",
+      "country": "ITA",
+      "elo": 1832,
+      "prevRank": 39,
+      "prevElo": 1809,
+      "path": "/Lazio"
+    },
+    {
+      "rank": 30,
       "club": "Como",
       "country": "ITA",
       "elo": 1829,
       "prevRank": 26,
       "prevElo": 1838,
       "path": "/Como"
-    },
-    {
-      "rank": 30,
-      "club": "Leeds",
-      "country": "ENG",
-      "elo": 1829,
-      "prevRank": 38,
-      "prevElo": 1812,
-      "path": "/Leeds"
     }
   ],
   "favorite": {
     "rank": 4,
     "club": "Bayern München",
     "country": "GER",
-    "elo": 2001,
+    "elo": 2002,
     "prevRank": 2,
     "prevElo": 2047,
     "path": "/Bayern"
@@ -288,7 +288,7 @@
       "rank": 1,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 2001,
+      "elo": 2002,
       "prevRank": 1,
       "prevElo": 2047,
       "path": "/Bayern",
@@ -322,7 +322,7 @@
       "prevRank": 4,
       "prevElo": 1834,
       "path": "/RBLeipzig",
-      "worldRank": 31
+      "worldRank": 32
     },
     {
       "rank": 5,
@@ -378,21 +378,21 @@
       "rank": 10,
       "club": "Mainz",
       "country": "GER",
-      "elo": 1713,
+      "elo": 1712,
       "prevRank": 9,
       "prevElo": 1710,
       "path": "/Mainz",
-      "worldRank": 98
+      "worldRank": 97
     },
     {
       "rank": 11,
       "club": "Werder",
       "country": "GER",
-      "elo": 1705,
+      "elo": 1703,
       "prevRank": 10,
       "prevElo": 1708,
       "path": "/Werder",
-      "worldRank": 111
+      "worldRank": 115
     },
     {
       "rank": 12,
@@ -452,7 +452,7 @@
       "prevRank": 19,
       "prevElo": 1664,
       "path": "/Paderborn",
-      "worldRank": 194
+      "worldRank": 195
     },
     {
       "rank": 18,
@@ -482,7 +482,7 @@
       "prevRank": 22,
       "prevElo": 1622,
       "path": "/Schalke",
-      "worldRank": 268
+      "worldRank": 267
     }
   ],
   "previous": [
