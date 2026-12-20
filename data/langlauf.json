@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T15:21:44.604Z",
+  "generated": "2026-12-20T23:44:03.889Z",
   "areas": [
     {
       "id": "vogt",
@@ -16,7 +16,8 @@
       "status": "closed",
       "note": "wir haben den Winterbetrieb endgültig eingestellt.",
       "lat": 47.7766,
-      "lon": 9.7662
+      "lon": 9.7662,
+      "stale": true
     },
     {
       "id": "waldburg",
