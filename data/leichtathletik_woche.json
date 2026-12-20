@@ -1,52 +1,13 @@
 {
-  "generated": "2026-12-19T21:17:36.501Z",
+  "generated": "2026-12-20T00:57:57.064Z",
   "region": "Welt",
   "days": 7,
-  "from": "2026-12-12",
-  "to": "2026-12-19",
+  "from": "2026-12-13",
+  "to": "2026-12-20",
   "women": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/ejgayehu-taye-14848746/",
-      "rank": 1,
-      "mark": "1:05:54",
-      "wind": "",
-      "name": "Ejgayehu TAYE",
-      "nat": "ETH",
-      "venue": "Al Khobar (KSA)",
-      "date": "12 DEC 2026",
-      "score": 1215,
-      "event": "Halbmarathon",
-      "url": "https://www.worldathletics.org/en/athletes/ejgayehu-taye-14848746/"
-    },
-    {
-      "athlete": "https://www.worldathletics.org/en/athletes/yeshi-kalayu-chekole-14613273/",
-      "rank": 2,
-      "mark": "2:21:15",
-      "wind": "",
-      "name": "Yeshi Kalayu CHEKOLE",
-      "nat": "ETH",
-      "venue": "Abu Dhabi (UAE)",
-      "date": "12 DEC 2026",
-      "score": 1200,
-      "event": "Marathon",
-      "url": "https://www.worldathletics.org/en/athletes/yeshi-kalayu-chekole-14613273/"
-    },
-    {
-      "athlete": "https://www.worldathletics.org/en/athletes/debash-desta-15006149/",
-      "rank": 3,
-      "mark": "2:22:12",
-      "wind": "",
-      "name": "Debash DESTA",
-      "nat": "ETH",
-      "venue": "Abu Dhabi (UAE)",
-      "date": "12 DEC 2026",
-      "score": 1191,
-      "event": "Marathon",
-      "url": "https://www.worldathletics.org/en/athletes/debash-desta-15006149/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/rebecca-chelangat-14885455/",
-      "rank": 4,
+      "rank": 1,
       "mark": "1:07:37",
       "wind": "",
       "name": "Rebecca CHELANGAT",
@@ -59,7 +20,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/hanne-mjen-maridal-14630180/",
-      "rank": 5,
+      "rank": 2,
       "mark": "1:07:46",
       "wind": "",
       "name": "Hanne Mjøen MARIDAL",
@@ -69,25 +30,51 @@
       "score": 1176,
       "event": "Halbmarathon",
       "url": "https://www.worldathletics.org/en/athletes/hanne-mjen-maridal-14630180/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/elisa-palmero-14701876/",
+      "rank": 3,
+      "mark": "1:07:47",
+      "wind": "",
+      "name": "Elisa PALMERO",
+      "nat": "ITA",
+      "venue": "Sevilla (ESP)",
+      "date": "13 DEC 2026",
+      "score": 1176,
+      "event": "Halbmarathon",
+      "url": "https://www.worldathletics.org/en/athletes/elisa-palmero-14701876/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/esther-chebet-14677914/",
+      "rank": 4,
+      "mark": "1:08:13",
+      "wind": "",
+      "name": "Esther CHEBET",
+      "nat": "UGA",
+      "venue": "Sevilla (ESP)",
+      "date": "13 DEC 2026",
+      "score": 1167,
+      "event": "Halbmarathon",
+      "url": "https://www.worldathletics.org/en/athletes/esther-chebet-14677914/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/fadouwa-ledhem-14361985/",
+      "rank": 5,
+      "mark": "1:08:14",
+      "wind": "",
+      "name": "Fadouwa LEDHEM",
+      "nat": "FRA",
+      "venue": "Sevilla (ESP)",
+      "date": "13 DEC 2026",
+      "score": 1166,
+      "event": "Halbmarathon",
+      "url": "https://www.worldathletics.org/en/athletes/fadouwa-ledhem-14361985/"
     }
   ],
   "men": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/chala-regasa-14650107/",
-      "rank": 1,
-      "mark": "2:06:07",
-      "wind": "",
-      "name": "Chala REGASA",
-      "nat": "ETH",
-      "venue": "Abu Dhabi (UAE)",
-      "date": "12 DEC 2026",
-      "score": 1201,
-      "event": "Marathon",
-      "url": "https://www.worldathletics.org/en/athletes/chala-regasa-14650107/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/brian-kibet-15299958/",
-      "rank": 2,
+      "rank": 1,
       "mark": "59:59",
       "wind": "",
       "name": "Brian KIBET",
@@ -100,7 +87,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/jonathan-kipkoech-kamosong-14808790/",
-      "rank": 3,
+      "rank": 2,
       "mark": "1:00:01",
       "wind": "",
       "name": "Jonathan Kipkoech KAMOSONG",
@@ -113,7 +100,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/juan-caicedo-14428732/",
-      "rank": 4,
+      "rank": 3,
       "mark": "66.79",
       "wind": "",
       "name": "Juan CAICEDO",
@@ -126,7 +113,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/mahamed-mahamed-14642902/",
-      "rank": 5,
+      "rank": 4,
       "mark": "1:00:04",
       "wind": "",
       "name": "Mahamed MAHAMED",
@@ -136,6 +123,19 @@
       "score": 1184,
       "event": "Halbmarathon",
       "url": "https://www.worldathletics.org/en/athletes/mahamed-mahamed-14642902/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/daniel-kosen-tumaka-14989657/",
+      "rank": 5,
+      "mark": "1:00:07",
+      "wind": "",
+      "name": "Daniel Kosen TUMAKA",
+      "nat": "KEN",
+      "venue": "Sevilla (ESP)",
+      "date": "13 DEC 2026",
+      "score": 1182,
+      "event": "Halbmarathon",
+      "url": "https://www.worldathletics.org/en/athletes/daniel-kosen-tumaka-14989657/"
     }
   ]
 }

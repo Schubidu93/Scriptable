@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-19T21:33:53.367Z",
+  "generated": "2026-12-20T01:31:03.180Z",
   "days": 90,
-  "from": "2026-09-20",
+  "from": "2026-09-21",
   "lists": {
     "marathon|deutschland|women": [
       {
@@ -195,20 +195,20 @@
         "athlete": "https://www.worldathletics.org/en/athletes/rodrigue-kwizera-14786905/"
       },
       {
-        "mark": "58:06",
-        "name": "Andreas ALMGREN",
-        "nat": "SWE",
-        "venue": "København (DEN)",
-        "date": "20 SEP 2026",
-        "athlete": "https://www.worldathletics.org/en/athletes/andreas-almgren-14460738/"
-      },
-      {
         "mark": "58:09",
         "name": "Thierry NDIKUMWENAYO",
         "nat": "ESP",
         "venue": "Valencia (ESP)",
         "date": "25 OCT 2026",
         "athlete": "https://www.worldathletics.org/en/athletes/thierry-ndikumwenayo-14661449/"
+      },
+      {
+        "mark": "58:12",
+        "name": "Victor KIPRUTO",
+        "nat": "KEN",
+        "venue": "Valencia (ESP)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/victor-kipruto-15208108/"
       }
     ],
     "10km|deutschland|women": [
