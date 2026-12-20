@@ -1,13 +1,26 @@
 {
-  "generated": "2026-12-20T08:10:55.816Z",
+  "generated": "2026-12-20T14:33:38.453Z",
   "region": "Welt",
   "days": 7,
   "from": "2026-12-13",
   "to": "2026-12-20",
   "women": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/rebecca-chelangat-14885455/",
+      "athlete": "https://www.worldathletics.org/en/athletes/tigist-gashaw-14477333/",
       "rank": 1,
+      "mark": "2:22:43",
+      "wind": "",
+      "name": "Tigist GASHAW",
+      "nat": "BRN",
+      "venue": "Taipei City (TPE)",
+      "date": "20 DEC 2026",
+      "score": 1186,
+      "event": "Marathon",
+      "url": "https://www.worldathletics.org/en/athletes/tigist-gashaw-14477333/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/rebecca-chelangat-14885455/",
+      "rank": 2,
       "mark": "1:07:37",
       "wind": "",
       "name": "Rebecca CHELANGAT",
@@ -20,7 +33,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/hanne-mjen-maridal-14630180/",
-      "rank": 2,
+      "rank": 3,
       "mark": "1:07:46",
       "wind": "",
       "name": "Hanne Mjøen MARIDAL",
@@ -33,7 +46,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/elisa-palmero-14701876/",
-      "rank": 3,
+      "rank": 4,
       "mark": "1:07:47",
       "wind": "",
       "name": "Elisa PALMERO",
@@ -45,30 +58,17 @@
       "url": "https://www.worldathletics.org/en/athletes/elisa-palmero-14701876/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/esther-chebet-14677914/",
-      "rank": 4,
-      "mark": "1:08:13",
-      "wind": "",
-      "name": "Esther CHEBET",
-      "nat": "UGA",
-      "venue": "Sevilla (ESP)",
-      "date": "13 DEC 2026",
-      "score": 1167,
-      "event": "Halbmarathon",
-      "url": "https://www.worldathletics.org/en/athletes/esther-chebet-14677914/"
-    },
-    {
-      "athlete": "https://www.worldathletics.org/en/athletes/fadouwa-ledhem-14361985/",
+      "athlete": "https://www.worldathletics.org/en/athletes/margaret-akidor-14798242/",
       "rank": 5,
-      "mark": "1:08:14",
+      "mark": "1:08:05",
       "wind": "",
-      "name": "Fadouwa LEDHEM",
-      "nat": "FRA",
-      "venue": "Sevilla (ESP)",
-      "date": "13 DEC 2026",
-      "score": 1166,
+      "name": "Margaret AKIDOR",
+      "nat": "KEN",
+      "venue": "Prefectural Stadium, Okayama (JPN)",
+      "date": "20 DEC 2026",
+      "score": 1169,
       "event": "Halbmarathon",
-      "url": "https://www.worldathletics.org/en/athletes/fadouwa-ledhem-14361985/"
+      "url": "https://www.worldathletics.org/en/athletes/margaret-akidor-14798242/"
     }
   ],
   "men": [
