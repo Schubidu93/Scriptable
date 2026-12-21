@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-20T23:34:20.523Z",
+  "generated": "2026-12-21T05:40:51.375Z",
   "region": "Welt",
   "days": 7,
-  "from": "2026-12-13",
-  "to": "2026-12-20",
+  "from": "2026-12-14",
+  "to": "2026-12-21",
   "women": [
     {
       "athlete": "https://www.worldathletics.org/en/athletes/katarzyna-zdziebo-14473908/",
@@ -125,17 +125,17 @@
       "url": "https://www.worldathletics.org/en/athletes/kento-yoshikawa-14840153/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/brian-kibet-15299958/",
+      "athlete": "https://www.worldathletics.org/en/athletes/juan-caicedo-14428732/",
       "rank": 5,
-      "mark": "59:59",
+      "mark": "66.79",
       "wind": "",
-      "name": "Brian KIBET",
-      "nat": "KEN",
-      "venue": "Sevilla (ESP)",
-      "date": "13 DEC 2026",
-      "score": 1187,
-      "event": "Halbmarathon",
-      "url": "https://www.worldathletics.org/en/athletes/brian-kibet-15299958/"
+      "name": "Juan CAICEDO",
+      "nat": "ECU",
+      "venue": "Estádio Municipal Manuela Machado, Viana do Castelo (POR)",
+      "date": "14 DEC 2026",
+      "score": 1185,
+      "event": "Diskuswurf",
+      "url": "https://www.worldathletics.org/en/athletes/juan-caicedo-14428732/"
     }
   ]
 }
