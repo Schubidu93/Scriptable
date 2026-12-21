@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T05:57:58.696Z",
+  "generated": "2026-12-21T15:53:39.006Z",
   "areas": [
     {
       "id": "vogt",
@@ -96,7 +96,7 @@
       "classic": 2,
       "skating": 2,
       "snow": null,
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "status": "open",
       "note": "offen: Langlaufstadion",
       "lat": 47.692,
@@ -262,7 +262,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-18T08:41",
+      "updated": "2026-12-21T09:58",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -327,7 +327,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-20T10:24",
+      "updated": "2026-12-21T13:07",
       "status": "closed",
       "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
@@ -344,7 +344,7 @@
       "classic": 1,
       "skating": 1,
       "snow": 0,
-      "updated": "2026-12-18T08:40",
+      "updated": "2026-12-21T09:58",
       "status": "open",
       "note": "befahrbar: Suttenrunde",
       "lat": 47.691,
@@ -361,7 +361,7 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-12-20T10:45",
+      "updated": "2026-12-21T08:25",
       "status": "open",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) noch nicht in Betrieb!",
       "lat": 47.6832,
@@ -378,7 +378,7 @@
       "classic": null,
       "skating": null,
       "snow": 2,
-      "updated": "2026-12-18T08:40",
+      "updated": "2026-12-21T09:58",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -407,12 +407,12 @@
       "url": "https://www.bayrischzell.de/schneebericht",
       "network": null,
       "groomed": 0,
-      "classic": 0,
-      "skating": 0,
+      "classic": null,
+      "skating": null,
       "snow": 0,
-      "updated": "2026-12-20T07:07",
-      "status": "open",
-      "note": "befahrbar: Kloo-Ascher Runde",
+      "updated": "2026-12-21T10:22",
+      "status": "closed",
+      "note": "Langlaufloipen:",
       "lat": 47.6595,
       "lon": 11.9782
     }
