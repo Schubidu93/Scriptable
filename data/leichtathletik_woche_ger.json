@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T20:04:52.467Z",
+  "generated": "2026-12-20T23:34:20.523Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-12-13",
@@ -112,8 +112,21 @@
       "url": "https://www.worldathletics.org/en/athletes/finn-bertling-15057706/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/pascal-kirstges-14548570/",
+      "athlete": "https://www.worldathletics.org/en/athletes/ron-greenwood-15122861/",
       "rank": 4,
+      "mark": "21.99",
+      "wind": "",
+      "name": "Ron GREENWOOD",
+      "nat": "GER",
+      "venue": "Helmut-Körnig-Halle, Dortmund (GER) (i)",
+      "date": "13 DEC 2026",
+      "score": 989,
+      "event": "200 m",
+      "url": "https://www.worldathletics.org/en/athletes/ron-greenwood-15122861/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/pascal-kirstges-14548570/",
+      "rank": 5,
       "mark": "6.92",
       "wind": "",
       "name": "Pascal KIRSTGES",
@@ -123,19 +136,6 @@
       "score": 980,
       "event": "60 m",
       "url": "https://www.worldathletics.org/en/athletes/pascal-kirstges-14548570/"
-    },
-    {
-      "athlete": "https://www.worldathletics.org/en/athletes/ole-wormann-15130400/",
-      "rank": 5,
-      "mark": "6.97",
-      "wind": "",
-      "name": "Ole WÖRMANN",
-      "nat": "GER",
-      "venue": "Helmut-Körnig-Halle, Dortmund (GER) (i)",
-      "date": "13 DEC 2026",
-      "score": 954,
-      "event": "60 m",
-      "url": "https://www.worldathletics.org/en/athletes/ole-wormann-15130400/"
     }
   ]
 }

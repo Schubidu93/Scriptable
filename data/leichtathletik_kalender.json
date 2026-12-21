@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T20:26:42.026Z",
+  "generated": "2026-12-21T00:06:58.812Z",
   "track": [
     {
       "id": "2027-01-08|Oceania Combined Events and Pole Vault Championships",
@@ -94,15 +94,6 @@
   ],
   "road": [
     {
-      "id": "2026-12-20|Bangsaen21",
-      "name": "Bangsaen21",
-      "venue": "Chon Buri (THA)",
-      "category": "GL",
-      "group": null,
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20"
-    },
-    {
       "id": "2027-01-10|2027 C&D Xiamen Marathon",
       "name": "2027 C&D Xiamen Marathon",
       "venue": "Xiamen (CHN)",
@@ -182,6 +173,15 @@
       "group": null,
       "startDate": "2027-03-28",
       "endDate": "2027-03-28"
+    },
+    {
+      "id": "2027-04-04|Generali Berliner Halbmarathon",
+      "name": "Generali Berliner Halbmarathon",
+      "venue": "Berlin (GER)",
+      "category": "C",
+      "group": null,
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-04"
     }
   ]
 }
