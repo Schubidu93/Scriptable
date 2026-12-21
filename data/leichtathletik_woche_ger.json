@@ -1,9 +1,23 @@
 {
-  "generated": "2026-12-21T05:40:51.375Z",
+  "generated": "2026-12-21T15:20:06.735Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-12-14",
   "to": "2026-12-21",
-  "women": [],
+  "women": [
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/paulina-halwas-14742296/",
+      "rank": 1,
+      "mark": "5.43",
+      "wind": "",
+      "name": "Paulina HALWAS",
+      "nat": "GER",
+      "venue": "Halle Stéphane Diagana, Lyon (FRA) (i)",
+      "date": "20 DEC 2026",
+      "score": 875,
+      "event": "Weitsprung",
+      "url": "https://www.worldathletics.org/en/athletes/paulina-halwas-14742296/"
+    }
+  ],
   "men": []
 }
