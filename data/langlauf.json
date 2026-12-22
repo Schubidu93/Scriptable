@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T15:53:39.006Z",
+  "generated": "2026-12-22T11:52:57.225Z",
   "areas": [
     {
       "id": "vogt",
@@ -34,7 +34,8 @@
       "note": "laut SC Vogt (Netz Vogt-Waldburg)",
       "lat": 47.7624,
       "lon": 9.7234,
-      "source": "SC Vogt"
+      "source": "SC Vogt",
+      "stale": true
     },
     {
       "id": "waldsee",
@@ -229,7 +230,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-15T09:13",
+      "updated": "2026-12-22T08:46",
       "status": "closed",
       "note": "Loipen nicht mehr fahrbar.",
       "lat": 47.8772,
@@ -262,7 +263,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-21T09:58",
+      "updated": "2026-12-22T08:25",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -327,7 +328,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-21T13:07",
+      "updated": "2026-12-22T10:18",
       "status": "closed",
       "note": "letzter Schneefall: 11.12.2026",
       "lat": 47.7346,
@@ -344,7 +345,7 @@
       "classic": 1,
       "skating": 1,
       "snow": 0,
-      "updated": "2026-12-21T09:58",
+      "updated": "2026-12-22T08:24",
       "status": "open",
       "note": "befahrbar: Suttenrunde",
       "lat": 47.691,
@@ -361,7 +362,7 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-12-21T08:25",
+      "updated": "2026-12-22T09:20",
       "status": "open",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) noch nicht in Betrieb!",
       "lat": 47.6832,
@@ -378,7 +379,7 @@
       "classic": null,
       "skating": null,
       "snow": 2,
-      "updated": "2026-12-21T09:58",
+      "updated": "2026-12-22T08:24",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -410,7 +411,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-21T10:22",
+      "updated": "2026-12-22T09:13",
       "status": "closed",
       "note": "Langlaufloipen:",
       "lat": 47.6595,
