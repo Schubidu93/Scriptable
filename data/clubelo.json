@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T14:35:30.229Z",
+  "generated": "2026-12-22T23:31:21.562Z",
   "date": "2026-12-22",
   "compareDate": "2026-11-22",
   "clubs": [
@@ -34,7 +34,7 @@
       "rank": 4,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 2002,
+      "elo": 2003,
       "prevRank": 2,
       "prevElo": 2040,
       "path": "/Bayern"
@@ -176,21 +176,21 @@
     },
     {
       "rank": 20,
+      "club": "Sporting",
+      "country": "POR",
+      "elo": 1861,
+      "prevRank": 19,
+      "prevElo": 1863,
+      "path": "/Sporting"
+    },
+    {
+      "rank": 21,
       "club": "Bournemouth",
       "country": "ENG",
       "elo": 1860,
       "prevRank": 11,
       "prevElo": 1897,
       "path": "/Bournemouth"
-    },
-    {
-      "rank": 21,
-      "club": "Sporting",
-      "country": "POR",
-      "elo": 1860,
-      "prevRank": 19,
-      "prevElo": 1863,
-      "path": "/Sporting"
     },
     {
       "rank": 22,
@@ -278,7 +278,7 @@
     "rank": 4,
     "club": "Bayern München",
     "country": "GER",
-    "elo": 2002,
+    "elo": 2003,
     "prevRank": 2,
     "prevElo": 2040,
     "path": "/Bayern"
@@ -288,7 +288,7 @@
       "rank": 1,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 2002,
+      "elo": 2003,
       "prevRank": 1,
       "prevElo": 2040,
       "path": "/Bayern",
@@ -470,7 +470,7 @@
       "country": "GER",
       "elo": 1641,
       "prevRank": 17,
-      "prevElo": 1661,
+      "prevElo": 1662,
       "path": "/UnionBerlin",
       "worldRank": 228
     },
@@ -609,7 +609,7 @@
     {
       "club": "Brugge",
       "rank": 25,
-      "elo": 1842
+      "elo": 1843
     },
     {
       "club": "Como",
@@ -821,7 +821,7 @@
     {
       "club": "Union Berlin",
       "rank": 17,
-      "elo": 1661
+      "elo": 1662
     },
     {
       "club": "Elversberg",
