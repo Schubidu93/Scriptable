@@ -28,7 +28,7 @@ const FACT_RADIUS_KM = 30; // Umkreis in km (Stadien 40, siehe OSM_CATEGORIES)
 const REPEAT_AFTER_DAYS = 30; // ein Fakt darf frühestens nach so vielen Tagen wiederkommen
 // Zum Testen eine Kategorie erzwingen: "berg", "brauerei", "stadion", "laufbahn", "sehenswuerdigkeit", "burg", "see",
 // "aussicht", "geschichte" oder "parkrun"
-const FORCE_CATEGORY = "berg";
+const FORCE_CATEGORY = null;
 
 // Mehrere Overpass-Server, der zuverlässigste zuerst. Der Hauptserver ist morgens oft ausgelastet (HTTP 502/Timeout),
 // mail.ru antwortet mal, mal nicht, private.coffee und kumi.systems hatten im Dezember 2026 keine Datenbank
@@ -600,7 +600,6 @@ async function osmFact(cat, pos, used, onlyNew = false) {
     if (c.filter) items = items.filter(c.filter);
     items.sort(c.sort);
 
-    if (cat === "berg") console.log("KANDIDATEN " + items.slice(0, 8).map(e => `${e.name} ${e.tags.ele}m ${e.dist.toFixed(0)}km dom${e.iso.toFixed(1)}`).join(" | "));
     let fresh = items.filter(e => !used.includes(`${cat}:${e.id}`));
     if (onlyNew && !fresh.length) return null;
     let pool = (fresh.length ? fresh : items).slice(0, c.pool || 5);
