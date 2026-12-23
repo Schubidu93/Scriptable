@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T14:18:10.768Z",
+  "generated": "2026-12-23T23:29:08.734Z",
   "date": "2026-12-23",
   "compareDate": "2026-11-23",
   "clubs": [
@@ -34,7 +34,7 @@
       "rank": 4,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 2003,
+      "elo": 2002,
       "prevRank": 2,
       "prevElo": 2040,
       "path": "/Bayern"
@@ -278,7 +278,7 @@
     "rank": 4,
     "club": "Bayern München",
     "country": "GER",
-    "elo": 2003,
+    "elo": 2002,
     "prevRank": 2,
     "prevElo": 2040,
     "path": "/Bayern"
@@ -288,7 +288,7 @@
       "rank": 1,
       "club": "Bayern München",
       "country": "GER",
-      "elo": 2003,
+      "elo": 2002,
       "prevRank": 1,
       "prevElo": 2040,
       "path": "/Bayern",
