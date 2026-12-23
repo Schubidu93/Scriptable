@@ -190,10 +190,17 @@ async function scVogt() {
         .replace(/^\s*Liebe Langlauf(?:freunde|fans)[^\n]*\n?/i, "")
         .split(/\n/).map(s => s.trim()).filter(Boolean);
     // Erster Satz des Berichts – kurz genug für eine Zeile im Widget
-    let first = (body[0] || "").split(/(?<=[.!])\s+/)[0].replace(/\.{2,}$/, "").trim();
-    let all = body.slice(0, 3).join(" ");
-    let closed = /eingestellt|geschlossen|gesperrt|keine? (Loipen|Spur)|nicht gespurt|zu wenig Schnee/i.test(all);
+    // Grüße und Wünsche überspringen, die sagen nichts über die Loipen
+    let sentencesOf = body.slice(0, 4).join(" ").split(/(?<=[.!])\s+/).map(x => x.replace(/\.{2,}$/, "").trim()).filter(Boolean);
+    let greeting = /wünschen|Weihnacht|Feiertag|Neues Jahr|Grüße|Danke/i;
+    let first = sentencesOf.find(x => !greeting.test(x)) || sentencesOf[0] || "";
+    // Sätze über die Zukunft ("Sobald wir gespurt haben …", "hoffentlich Schnee") zählen nicht als offen
+    let future = /sobald|hoffentlich|vorbereitet|warten|falls|wenn (es|der|genug)/i;
+    let all = sentencesOf.filter(x => !future.test(x)).join(" ");
+    let waiting = sentencesOf.some(x => future.test(x)) && !/\b(ist|sind|wurde|wurden|haben)\b[^.!]*gespurt/i.test(all);
+    let closed = waiting || /eingestellt|geschlossen|gesperrt|keine? (Loipen|Spur)|nicht gespurt|zu wenig Schnee/i.test(all);
     let open = !closed && /gespurt|ge­spurt|Loipenbetrieb|befahrbar|ist offen|geöffnet/i.test(all);
+    if (waiting) first = "noch nicht gespurt – Loipenteam wartet auf Schnee";
     let km = /(\d+(?:,\d+)?)\s*km\s+(?:gespurt|klassisch|skating)/i.exec(all);
     return {
         network: 30,
