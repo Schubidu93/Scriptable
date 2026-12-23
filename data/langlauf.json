@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T07:28:35.247Z",
+  "generated": "2026-12-23T15:54:10.846Z",
   "areas": [
     {
       "id": "vogt",
@@ -12,9 +12,9 @@
       "classic": null,
       "skating": null,
       "snow": null,
-      "updated": "2026-03-22",
-      "status": "closed",
-      "note": "wir haben den Winterbetrieb endgültig eingestellt.",
+      "updated": "2026-12-23",
+      "status": "open",
+      "note": "wir wünschen Euch Allen schöne und besinnliche Weihnachtstage!",
       "lat": 47.7766,
       "lon": 9.7662
     },
@@ -263,7 +263,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-22T08:25",
+      "updated": "2026-12-23T12:16",
       "status": "closed",
       "lat": 47.7508,
       "lon": 11.739
@@ -328,9 +328,9 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-22T10:18",
+      "updated": "2026-12-23T16:31",
       "status": "closed",
-      "note": "letzter Schneefall: 11.12.2026",
+      "note": "letzter Schneefall: 23.12.2026",
       "lat": 47.7346,
       "lon": 11.862
     },
@@ -345,7 +345,7 @@
       "classic": 1,
       "skating": 1,
       "snow": 0,
-      "updated": "2026-12-22T08:24",
+      "updated": "2026-12-23T12:17",
       "status": "open",
       "note": "befahrbar: Suttenrunde",
       "lat": 47.691,
@@ -379,7 +379,7 @@
       "classic": null,
       "skating": null,
       "snow": 2,
-      "updated": "2026-12-22T08:24",
+      "updated": "2026-12-23T12:16",
       "status": "closed",
       "lat": 47.6445,
       "lon": 11.7449
@@ -411,7 +411,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-22T09:13",
+      "updated": "2026-12-23T08:45",
       "status": "closed",
       "note": "Langlaufloipen:",
       "lat": 47.6595,
