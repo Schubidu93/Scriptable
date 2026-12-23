@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-22T23:31:21.562Z",
-  "date": "2026-12-22",
-  "compareDate": "2026-11-22",
+  "generated": "2026-12-23T06:30:06.872Z",
+  "date": "2026-12-23",
+  "compareDate": "2026-11-23",
   "clubs": [
     {
       "rank": 1,
@@ -143,7 +143,7 @@
       "club": "Newcastle",
       "country": "ENG",
       "elo": 1869,
-      "prevRank": 21,
+      "prevRank": 22,
       "prevElo": 1857,
       "path": "/Newcastle"
     },
@@ -161,8 +161,8 @@
       "club": "Brentford",
       "country": "ENG",
       "elo": 1863,
-      "prevRank": 22,
-      "prevElo": 1848,
+      "prevRank": 21,
+      "prevElo": 1857,
       "path": "/Brentford"
     },
     {
@@ -215,7 +215,7 @@
       "club": "Milan",
       "country": "ITA",
       "elo": 1843,
-      "prevRank": 33,
+      "prevRank": 32,
       "prevElo": 1825,
       "path": "/Milan"
     },
@@ -242,7 +242,7 @@
       "club": "Leeds",
       "country": "ENG",
       "elo": 1835,
-      "prevRank": 32,
+      "prevRank": 31,
       "prevElo": 1826,
       "path": "/Leeds"
     },
@@ -260,7 +260,7 @@
       "club": "St Gillis",
       "country": "BEL",
       "elo": 1831,
-      "prevRank": 31,
+      "prevRank": 30,
       "prevElo": 1827,
       "path": "/StGillis"
     },
@@ -587,14 +587,14 @@
       "elo": 1857
     },
     {
-      "club": "Newcastle",
+      "club": "Brentford",
       "rank": 21,
       "elo": 1857
     },
     {
-      "club": "Brentford",
+      "club": "Newcastle",
       "rank": 22,
-      "elo": 1848
+      "elo": 1857
     },
     {
       "club": "Man United",
@@ -627,34 +627,34 @@
       "elo": 1834
     },
     {
-      "club": "Everton",
-      "rank": 29,
-      "elo": 1832
-    },
-    {
       "club": "Betis",
-      "rank": 30,
+      "rank": 29,
       "elo": 1829
     },
     {
       "club": "St Gillis",
-      "rank": 31,
+      "rank": 30,
       "elo": 1827
     },
     {
       "club": "Leeds",
-      "rank": 32,
+      "rank": 31,
       "elo": 1826
     },
     {
       "club": "Milan",
-      "rank": 33,
+      "rank": 32,
       "elo": 1825
     },
     {
       "club": "Galatasaray",
-      "rank": 34,
+      "rank": 33,
       "elo": 1825
+    },
+    {
+      "club": "Everton",
+      "rank": 34,
+      "elo": 1823
     },
     {
       "club": "Napoli",
