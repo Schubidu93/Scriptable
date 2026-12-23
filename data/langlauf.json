@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T15:54:10.846Z",
+  "generated": "2026-12-23T17:35:51.700Z",
   "areas": [
     {
       "id": "vogt",
@@ -13,8 +13,8 @@
       "skating": null,
       "snow": null,
       "updated": "2026-12-23",
-      "status": "open",
-      "note": "wir wünschen Euch Allen schöne und besinnliche Weihnachtstage!",
+      "status": "closed",
+      "note": "noch nicht gespurt – Loipenteam wartet auf Schnee",
       "lat": 47.7766,
       "lon": 9.7662
     },
