@@ -425,7 +425,7 @@ async function overpass(query) {
         try {
             let req = new Request(endpoint);
             req.method = "POST";
-            req.timeoutInterval = 30;
+            req.timeoutInterval = 12;
             req.headers = { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA };
             req.body = `data=${encodeURIComponent(query)}`;
             let text = await req.loadString();
@@ -780,7 +780,7 @@ async function dailyFact(pos) {
         if (isOsm && Date.now() - started > 40000) continue;
         try {
             if (cat === "parkrun") fact = parkrunFact();
-            else if (cat === "geschichte") fact = await wikiFact(pos, used);
+            else if (cat === "geschichte") fact = await wikiFact(pos, used).catch(async e => { await sleep(2000); return await wikiFact(pos, used); });
             else fact = await osmFact(cat, pos, used, onlyNew);
         } catch (e) {
             factErrors.push(`${cat}: ${e}`);
