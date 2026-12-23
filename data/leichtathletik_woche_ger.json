@@ -1,23 +1,141 @@
 {
-  "generated": "2026-12-23T02:20:25.164Z",
+  "generated": "2026-12-23T11:29:07.015Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-12-16",
   "to": "2026-12-23",
   "women": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/paulina-halwas-14742296/",
+      "athlete": "https://www.worldathletics.org/en/athletes/helena-kopp-14896722/",
       "rank": 1,
-      "mark": "5.43",
+      "mark": "16.48",
       "wind": "",
-      "name": "Paulina HALWAS",
+      "name": "Helena KOPP",
       "nat": "GER",
-      "venue": "Halle Stéphane Diagana, Lyon (FRA) (i)",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
       "date": "20 DEC 2026",
-      "score": 875,
-      "event": "Weitsprung",
-      "url": "https://www.worldathletics.org/en/athletes/paulina-halwas-14742296/"
+      "score": 988,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/helena-kopp-14896722/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/milaine-ammon-14847621/",
+      "rank": 2,
+      "mark": "16.39",
+      "wind": "",
+      "name": "Milaine AMMON",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 982,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/milaine-ammon-14847621/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/helena-kopp-14896722/",
+      "rank": 3,
+      "mark": "16.15",
+      "wind": "",
+      "name": "Helena KOPP",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 967,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/helena-kopp-14896722/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/milaine-ammon-14847621/",
+      "rank": 4,
+      "mark": "16.04",
+      "wind": "",
+      "name": "Milaine AMMON",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 960,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/milaine-ammon-14847621/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/chantal-rimke-14918427/",
+      "rank": 5,
+      "mark": "15.16",
+      "wind": "",
+      "name": "Chantal RIMKE",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 906,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/chantal-rimke-14918427/"
     }
   ],
-  "men": []
+  "men": [
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/philipp-thomas-14827761/",
+      "rank": 1,
+      "mark": "19.05",
+      "wind": "",
+      "name": "Philipp THOMAS",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 1064,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/philipp-thomas-14827761/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/georg-harpf-14944829/",
+      "rank": 2,
+      "mark": "18.92",
+      "wind": "",
+      "name": "Georg HARPF",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 1056,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/georg-harpf-14944829/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/tizian-lauria-14839534/",
+      "rank": 3,
+      "mark": "18.92",
+      "wind": "",
+      "name": "Tizian LAURIA",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 1056,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/tizian-lauria-14839534/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/sandro-koinzer-14931741/",
+      "rank": 4,
+      "mark": "15.60",
+      "wind": "",
+      "name": "Sandro KOINZER",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 859,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/sandro-koinzer-14931741/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/tom-hedtstuck-15124289/",
+      "rank": 5,
+      "mark": "14.99",
+      "wind": "",
+      "name": "Tom HEDTSTÜCK",
+      "nat": "GER",
+      "venue": "Werner-von-Linde-Halle, München (GER) (i)",
+      "date": "20 DEC 2026",
+      "score": 823,
+      "event": "Kugelstoßen",
+      "url": "https://www.worldathletics.org/en/athletes/tom-hedtstuck-15124289/"
+    }
+  ]
 }
