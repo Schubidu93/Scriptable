@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T17:35:51.700Z",
+  "generated": "2026-12-24T10:45:06.245Z",
   "areas": [
     {
       "id": "vogt",
@@ -362,7 +362,7 @@
       "classic": null,
       "skating": null,
       "snow": 15,
-      "updated": "2026-12-23T08:17",
+      "updated": "2026-12-24T09:31",
       "status": "open",
       "note": "Langlaufloipe Hinterriss-Eng (Karwendelloipe) noch nicht in Betrieb!",
       "lat": 47.6832,
@@ -411,7 +411,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-23T08:45",
+      "updated": "2026-12-24T08:32",
       "status": "closed",
       "note": "Langlaufloipen:",
       "lat": 47.6595,
