@@ -644,7 +644,7 @@ async function wikiFullText(title) {
 }
 
 // Einleitungen für Wikipedia-Fakten, reihum wie die Texte der anderen Kategorien
-const WIKI_INTROS = ["📜 Wusstest du schon?", "🤓 Klugscheißer-Wissen:", "📚 Fun Fact aus meiner Ecke:", "🧐 Schon gewusst?",
+const WIKI_INTROS = ["📜 Wusstest du schon?", "🤓", "📚 Fun Fact aus meiner Ecke:", "🧐 Schon gewusst?",
     "📜 Kleine Geschichtsstunde:", "💡 Heute gelernt:"];
 let WIKI_INTRO_USED = null;
 function wikiIntro() {
