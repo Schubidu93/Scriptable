@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T10:45:06.245Z",
+  "generated": "2026-12-25T10:53:33.757Z",
   "areas": [
     {
       "id": "vogt",
@@ -328,7 +328,7 @@
       "classic": null,
       "skating": null,
       "snow": 0,
-      "updated": "2026-12-23T16:31",
+      "updated": "2026-12-25T09:31",
       "status": "closed",
       "note": "letzter Schneefall: 23.12.2026",
       "lat": 47.7346,
