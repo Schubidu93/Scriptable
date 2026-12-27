@@ -309,7 +309,7 @@ const OSM_CATEGORIES = {
         out: "geom", // volle Ausgabe: Rundbahnen sind oft Multipolygone, deren Teile sonst fehlen
         combine: trackSites,
         filter: e => e.lap >= 190 && e.width >= 8,
-        cacheVersion: 2,
+        cacheVersion: 3,
         unnamedOk: true,
         nameOf: e => e.tags.name || null,
         sort: byDist,
