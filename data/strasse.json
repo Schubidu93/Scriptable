@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-26T19:30:26.182Z",
+  "generated": "2026-12-27T00:09:21.347Z",
   "days": 90,
-  "from": "2026-09-27",
+  "from": "2026-09-28",
   "lists": {
     "marathon|deutschland|women": [
       {
@@ -21,12 +21,12 @@
         "athlete": "https://www.worldathletics.org/en/athletes/kiara-nahen-14813036/"
       },
       {
-        "mark": "2:27:31",
-        "name": "Anna LANGERWISCH",
+        "mark": "2:28:49",
+        "name": "Fabienne KÖNIGSTEIN",
         "nat": "GER",
-        "venue": "Berlin (GER)",
-        "date": "27 SEP 2026",
-        "athlete": "https://www.worldathletics.org/en/athletes/anna-langerwisch-15152622/"
+        "venue": "New York, NY (USA)",
+        "date": "1 NOV 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/fabienne-konigstein-14390193/"
       }
     ],
     "marathon|deutschland|men": [
@@ -47,23 +47,15 @@
         "athlete": "https://www.worldathletics.org/en/athletes/richard-ringer-14193865/"
       },
       {
-        "mark": "2:08:25",
-        "name": "Haftom WELDAY",
+        "mark": "2:08:57",
+        "name": "Samuel FITWI SIBHATU",
         "nat": "GER",
-        "venue": "Berlin (GER)",
-        "date": "27 SEP 2026",
-        "athlete": "https://www.worldathletics.org/en/athletes/haftom-welday-14767712/"
+        "venue": "Frankfurt (GER)",
+        "date": "25 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/samuel-fitwi-sibhatu-14773664/"
       }
     ],
     "marathon|welt|women": [
-      {
-        "mark": "2:11:04",
-        "name": "Tigst ASSEFA",
-        "nat": "ETH",
-        "venue": "Berlin (GER)",
-        "date": "27 SEP 2026",
-        "athlete": "https://www.worldathletics.org/en/athletes/tigst-assefa-14388506/"
-      },
       {
         "mark": "2:13:33",
         "name": "Hawi FEYSA",
@@ -79,6 +71,14 @@
         "venue": "Chicago, IL (USA)",
         "date": "11 OCT 2026",
         "athlete": "https://www.worldathletics.org/en/athletes/sharon-lokedi-14684778/"
+      },
+      {
+        "mark": "2:14:55",
+        "name": "Brigid KOSGEI",
+        "nat": "KEN",
+        "venue": "Chicago, IL (USA)",
+        "date": "11 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/brigid-kosgei-14730790/"
       }
     ],
     "marathon|welt|men": [
@@ -91,20 +91,20 @@
         "athlete": "https://www.worldathletics.org/en/athletes/amos-kipruto-14694013/"
       },
       {
-        "mark": "2:02:50",
-        "name": "Guye Idemo ADOLA",
-        "nat": "ETH",
-        "venue": "Berlin (GER)",
-        "date": "27 SEP 2026",
-        "athlete": "https://www.worldathletics.org/en/athletes/guye-idemo-adola-14629097/"
-      },
-      {
         "mark": "2:02:56",
         "name": "Tadese TAKELE",
         "nat": "ETH",
         "venue": "Chicago, IL (USA)",
         "date": "11 OCT 2026",
         "athlete": "https://www.worldathletics.org/en/athletes/tadese-takele-14894746/"
+      },
+      {
+        "mark": "2:03:10",
+        "name": "Tamirat TOLA",
+        "nat": "ETH",
+        "venue": "Beijing (CHN)",
+        "date": "18 OCT 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/tamirat-tola-14589459/"
       }
     ],
     "halbmarathon|deutschland|women": [
