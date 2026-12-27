@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T13:56:14.594Z",
+  "generated": "2026-12-27T22:38:04.885Z",
   "date": "2026-12-27",
   "compareDate": "2026-11-27",
   "clubs": [
@@ -7,7 +7,7 @@
       "rank": 1,
       "club": "Barcelona",
       "country": "ESP",
-      "elo": 2053,
+      "elo": 2054,
       "prevRank": 2,
       "prevElo": 2038,
       "path": "/Barcelona"
@@ -16,7 +16,7 @@
       "rank": 2,
       "club": "Arsenal",
       "country": "ENG",
-      "elo": 2027,
+      "elo": 2024,
       "prevRank": 1,
       "prevElo": 2040,
       "path": "/Arsenal"
@@ -106,7 +106,7 @@
       "rank": 12,
       "club": "Dortmund",
       "country": "GER",
-      "elo": 1892,
+      "elo": 1891,
       "prevRank": 10,
       "prevElo": 1908,
       "path": "/Dortmund"
@@ -133,7 +133,7 @@
       "rank": 15,
       "club": "Chelsea",
       "country": "ENG",
-      "elo": 1872,
+      "elo": 1876,
       "prevRank": 17,
       "prevElo": 1869,
       "path": "/Chelsea"
@@ -232,7 +232,7 @@
       "rank": 26,
       "club": "RB Leipzig",
       "country": "GER",
-      "elo": 1835,
+      "elo": 1836,
       "prevRank": 24,
       "prevElo": 1846,
       "path": "/RBLeipzig"
@@ -298,7 +298,7 @@
       "rank": 2,
       "club": "Dortmund",
       "country": "GER",
-      "elo": 1892,
+      "elo": 1891,
       "prevRank": 2,
       "prevElo": 1908,
       "path": "/Dortmund",
@@ -318,7 +318,7 @@
       "rank": 4,
       "club": "RB Leipzig",
       "country": "GER",
-      "elo": 1835,
+      "elo": 1836,
       "prevRank": 4,
       "prevElo": 1846,
       "path": "/RBLeipzig",
@@ -398,7 +398,7 @@
       "rank": 12,
       "club": "Hertha",
       "country": "GER",
-      "elo": 1695,
+      "elo": 1694,
       "prevRank": 12,
       "prevElo": 1684,
       "path": "/Hertha",
@@ -432,7 +432,7 @@
       "prevRank": 15,
       "prevElo": 1670,
       "path": "/Hamburg",
-      "worldRank": 172
+      "worldRank": 171
     },
     {
       "rank": 16,
@@ -442,7 +442,7 @@
       "prevRank": 13,
       "prevElo": 1682,
       "path": "/Wolfsburg",
-      "worldRank": 178
+      "worldRank": 177
     },
     {
       "rank": 17,
@@ -472,7 +472,7 @@
       "prevRank": 17,
       "prevElo": 1662,
       "path": "/UnionBerlin",
-      "worldRank": 229
+      "worldRank": 231
     },
     {
       "rank": 20,
