@@ -1,7 +1,7 @@
 import fs from "fs";
 let src=fs.readFileSync("Morgen_Nachricht.js","utf8");
 const trackSites=new Function(src.match(/function trackSites[\s\S]*?\n\}\n/)[0]+";return trackSites")();
-const Q='[out:json][timeout:25];(nwr(around:3000,48.158,11.55)[leisure=track][sport~"athletics|running"];);out geom tags;';
+const Q='[out:json][timeout:25];(nwr(around:3000,48.158,11.55)[leisure=track][sport~"athletics|running"];);out geom;';
 for (const h of ["https://overpass.openstreetmap.fr/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass-api.de/api/interpreter"]) {
   try {
     let r=await fetch(h,{method:"POST",body:"data="+encodeURIComponent(Q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:AbortSignal.timeout(40000)});

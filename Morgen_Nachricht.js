@@ -306,7 +306,7 @@ const OSM_CATEGORIES = {
         match: t => t.leisure === "track" && /athletics|running/.test(t.sport || ""),
         // Nur Rundbahnen ab 200 m: gerade Sprintbahnen (Schulhof) taugen nicht für 10 × 400 m
         query: `nwr(AROUND)[leisure=track][sport~"athletics|running"];`,
-        out: "geom",
+        out: "geom", // volle Ausgabe: Rundbahnen sind oft Multipolygone, deren Teile sonst fehlen
         combine: trackSites,
         filter: e => e.lap >= 190 && e.width >= 8,
         cacheVersion: 2,
@@ -554,7 +554,7 @@ async function osmElements(cat, pos, allowFetch = true) {
 
     let around = `around:${(c.fetchKm || c.radiusKm || FACT_RADIUS_KM) * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
     try {
-        let elements = await overpass(`[out:json][timeout:25];(${c.query.replace(/AROUND/g, around)});out ${c.out || "center"} tags;`);
+        let elements = await overpass(`[out:json][timeout:25];(${c.query.replace(/AROUND/g, around)});out ${c.out ? c.out : "center tags"};`);
         let slim = (c.combine ? c.combine(elements) : elements
             .map(e => ({ lat: e.lat, lon: e.lon, center: e.center, tags: e.tags })))
             .filter(e => e.tags && c.match(e.tags));
