@@ -7,7 +7,7 @@ for (const h of ["https://overpass.openstreetmap.fr/api/interpreter","https://ov
     let r=await fetch(h,{method:"POST",body:"data="+encodeURIComponent(Q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:AbortSignal.timeout(40000)});
     let j=JSON.parse(await r.text()); if(!j.elements||!j.elements.length) continue;
     console.log("##### Server",h);
-    for (let e of j.elements){let m=trackShape(e.geometry||[]);let g=e.geometry||(e.members||[]).filter(x=>x.role==="outer").flatMap(x=>x.geometry||[]);m=trackShape(g);console.log("BAHN",e.type,e.id,e.tags.name||"-",e.tags.sport||"ohne sport",e.tags.area||"",m.lap,"m rund",m.round.toFixed(2),m.lap>=190&&m.round>=0.5?"OK":"raus",m.lat.toFixed(4),m.lon.toFixed(4))}
+    for (let e of j.elements){let m=trackShape(e.geometry||[]);let g=e.geometry||(e.members||[]).filter(x=>x.role==="outer").flatMap(x=>x.geometry||[]);m=trackShape(g);console.log("BAHN",e.type,e.id,e.tags.name||"-",e.tags.sport||"ohne sport",e.tags.area||"",m.lap,"m rund",m.round.toFixed(2),m.lap>=190&&m.round>=0.5?"OK":"raus",(m.lat||0).toFixed(4),(m.lon||0).toFixed(4),"ringe",(e.members||[]).length,"geom",(g||[]).length)}
     break;
   } catch(e){console.log("FEHLER",h,String(e))}
 }
