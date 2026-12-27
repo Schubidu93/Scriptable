@@ -304,7 +304,12 @@ const OSM_CATEGORIES = {
     laufbahn: {
         // Laufbahnen haben oft keinen Namen: dann der Name des Sportplatzes drumherum oder "eine Laufbahn"
         match: t => t.leisure === "track" && /athletics|running/.test(t.sport || ""),
-        query: `nwr(AROUND)[leisure=track][sport~"athletics|running"];`,
+        // Nur geschlossene Rundbahnen ab 200 m: gerade Sprintbahnen (Schulhof) taugen nicht für 10 × 400 m
+        query: `way(AROUND)[leisure=track][sport~"athletics|running"];`,
+        out: "geom",
+        measure: trackShape,
+        filter: e => e.lap >= 190 && e.round >= 0.5,
+        cacheVersion: 2,
         unnamedOk: true,
         nameOf: e => e.tags.name || null,
         sort: byDist,
@@ -503,6 +508,25 @@ function osmCacheKey(cat, pos) {
 }
 
 // Je Kategorie eine kleine Abfrage (eine große Sammelabfrage war Overpass zu schwer) mit eigenem Speicher
+// Form einer Bahn aus ihren Punkten: Länge (Umfang) und wie rund sie ist (1 = Kreis, gerade Bahn ≈ 0,2)
+function trackShape(geom) {
+    let pts = geom.filter(p => p && p.lat != null);
+    if (pts.length < 3) return { lat: pts[0] && pts[0].lat, lon: pts[0] && pts[0].lon, lap: 0, round: 0 };
+    let lat0 = pts.reduce((a, p) => a + p.lat, 0) / pts.length;
+    let lon0 = pts.reduce((a, p) => a + p.lon, 0) / pts.length;
+    let k = Math.cos(lat0 * Math.PI / 180);
+    let xy = pts.map(p => [(p.lon - lon0) * 111320 * k, (p.lat - lat0) * 110574]);
+    let first = pts[0], last = pts[pts.length - 1];
+    let closed = Math.abs(first.lat - last.lat) < 1e-6 && Math.abs(first.lon - last.lon) < 1e-6;
+    let len = 0, area = 0;
+    for (let i = 1; i < xy.length; i++) {
+        len += Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]);
+        area += xy[i - 1][0] * xy[i][1] - xy[i][0] * xy[i - 1][1];
+    }
+    area = Math.abs(area) / 2;
+    return { lat: lat0, lon: lon0, lap: Math.round(len), round: closed && len ? 4 * Math.PI * area / (len * len) : 0 };
+}
+
 async function osmElements(cat, pos, allowFetch = true) {
     let c = OSM_CATEGORIES[cat];
     let cache = loadOsmCache();
@@ -513,9 +537,9 @@ async function osmElements(cat, pos, allowFetch = true) {
 
     let around = `around:${(c.fetchKm || c.radiusKm || FACT_RADIUS_KM) * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
     try {
-        let elements = await overpass(`[out:json][timeout:25];(${c.query.replace(/AROUND/g, around)});out center tags;`);
+        let elements = await overpass(`[out:json][timeout:25];(${c.query.replace(/AROUND/g, around)});out ${c.out || "center"} tags;`);
         let slim = elements
-            .map(e => ({ lat: e.lat, lon: e.lon, center: e.center, tags: e.tags }))
+            .map(e => c.measure ? { tags: e.tags, ...c.measure(e.geometry || []) } : { lat: e.lat, lon: e.lon, center: e.center, tags: e.tags })
             .filter(e => e.tags && c.match(e.tags));
         cache = loadOsmCache(); // frisch lesen, falls inzwischen etwas dazukam
         cache[key] = { time: Date.now(), elements: slim };
@@ -576,6 +600,21 @@ async function placeNear(lat, lon) {
     }
 }
 
+// Genaue Lage für Orte ohne Namen (z. B. Laufbahnen): Sportanlage/Schule laut Apple, Straße, Stadtteil
+async function whereIs(lat, lon) {
+    try {
+        let geo = await Location.reverseGeocode(lat, lon, "de_DE");
+        let g = geo && geo[0];
+        if (!g) return null;
+        let aoi = (g.areasOfInterest || [])[0];
+        let parts = [aoi, g.thoroughfare, g.subLocality || g.locality].filter(Boolean);
+        parts = parts.filter((x, i) => parts.indexOf(x) === i);
+        return parts.length ? parts.join(", ") : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 async function osmFact(cat, pos, used, onlyNew = false) {
     let c = OSM_CATEGORIES[cat];
     let elements = await osmElements(cat, pos);
@@ -589,7 +628,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
             let name = c.nameOf ? c.nameOf({ tags }) : tags.name;
             // Ohne Namen: über die Lage eindeutig machen
             let id = name || `${lat && lat.toFixed(3)},${lon && lon.toFixed(3)}`;
-            return { name, id, tags, lat, lon };
+            return { name, id, tags, lat, lon, lap: e.lap, round: e.round };
         })
         .filter(e => (e.name || c.unnamedOk) && e.lat != null && !seen.has(e.id) && seen.add(e.id));
     items.forEach(e => { e.dist = distanceKm(pos.latitude, pos.longitude, e.lat, e.lon); });
@@ -610,8 +649,11 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         let place = await placeNear(e.lat, e.lon);
         if (place && !e.name.includes(place)) e = { ...e, name: `${e.name} bei ${place}` };
     }
+    // Ohne Namen weiß keiner, welche Bahn gemeint ist: Lage dazuschreiben
+    let where = !e.name && c.unnamedOk ? await whereIs(e.lat, e.lon) : null;
     let tpl = pickTemplate(cat, c.texts.length);
     let text = c.texts[tpl](e);
+    if (where) text += ` 📍 Zu finden: ${where}.`;
     let snippet = await wikiSnippet(e.tags.wikipedia);
     let extra = snippet ? bestSentence(snippet, e) : null;
     if (extra) text += ` ${extra}`;
@@ -620,7 +662,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         key: `${cat}:${e.id}`,
         tpl,
         text,
-        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
+        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. ${where ? `Lage: ${where}. ` : ""}Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
             (e.iso != null ? `Dominanz (Entfernung zum nächsthöheren Gipfel): ${fmtKm(e.iso)} km. ` : "") +
             (myAltitude != null ? `Höhe des Absenders: ${Math.round(myAltitude)} m. ` : "") +
             `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}` +
@@ -644,7 +686,7 @@ async function wikiFullText(title) {
 }
 
 // Einleitungen für Wikipedia-Fakten, reihum wie die Texte der anderen Kategorien
-const WIKI_INTROS = ["📜 Wusstest du schon?", "🤓 Klugscheißer-Wissen:", "📚 Fun Fact aus meiner Ecke:", "🧐 Schon gewusst?",
+const WIKI_INTROS = ["📜 Wusstest du schon?", "🤓", "📚 Fun Fact aus meiner Ecke:", "🧐 Schon gewusst?",
     "📜 Kleine Geschichtsstunde:", "💡 Heute gelernt:"];
 let WIKI_INTRO_USED = null;
 function wikiIntro() {

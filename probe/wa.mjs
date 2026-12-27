@@ -1,36 +1,13 @@
-// Morgen-Nachricht in Node mit nachgebauter Scriptable-Umgebung ausführen (Standort Memmingen, ohne parkrun-IDs/Claude)
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-const dir = "/tmp/morgen"; mkdirSync(dir, { recursive: true });
-globalThis.Request = class {
-  constructor(url) { this.url = url; this.method = "GET"; this.headers = {}; this.timeoutInterval = 60; }
-  async _go() {
-    let t = Date.now();
-    try {
-      let r = await fetch(this.url, { method: this.method, headers: this.headers, body: this.body, signal: AbortSignal.timeout(this.timeoutInterval * 1000) });
-      this.response = { statusCode: r.status };
-      let text = await r.text();
-      console.log(`  NETZ ${r.status} ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)}`);
-      return text;
-    } catch (e) { console.log(`  NETZ FEHLER ${((Date.now() - t) / 1000).toFixed(1)}s ${this.url.slice(0, 90)} ${e.message}`); throw e; }
-  }
-  async loadString() { return this._go(); }
-  async loadJSON() { return JSON.parse(await this._go()); }
-};
-const fmObj = { cacheDirectory: () => dir, documentsDirectory: () => dir, joinPath: (a, b) => `${a}/${b}`, fileExists: p => existsSync(p), readString: p => readFileSync(p, "utf8"), writeString: (p, s) => writeFileSync(p, s) };
-globalThis.FileManager = { local: () => fmObj, iCloud: () => fmObj };
-globalThis.Keychain = { contains: () => false, get: () => "", set: () => {} };
-globalThis.Location = { setAccuracyToHundredMeters() {}, current: async () => ({ latitude: 47.3297, longitude: 11.1878 }), reverseGeocode: async (la, lo) => [{ locality: `Ort@${la.toFixed(3)},${lo.toFixed(3)}` }] };
-globalThis.Timer = { schedule: (ms, rep, fn) => setTimeout(fn, ms) };
-globalThis.WebView = class { async loadURL() {} async evaluateJavaScript() { return ""; } };
-globalThis.config = { runsInApp: false, runsWithSiri: false };
-globalThis.args = { plainTexts: [], shortcutParameter: null };
-let done;
-const finished = new Promise(r => done = r);
-globalThis.Script = { setShortcutOutput: o => console.log("AUSGABE", JSON.stringify(o, null, 1)), complete: () => done() };
-const code = readFileSync("Morgen_Nachricht.js", "utf8");
-for (let run = 1; run <= 3; run++) {
-  console.log(`##### Lauf ${run} (${new Date().toISOString()})`);
-  done = null; let p = new Promise(r => done = r);
-  new Function(code)();
-  await p;
+import fs from "fs";
+let src=fs.readFileSync("Morgen_Nachricht.js","utf8");
+const trackShape=new Function(src.match(/function trackShape[\s\S]*?\n\}\n/)[0]+";return trackShape")();
+const Q='[out:json][timeout:25];(way(around:4000,48.1585,11.5330)[leisure=track][sport~"athletics|running"];);out geom tags;';
+for (const h of ["https://overpass.openstreetmap.fr/api/interpreter","https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter"]) {
+  try {
+    let r=await fetch(h,{method:"POST",body:"data="+encodeURIComponent(Q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:AbortSignal.timeout(40000)});
+    let j=JSON.parse(await r.text()); if(!j.elements||!j.elements.length) continue;
+    console.log("##### Server",h);
+    for (let e of j.elements){let m=trackShape(e.geometry||[]);console.log("BAHN",e.id,e.tags.name||"-",m.lap,"m rund",m.round.toFixed(2),m.lap>=190&&m.round>=0.5?"OK":"raus",m.lat.toFixed(4),m.lon.toFixed(4))}
+    break;
+  } catch(e){console.log("FEHLER",h,String(e))}
 }
