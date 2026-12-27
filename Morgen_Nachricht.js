@@ -576,6 +576,21 @@ async function placeNear(lat, lon) {
     }
 }
 
+// Genaue Lage für Orte ohne Namen (z. B. Laufbahnen): Sportanlage/Schule laut Apple, Straße, Stadtteil
+async function whereIs(lat, lon) {
+    try {
+        let geo = await Location.reverseGeocode(lat, lon, "de_DE");
+        let g = geo && geo[0];
+        if (!g) return null;
+        let aoi = (g.areasOfInterest || [])[0];
+        let parts = [aoi, g.thoroughfare, g.subLocality || g.locality].filter(Boolean);
+        parts = parts.filter((x, i) => parts.indexOf(x) === i);
+        return parts.length ? parts.join(", ") : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 async function osmFact(cat, pos, used, onlyNew = false) {
     let c = OSM_CATEGORIES[cat];
     let elements = await osmElements(cat, pos);
@@ -610,8 +625,11 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         let place = await placeNear(e.lat, e.lon);
         if (place && !e.name.includes(place)) e = { ...e, name: `${e.name} bei ${place}` };
     }
+    // Ohne Namen weiß keiner, welche Bahn gemeint ist: Lage dazuschreiben
+    let where = !e.name && c.unnamedOk ? await whereIs(e.lat, e.lon) : null;
     let tpl = pickTemplate(cat, c.texts.length);
     let text = c.texts[tpl](e);
+    if (where) text += ` 📍 Zu finden: ${where}.`;
     let snippet = await wikiSnippet(e.tags.wikipedia);
     let extra = snippet ? bestSentence(snippet, e) : null;
     if (extra) text += ` ${extra}`;
@@ -620,7 +638,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         key: `${cat}:${e.id}`,
         tpl,
         text,
-        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
+        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. ${where ? `Lage: ${where}. ` : ""}Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
             (e.iso != null ? `Dominanz (Entfernung zum nächsthöheren Gipfel): ${fmtKm(e.iso)} km. ` : "") +
             (myAltitude != null ? `Höhe des Absenders: ${Math.round(myAltitude)} m. ` : "") +
             `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}` +
