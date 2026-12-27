@@ -304,11 +304,11 @@ const OSM_CATEGORIES = {
     laufbahn: {
         // Laufbahnen haben oft keinen Namen: dann der Name des Sportplatzes drumherum oder "eine Laufbahn"
         match: t => t.leisure === "track" && /athletics|running/.test(t.sport || ""),
-        // Nur geschlossene Rundbahnen ab 200 m: gerade Sprintbahnen (Schulhof) taugen nicht für 10 × 400 m
-        query: `way(AROUND)[leisure=track][sport~"athletics|running"];`,
+        // Nur Rundbahnen ab 200 m: gerade Sprintbahnen (Schulhof) taugen nicht für 10 × 400 m
+        query: `nwr(AROUND)[leisure=track][sport~"athletics|running"];`,
         out: "geom",
-        measure: trackShape,
-        filter: e => e.lap >= 190 && e.round >= 0.5,
+        combine: trackSites,
+        filter: e => e.lap >= 190 && e.width >= 8,
         cacheVersion: 2,
         unnamedOk: true,
         nameOf: e => e.tags.name || null,
@@ -508,23 +508,40 @@ function osmCacheKey(cat, pos) {
 }
 
 // Je Kategorie eine kleine Abfrage (eine große Sammelabfrage war Overpass zu schwer) mit eigenem Speicher
-// Form einer Bahn aus ihren Punkten: Länge (Umfang) und wie rund sie ist (1 = Kreis, gerade Bahn ≈ 0,2)
-function trackShape(geom) {
-    let pts = geom.filter(p => p && p.lat != null);
-    if (pts.length < 3) return { lat: pts[0] && pts[0].lat, lon: pts[0] && pts[0].lon, lap: 0, round: 0 };
-    let lat0 = pts.reduce((a, p) => a + p.lat, 0) / pts.length;
-    let lon0 = pts.reduce((a, p) => a + p.lon, 0) / pts.length;
-    let k = Math.cos(lat0 * Math.PI / 180);
-    let xy = pts.map(p => [(p.lon - lon0) * 111320 * k, (p.lat - lat0) * 110574]);
-    let first = pts[0], last = pts[pts.length - 1];
-    let closed = Math.abs(first.lat - last.lat) < 1e-6 && Math.abs(first.lon - last.lon) < 1e-6;
-    let len = 0, area = 0;
-    for (let i = 1; i < xy.length; i++) {
-        len += Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]);
-        area += xy[i - 1][0] * xy[i][1] - xy[i][0] * xy[i - 1][1];
-    }
-    area = Math.abs(area) / 2;
-    return { lat: lat0, lon: lon0, lap: Math.round(len), round: closed && len ? 4 * Math.PI * area / (len * len) : 0 };
+// Laufbahnen sind in OSM oft in Stücke zerlegt (Geraden, Kurven): zusammenhängende Stücke zu einer Anlage
+// zusammenfassen und messen. Rundbahn = mindestens 190 m lang UND breit (nicht nur eine gerade Sprintbahn).
+function trackSites(elements) {
+    let parts = elements.map(e => {
+        let g = (e.geometry || (e.members || []).filter(m => m.role !== "inner").flatMap(m => m.geometry || []))
+            .filter(p => p && p.lat != null);
+        return { tags: e.tags || {}, g };
+    }).filter(p => p.g.length >= 2);
+    let lat0 = parts.length ? parts[0].g[0].lat : 0;
+    let kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110574;
+    parts.forEach(p => { p.xy = p.g.map(q => [q.lon * kx, q.lat * ky]); });
+    // Zusammenfassen, wenn sich zwei Stücke auf 20 m nahekommen
+    let group = parts.map((_, i) => i);
+    let find = i => group[i] === i ? i : (group[i] = find(group[i]));
+    let near = (a, b) => a.xy.some(p => b.xy.some(q => Math.abs(p[0] - q[0]) < 20 && Math.abs(p[1] - q[1]) < 20));
+    for (let i = 0; i < parts.length; i++)
+        for (let j = i + 1; j < parts.length; j++)
+            if (find(i) !== find(j) && near(parts[i], parts[j])) group[find(i)] = find(j);
+    let sites = {};
+    parts.forEach((p, i) => (sites[find(i)] = sites[find(i)] || []).push(p));
+    return Object.values(sites).map(list => {
+        let pts = list.flatMap(p => p.xy);
+        let mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+        let sxx = 0, syy = 0, sxy = 0;
+        for (let [x, y] of pts) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my); }
+        sxx /= pts.length; syy /= pts.length; sxy /= pts.length;
+        // Schmalste Ausdehnung (kleinere Hauptachse): gerade Bahn ≈ 2–4 m, 400-m-Rundbahn ≈ 25 m
+        let minor = Math.sqrt(Math.max(0, (sxx + syy) / 2 - Math.sqrt(((sxx - syy) / 2) ** 2 + sxy * sxy)));
+        let len = 0;
+        for (let p of list) for (let i = 1; i < p.xy.length; i++) len += Math.hypot(p.xy[i][0] - p.xy[i - 1][0], p.xy[i][1] - p.xy[i - 1][1]);
+        let named = list.find(p => p.tags.name);
+        let tags = Object.assign({}, ...list.map(p => p.tags), named ? { name: named.tags.name } : {});
+        return { lat: my / ky, lon: mx / kx, tags, lap: Math.round(len), width: Math.round(minor) };
+    });
 }
 
 async function osmElements(cat, pos, allowFetch = true) {
@@ -538,8 +555,8 @@ async function osmElements(cat, pos, allowFetch = true) {
     let around = `around:${(c.fetchKm || c.radiusKm || FACT_RADIUS_KM) * 1000},${pos.latitude.toFixed(5)},${pos.longitude.toFixed(5)}`;
     try {
         let elements = await overpass(`[out:json][timeout:25];(${c.query.replace(/AROUND/g, around)});out ${c.out || "center"} tags;`);
-        let slim = elements
-            .map(e => c.measure ? { tags: e.tags, ...c.measure(e.geometry || []) } : { lat: e.lat, lon: e.lon, center: e.center, tags: e.tags })
+        let slim = (c.combine ? c.combine(elements) : elements
+            .map(e => ({ lat: e.lat, lon: e.lon, center: e.center, tags: e.tags })))
             .filter(e => e.tags && c.match(e.tags));
         cache = loadOsmCache(); // frisch lesen, falls inzwischen etwas dazukam
         cache[key] = { time: Date.now(), elements: slim };
@@ -628,7 +645,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
             let name = c.nameOf ? c.nameOf({ tags }) : tags.name;
             // Ohne Namen: über die Lage eindeutig machen
             let id = name || `${lat && lat.toFixed(3)},${lon && lon.toFixed(3)}`;
-            return { name, id, tags, lat, lon, lap: e.lap, round: e.round };
+            return { name, id, tags, lat, lon, lap: e.lap, width: e.width };
         })
         .filter(e => (e.name || c.unnamedOk) && e.lat != null && !seen.has(e.id) && seen.add(e.id));
     items.forEach(e => { e.dist = distanceKm(pos.latitude, pos.longitude, e.lat, e.lon); });
