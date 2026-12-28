@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T07:21:24.187Z",
+  "generated": "2026-12-28T22:57:03.492Z",
   "date": "2026-12-28",
   "compareDate": "2026-11-28",
   "clubs": [
@@ -79,7 +79,7 @@
       "rank": 9,
       "club": "Atlético",
       "country": "ESP",
-      "elo": 1910,
+      "elo": 1911,
       "prevRank": 9,
       "prevElo": 1920,
       "path": "/atletico"
@@ -160,7 +160,7 @@
       "rank": 18,
       "club": "Porto",
       "country": "POR",
-      "elo": 1861,
+      "elo": 1862,
       "prevRank": 22,
       "prevElo": 1849,
       "path": "/porto"
@@ -382,7 +382,7 @@
       "prevRank": 11,
       "prevElo": 1707,
       "path": "/Mainz",
-      "worldRank": 99
+      "worldRank": 100
     },
     {
       "rank": 11,
@@ -398,7 +398,7 @@
       "rank": 12,
       "club": "Hertha",
       "country": "GER",
-      "elo": 1694,
+      "elo": 1695,
       "prevRank": 12,
       "prevElo": 1689,
       "path": "/Hertha",
