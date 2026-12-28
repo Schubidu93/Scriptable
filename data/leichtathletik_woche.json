@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T06:32:01.920Z",
+  "generated": "2026-12-28T19:00:42.946Z",
   "region": "Welt",
   "days": 7,
   "from": "2026-12-21",
@@ -73,30 +73,30 @@
   ],
   "men": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/anass-essayi-14805620/",
+      "athlete": "https://www.worldathletics.org/en/athletes/martin-segurola-14965920/",
       "rank": 1,
-      "mark": "27:45",
+      "mark": "7:37.73",
       "wind": "",
-      "name": "Anass ESSAYI",
-      "nat": "MAR",
-      "venue": "Houilles (FRA)",
-      "date": "27 DEC 2026",
-      "score": 1155,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/anass-essayi-14805620/"
+      "name": "Martín SEGUROLA",
+      "nat": "ESP",
+      "venue": "Velódromo de Anoeta, San Sebastián (ESP) (i)",
+      "date": "26 DEC 2026",
+      "score": 1216,
+      "event": "3000 m",
+      "url": "https://www.worldathletics.org/en/athletes/martin-segurola-14965920/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/biniyam-melak-15186305/",
+      "athlete": "https://www.worldathletics.org/en/athletes/alex-pintado-15015388/",
       "rank": 2,
-      "mark": "27:46",
+      "mark": "7:40.35",
       "wind": "",
-      "name": "Biniyam MELAK",
-      "nat": "ETH",
-      "venue": "Houilles (FRA)",
-      "date": "27 DEC 2026",
-      "score": 1153,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/biniyam-melak-15186305/"
+      "name": "Alex PINTADO",
+      "nat": "ESP",
+      "venue": "Velódromo de Anoeta, San Sebastián (ESP) (i)",
+      "date": "26 DEC 2026",
+      "score": 1199,
+      "event": "3000 m",
+      "url": "https://www.worldathletics.org/en/athletes/alex-pintado-15015388/"
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/marino-bloudek-14666850/",
@@ -112,30 +112,30 @@
       "url": "https://www.worldathletics.org/en/athletes/marino-bloudek-14666850/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/lamecha-girma-14848765/",
+      "athlete": "https://www.worldathletics.org/en/athletes/abduljelil-abdulwokil-15146578/",
       "rank": 4,
-      "mark": "27:48",
+      "mark": "2:09:24",
       "wind": "",
-      "name": "Lamecha GIRMA",
+      "name": "Abduljelil ABDULWOKIL",
       "nat": "ETH",
-      "venue": "Houilles (FRA)",
+      "venue": "Fuzhou (CHN)",
       "date": "27 DEC 2026",
-      "score": 1150,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/lamecha-girma-14848765/"
+      "score": 1141,
+      "event": "Marathon",
+      "url": "https://www.worldathletics.org/en/athletes/abduljelil-abdulwokil-15146578/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/sewmehon-anteneh-15134884/",
+      "athlete": "https://www.worldathletics.org/en/athletes/adam-maijo-14826040/",
       "rank": 5,
-      "mark": "27:49",
+      "mark": "7:52.54",
       "wind": "",
-      "name": "Sewmehon ANTENEH",
-      "nat": "ETH",
-      "venue": "Houilles (FRA)",
-      "date": "27 DEC 2026",
-      "score": 1149,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/sewmehon-anteneh-15134884/"
+      "name": "Adam MAIJO",
+      "nat": "ESP",
+      "venue": "Velódromo de Anoeta, San Sebastián (ESP) (i)",
+      "date": "26 DEC 2026",
+      "score": 1123,
+      "event": "3000 m",
+      "url": "https://www.worldathletics.org/en/athletes/adam-maijo-14826040/"
     }
   ]
 }
