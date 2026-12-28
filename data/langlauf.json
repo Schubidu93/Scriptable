@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T10:00:30.392Z",
+  "generated": "2026-12-28T20:57:27.396Z",
   "areas": [
     {
       "id": "vogt",
@@ -193,7 +193,7 @@
       "groomed": 15.5,
       "classic": 15.5,
       "skating": 15.5,
-      "snow": 0,
+      "snow": 10,
       "updated": "2026-12-18T15:09",
       "live": true,
       "status": "open",
