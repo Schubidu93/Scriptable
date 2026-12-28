@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-27T19:33:10.353Z",
+  "generated": "2026-12-28T00:26:23.874Z",
   "days": 90,
-  "from": "2026-09-28",
+  "from": "2026-09-29",
   "lists": {
     "marathon|deutschland|women": [
       {
@@ -255,11 +255,11 @@
         "athlete": "https://www.worldathletics.org/en/athletes/robin-muller-14918022/"
       },
       {
-        "mark": "29:29",
+        "mark": "29:22",
         "name": "Tristan KAUFHOLD",
         "nat": "GER",
-        "venue": "Berlin (GER)",
-        "date": "11 OCT 2026",
+        "venue": "Houilles (FRA)",
+        "date": "27 DEC 2026",
         "athlete": "https://www.worldathletics.org/en/athletes/tristan-kaufhold-14984322/"
       }
     ],
