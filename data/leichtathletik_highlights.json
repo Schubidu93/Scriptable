@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T07:14:55.610Z",
+  "generated": "2026-12-29T03:39:14.101Z",
   "items": [
     {
       "type": "ER",
@@ -756,17 +756,12 @@
             "rank": 1
           },
           {
-            "type": "WT",
-            "rank": 9
-          },
-          {
             "type": "ET",
             "rank": 2
           }
         ],
         "lists": [
           "germany",
-          "world",
           "europe"
         ],
         "gender": "men",
@@ -850,17 +845,12 @@
             "rank": 1
           },
           {
-            "type": "WT",
-            "rank": 9
-          },
-          {
             "type": "ET",
             "rank": 2
           }
         ],
         "lists": [
           "germany",
-          "world",
           "europe"
         ],
         "gender": "men",
