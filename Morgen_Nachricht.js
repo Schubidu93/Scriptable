@@ -353,7 +353,7 @@ const OSM_CATEGORIES = {
     see: {
         match: t => t.name && t.natural === "water" && t.water === "lake",
         query: `way(AROUND)[natural=water][water=lake][name];`,
-        nearPlace: true, // "Roter Weiher bei Immenried": sonst weiß keiner, wo der kleine Weiher ist
+        nearPlace: "ortsteil", // "Roter Weiher bei Waltershofen": sonst weiß keiner, wo der kleine Weiher ist
         sort: byDist,
         texts: [
             e => `🏞️ Seen-Tipp für eine schöne Runde: ${e.name}, nur ${fmtKm(e.dist)} km von mir entfernt.`,
@@ -608,11 +608,11 @@ async function warmOsmCache(pos, maxMs = 120000) {
 }
 
 // Nächster Ort zu einem Punkt (Geocoding des iPhones, keine weitere Abfrage im Netz nötig)
-async function placeNear(lat, lon) {
+async function placeNear(lat, lon, district = false) {
     try {
         let geo = await Location.reverseGeocode(lat, lon, "de_DE");
         let g = geo && geo[0];
-        return g ? (g.locality || g.subLocality || g.subAdministrativeArea || null) : null;
+        return g ? ((district ? g.subLocality : null) || g.locality || g.subLocality || g.subAdministrativeArea || null) : null;
     } catch (e) {
         return null;
     }
@@ -664,7 +664,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
     let e = randomItem(pool);
 
     if (c.nearPlace) {
-        let place = await placeNear(e.lat, e.lon);
+        let place = await placeNear(e.lat, e.lon, c.nearPlace === "ortsteil");
         if (place && !e.name.includes(place)) e = { ...e, name: `${e.name} bei ${place}` };
     }
     // Ohne Namen weiß keiner, welche Bahn gemeint ist: Lage dazuschreiben
