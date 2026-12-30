@@ -353,6 +353,7 @@ const OSM_CATEGORIES = {
     see: {
         match: t => t.name && t.natural === "water" && t.water === "lake",
         query: `way(AROUND)[natural=water][water=lake][name];`,
+        nearPlace: true, // "Roter Weiher bei Immenried": sonst weiß keiner, wo der kleine Weiher ist
         sort: byDist,
         texts: [
             e => `🏞️ Seen-Tipp für eine schöne Runde: ${e.name}, nur ${fmtKm(e.dist)} km von mir entfernt.`,
