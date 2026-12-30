@@ -194,6 +194,7 @@ function addGameRow(stack, game, images, compact = false) {
     }
     let played = game.state !== "pre";
     let tie = game.state === "post" && !game.home.winner && !game.away.winner;
+    // Lieblingsteam: weiß wie die anderen (Orange auf Gold war kaum lesbar), die Hinterlegung markiert es schon
     let team = (side, alignRight) => {
         let box = row.addStack();
         // Spalten breit genug, dass in der Mitte nur ein schmaler Abstand bleibt (wie bei den Fußball-Ergebnissen)
@@ -204,7 +205,7 @@ function addGameRow(stack, game, images, compact = false) {
         let loser = game.state === "post" && !side.winner && !tie;
         let font = !played || tie ? Font.semiboldSystemFont(fontSize) : side.winner ? Font.boldSystemFont(fontSize) : Font.mediumSystemFont(fontSize);
         // Breite Kürzel ("WSH", "JAX") auf kleinen iPhones minimal schrumpfen statt "W…"
-        addLabel(box, side.abbr, font, side.abbr === FAVORITE ? ACCENT : WHITE, loser ? 0.55 : 1).minimumScaleFactor = compact ? 1 : 0.85;
+        addLabel(box, side.abbr, font, WHITE, loser ? (side.abbr === FAVORITE ? 0.8 : 0.55) : 1).minimumScaleFactor = compact ? 1 : 0.85;
         if (!alignRight && compact) box.addSpacer();
     };
     let logo = side => {
