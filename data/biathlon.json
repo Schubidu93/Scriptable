@@ -1,10 +1,26 @@
 {
- "generated": "2026-12-15T08:55:19.835Z",
+ "generated": "2026-12-31T22:10:27.535Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
+    {
+     "id": "2027-01-03-Sprint (10 km){{FN|1}}",
+     "name": "Sprint 10 km",
+     "start": "2027-01-03T11:00:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "A. getauscht.",
+       "nat": "FNZ",
+       "time": ""
+      }
+     ],
+     "page": null
+    },
     {
      "id": "2026-12-13-Massenstart (15 km)",
      "name": "Massenstart 15 km",
@@ -98,69 +114,13 @@
        "time": "+1:48,1"
       }
      ]
-    },
-    {
-     "id": "lab-BT2627SWRLCP03SMMS",
-     "name": "Massenstart 15 km",
-     "start": "2026-12-13T11:00:00.000Z",
-     "place": "Le Grand Bornand",
-     "nat": "",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "M. Uldal",
-       "nat": "NOR",
-       "time": "34:46,1"
-      },
-      {
-       "name": "J. Botn",
-       "nat": "NOR",
-       "time": "+2,5"
-      },
-      {
-       "name": "É. Claude",
-       "nat": "FRA",
-       "time": "+12,5"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 12,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+36,7"
-      },
-      {
-       "rank": 17,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+58,1"
-      },
-      {
-       "rank": 25,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+1:48,9"
-      }
-     ],
-     "source": "lab"
     }
    ],
    "upcoming": [
     {
-     "id": "2027-01-02-Sprint (10 km)",
-     "name": "Sprint 10 km",
-     "start": "2027-01-02T11:00:00.000Z",
-     "place": "Pokljuka",
-     "nat": "SLO",
-     "type": "Weltcup",
-     "podium": [],
-     "page": null
-    },
-    {
-     "id": "2027-01-03-Staffel (4 × 7,5 km)",
+     "id": "2027-01-02-Staffel (4 × 7,5 km){{FN|1}}",
      "name": "Staffel 4×7,5 km",
-     "start": "2027-01-03T11:00:00.000Z",
+     "start": "2027-01-02T11:00:00.000Z",
      "place": "Pokljuka",
      "nat": "SLO",
      "type": "Weltcup",
@@ -176,11 +136,37 @@
      "type": "Weltcup",
      "podium": [],
      "page": null
+    },
+    {
+     "id": "2027-01-09-Sprint (10 km)",
+     "name": "Sprint 10 km",
+     "start": "2027-01-09T11:00:00.000Z",
+     "place": "Ruhpolding",
+     "nat": "GER",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
     }
    ]
   },
   "women": {
    "past": [
+    {
+     "id": "2027-01-03-Sprint (7,5 km){{FN|2}}",
+     "name": "Sprint 7,5 km",
+     "start": "2027-01-03T11:00:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "A. getauscht.",
+       "nat": "FNZ",
+       "time": ""
+      }
+     ],
+     "page": null
+    },
     {
      "id": "2026-12-13-Massenstart (12,5 km)",
      "name": "Massenstart 12,5 km",
@@ -273,70 +259,13 @@
       }
      ],
      "source": "lab"
-    },
-    {
-     "id": "lab-BT2627SWRLCP03SWPU",
-     "name": "Verfolgung 10 km",
-     "start": "2026-12-12T11:15:00.000Z",
-     "place": "Le Grand Bornand",
-     "nat": "FRA",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "M. Kirkeeide",
-       "nat": "NOR",
-       "time": "27:14,3"
-      },
-      {
-       "name": "E. Öberg",
-       "nat": "SWE",
-       "time": "+18,0"
-      },
-      {
-       "name": "O. Michelon",
-       "nat": "FRA",
-       "time": "+24,5"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 15,
-       "name": "M. Fichtner",
-       "nat": "GER",
-       "time": "+1:36,0"
-      },
-      {
-       "rank": 21,
-       "name": "J. Hettich-Walz",
-       "nat": "GER",
-       "time": "+2:07,0"
-      },
-      {
-       "rank": 29,
-       "name": "J. Kink",
-       "nat": "GER",
-       "time": "+2:48,9"
-      }
-     ],
-     "source": "lab",
-     "timed": true
     }
    ],
    "upcoming": [
     {
-     "id": "2027-01-02-Sprint (7,5 km)",
-     "name": "Sprint 7,5 km",
-     "start": "2027-01-02T11:00:00.000Z",
-     "place": "Pokljuka",
-     "nat": "SLO",
-     "type": "Weltcup",
-     "podium": [],
-     "page": null
-    },
-    {
-     "id": "2027-01-03-Staffel (4 × 6 km)",
+     "id": "2027-01-02-Staffel (4 × 6 km){{FN|2}}",
      "name": "Staffel 4×6 km",
-     "start": "2027-01-03T11:00:00.000Z",
+     "start": "2027-01-02T11:00:00.000Z",
      "place": "Pokljuka",
      "nat": "SLO",
      "type": "Weltcup",
@@ -347,6 +276,16 @@
      "id": "2027-01-06-Staffel (4 × 6 km)",
      "name": "Staffel 4×6 km",
      "start": "2027-01-06T11:00:00.000Z",
+     "place": "Ruhpolding",
+     "nat": "GER",
+     "type": "Weltcup",
+     "podium": [],
+     "page": null
+    },
+    {
+     "id": "2027-01-08-Sprint (7,5 km)",
+     "name": "Sprint 7,5 km",
+     "start": "2027-01-08T11:00:00.000Z",
      "place": "Ruhpolding",
      "nat": "GER",
      "type": "Weltcup",
