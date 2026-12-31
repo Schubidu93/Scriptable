@@ -1,14 +1,54 @@
 {
-  "generated": "2026-12-31T09:26:09.000Z",
+  "generated": "2026-12-31T17:54:52.398Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-12-24",
   "to": "2026-12-31",
-  "women": [],
+  "women": [
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/kira-weis-14844381/",
+      "rank": 1,
+      "mark": "16:15",
+      "wind": "",
+      "name": "Kira WEIS",
+      "nat": "GER",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1022,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/kira-weis-14844381/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/lea-bruckner-14960380/",
+      "rank": 2,
+      "mark": "17:35",
+      "wind": "",
+      "name": "Lea BRÜCKNER",
+      "nat": "GER",
+      "venue": "Bolzano (ITA)",
+      "date": "31 DEC 2026",
+      "score": 882,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/lea-bruckner-14960380/"
+    }
+  ],
   "men": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/tristan-kaufhold-14984322/",
+      "athlete": "https://www.worldathletics.org/en/athletes/maximilian-pingpank-14713825/",
       "rank": 1,
+      "mark": "13:55",
+      "wind": "",
+      "name": "Maximilian PINGPANK",
+      "nat": "GER",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1016,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/maximilian-pingpank-14713825/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/tristan-kaufhold-14984322/",
+      "rank": 2,
       "mark": "29:22",
       "wind": "",
       "name": "Tristan KAUFHOLD",
@@ -20,8 +60,21 @@
       "url": "https://www.worldathletics.org/en/athletes/tristan-kaufhold-14984322/"
     },
     {
+      "athlete": "https://www.worldathletics.org/en/athletes/florian-zittel-14900586/",
+      "rank": 3,
+      "mark": "13:58",
+      "wind": "",
+      "name": "Florian ZITTEL",
+      "nat": "GER",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1006,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/florian-zittel-14900586/"
+    },
+    {
       "athlete": "https://www.worldathletics.org/en/athletes/jonas-schomburg-14700851/",
-      "rank": 2,
+      "rank": 4,
       "mark": "29:54",
       "wind": "",
       "name": "Jonas SCHOMBURG",

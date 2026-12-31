@@ -1,13 +1,26 @@
 {
-  "generated": "2026-12-31T09:26:09.000Z",
+  "generated": "2026-12-31T17:54:52.398Z",
   "region": "Welt",
   "days": 7,
   "from": "2026-12-24",
   "to": "2026-12-31",
   "women": [
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/aynadis-mebratu-14923883/",
+      "athlete": "https://www.worldathletics.org/en/athletes/likina-amebaw-14877871/",
       "rank": 1,
+      "mark": "14:25",
+      "wind": "",
+      "name": "Likina AMEBAW",
+      "nat": "ETH",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1232,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/likina-amebaw-14877871/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/aynadis-mebratu-14923883/",
+      "rank": 2,
       "mark": "30:26",
       "wind": "",
       "name": "Aynadis MEBRATU",
@@ -20,7 +33,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/nigsti-molla-15266172/",
-      "rank": 2,
+      "rank": 3,
       "mark": "30:49",
       "wind": "",
       "name": "Nigsti MOLLA",
@@ -32,43 +45,30 @@
       "url": "https://www.worldathletics.org/en/athletes/nigsti-molla-15266172/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/klara-lukan-14605811/",
-      "rank": 3,
-      "mark": "31:24",
-      "wind": "",
-      "name": "Klara LUKAN",
-      "nat": "SLO",
-      "venue": "Houilles (FRA)",
-      "date": "27 DEC 2026",
-      "score": 1171,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/klara-lukan-14605811/"
-    },
-    {
-      "athlete": "https://www.worldathletics.org/en/athletes/tirhas-gebrehiwet-15009778/",
+      "athlete": "https://www.worldathletics.org/en/athletes/marta-alemayo-15131346/",
       "rank": 4,
-      "mark": "31:31",
+      "mark": "14:40",
       "wind": "",
-      "name": "Tirhas GEBREHIWET",
+      "name": "Marta ALEMAYO",
       "nat": "ETH",
-      "venue": "Houilles (FRA)",
-      "date": "27 DEC 2026",
-      "score": 1165,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/tirhas-gebrehiwet-15009778/"
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1202,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/marta-alemayo-15131346/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/amelia-quirk-14649327/",
+      "athlete": "https://www.worldathletics.org/en/athletes/melak-muleta-15309272/",
       "rank": 5,
-      "mark": "32:07",
+      "mark": "14:46",
       "wind": "",
-      "name": "Amelia QUIRK",
-      "nat": "GBR",
-      "venue": "Houilles (FRA)",
-      "date": "27 DEC 2026",
-      "score": 1133,
-      "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/amelia-quirk-14649327/"
+      "name": "Melak MULETA",
+      "nat": "ETH",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1190,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/melak-muleta-15309272/"
     }
   ],
   "men": [
@@ -112,30 +112,30 @@
       "url": "https://www.worldathletics.org/en/athletes/abduljelil-abdulwokil-15146578/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/adam-maijo-14826040/",
+      "athlete": "https://www.worldathletics.org/en/athletes/hamza-chahid-14819227/",
       "rank": 4,
-      "mark": "7:52.54",
+      "mark": "13:20",
       "wind": "",
-      "name": "Adam MAIJO",
-      "nat": "ESP",
-      "venue": "Velódromo de Anoeta, San Sebastián (ESP) (i)",
-      "date": "26 DEC 2026",
-      "score": 1123,
-      "event": "3000 m",
-      "url": "https://www.worldathletics.org/en/athletes/adam-maijo-14826040/"
+      "name": "Hamza CHAHID",
+      "nat": "MAR",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1137,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/hamza-chahid-14819227/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/alex-salas-14793171/",
+      "athlete": "https://www.worldathletics.org/en/athletes/scott-beattie-14706588/",
       "rank": 5,
-      "mark": "7:53.67",
+      "mark": "13:21",
       "wind": "",
-      "name": "Alex SALAS",
-      "nat": "ESP",
-      "venue": "Velódromo de Anoeta, San Sebastián (ESP) (i)",
-      "date": "26 DEC 2026",
-      "score": 1116,
-      "event": "3000 m",
-      "url": "https://www.worldathletics.org/en/athletes/alex-salas-14793171/"
+      "name": "Scott BEATTIE",
+      "nat": "GBR",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1134,
+      "event": "5 km",
+      "url": "https://www.worldathletics.org/en/athletes/scott-beattie-14706588/"
     }
   ]
 }
