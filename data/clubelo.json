@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T07:17:30.885Z",
+  "generated": "2026-12-31T20:11:25.893Z",
   "date": "2026-12-31",
   "compareDate": "2026-12-01",
   "clubs": [
@@ -43,7 +43,7 @@
       "rank": 5,
       "club": "Paris SG",
       "country": "FRA",
-      "elo": 1994,
+      "elo": 1995,
       "prevRank": 6,
       "prevElo": 1988,
       "path": "/ParisSG"
@@ -178,7 +178,7 @@
       "rank": 20,
       "club": "Bournemouth",
       "country": "ENG",
-      "elo": 1861,
+      "elo": 1862,
       "prevRank": 10,
       "prevElo": 1904,
       "path": "/Bournemouth"
@@ -232,7 +232,7 @@
       "rank": 26,
       "club": "Leeds",
       "country": "ENG",
-      "elo": 1838,
+      "elo": 1839,
       "prevRank": 29,
       "prevElo": 1830,
       "path": "/Leeds"
@@ -372,7 +372,7 @@
       "prevRank": 8,
       "prevElo": 1729,
       "path": "/Augsburg",
-      "worldRank": 73
+      "worldRank": 74
     },
     {
       "rank": 10,
@@ -412,7 +412,7 @@
       "prevRank": 15,
       "prevElo": 1672,
       "path": "/Koeln",
-      "worldRank": 154
+      "worldRank": 153
     },
     {
       "rank": 14,
