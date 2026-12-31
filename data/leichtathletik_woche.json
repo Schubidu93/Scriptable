@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-30T19:31:12.657Z",
+  "generated": "2026-12-31T01:03:54.234Z",
   "region": "Welt",
   "days": 7,
-  "from": "2026-12-23",
-  "to": "2026-12-30",
+  "from": "2026-12-24",
+  "to": "2026-12-31",
   "women": [
     {
       "athlete": "https://www.worldathletics.org/en/athletes/aynadis-mebratu-14923883/",
@@ -99,21 +99,8 @@
       "url": "https://www.worldathletics.org/en/athletes/alex-pintado-15015388/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/marino-bloudek-14666850/",
-      "rank": 3,
-      "mark": "7:48.15",
-      "wind": "",
-      "name": "Marino BLOUDEK",
-      "nat": "CRO",
-      "venue": "Velesajam Hall, Zagreb (CRO) (i)",
-      "date": "23 DEC 2026",
-      "score": 1150,
-      "event": "3000 m",
-      "url": "https://www.worldathletics.org/en/athletes/marino-bloudek-14666850/"
-    },
-    {
       "athlete": "https://www.worldathletics.org/en/athletes/abduljelil-abdulwokil-15146578/",
-      "rank": 4,
+      "rank": 3,
       "mark": "2:09:24",
       "wind": "",
       "name": "Abduljelil ABDULWOKIL",
@@ -126,7 +113,7 @@
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/adam-maijo-14826040/",
-      "rank": 5,
+      "rank": 4,
       "mark": "7:52.54",
       "wind": "",
       "name": "Adam MAIJO",
@@ -136,6 +123,19 @@
       "score": 1123,
       "event": "3000 m",
       "url": "https://www.worldathletics.org/en/athletes/adam-maijo-14826040/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/alex-salas-14793171/",
+      "rank": 5,
+      "mark": "7:53.67",
+      "wind": "",
+      "name": "Alex SALAS",
+      "nat": "ESP",
+      "venue": "Velódromo de Anoeta, San Sebastián (ESP) (i)",
+      "date": "26 DEC 2026",
+      "score": 1116,
+      "event": "3000 m",
+      "url": "https://www.worldathletics.org/en/athletes/alex-salas-14793171/"
     }
   ]
 }
