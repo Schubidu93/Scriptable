@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-31T20:11:25.893Z",
-  "date": "2026-12-31",
-  "compareDate": "2026-12-01",
+  "generated": "2027-01-01T07:36:46.369Z",
+  "date": "2027-01-01",
+  "compareDate": "2026-12-02",
   "clubs": [
     {
       "rank": 1,
@@ -9,7 +9,7 @@
       "country": "ESP",
       "elo": 2053,
       "prevRank": 1,
-      "prevElo": 2039,
+      "prevElo": 2041,
       "path": "/Barcelona"
     },
     {
@@ -18,7 +18,7 @@
       "country": "ENG",
       "elo": 2026,
       "prevRank": 2,
-      "prevElo": 2039,
+      "prevElo": 2036,
       "path": "/Arsenal"
     },
     {
@@ -27,7 +27,7 @@
       "country": "ESP",
       "elo": 2011,
       "prevRank": 5,
-      "prevElo": 1993,
+      "prevElo": 1997,
       "path": "/RealMadrid"
     },
     {
@@ -54,7 +54,7 @@
       "country": "ENG",
       "elo": 1991,
       "prevRank": 4,
-      "prevElo": 1996,
+      "prevElo": 1998,
       "path": "/ManCity"
     },
     {
@@ -72,7 +72,7 @@
       "country": "ENG",
       "elo": 1939,
       "prevRank": 8,
-      "prevElo": 1948,
+      "prevElo": 1949,
       "path": "/Liverpool"
     },
     {
@@ -81,7 +81,7 @@
       "country": "ESP",
       "elo": 1910,
       "prevRank": 9,
-      "prevElo": 1919,
+      "prevElo": 1916,
       "path": "/Atletico"
     },
     {
@@ -89,8 +89,8 @@
       "club": "Brighton",
       "country": "ENG",
       "elo": 1897,
-      "prevRank": 12,
-      "prevElo": 1892,
+      "prevRank": 11,
+      "prevElo": 1893,
       "path": "/Brighton"
     },
     {
@@ -98,8 +98,8 @@
       "club": "Aston Villa",
       "country": "ENG",
       "elo": 1894,
-      "prevRank": 14,
-      "prevElo": 1887,
+      "prevRank": 12,
+      "prevElo": 1890,
       "path": "/AstonVilla"
     },
     {
@@ -107,8 +107,8 @@
       "club": "Dortmund",
       "country": "GER",
       "elo": 1891,
-      "prevRank": 11,
-      "prevElo": 1901,
+      "prevRank": 13,
+      "prevElo": 1889,
       "path": "/Dortmund"
     },
     {
@@ -116,8 +116,8 @@
       "club": "Leverkusen",
       "country": "GER",
       "elo": 1886,
-      "prevRank": 16,
-      "prevElo": 1877,
+      "prevRank": 17,
+      "prevElo": 1871,
       "path": "/Leverkusen"
     },
     {
@@ -125,8 +125,8 @@
       "club": "Flamengo",
       "country": "BRA",
       "elo": 1883,
-      "prevRank": 13,
-      "prevElo": 1890,
+      "prevRank": 14,
+      "prevElo": 1884,
       "path": "/Flamengo"
     },
     {
@@ -134,8 +134,8 @@
       "club": "Chelsea",
       "country": "ENG",
       "elo": 1882,
-      "prevRank": 17,
-      "prevElo": 1868,
+      "prevRank": 16,
+      "prevElo": 1872,
       "path": "/Chelsea"
     },
     {
@@ -153,7 +153,7 @@
       "country": "ENG",
       "elo": 1865,
       "prevRank": 18,
-      "prevElo": 1868,
+      "prevElo": 1870,
       "path": "/Brentford"
     },
     {
@@ -162,7 +162,7 @@
       "country": "ENG",
       "elo": 1862,
       "prevRank": 19,
-      "prevElo": 1863,
+      "prevElo": 1866,
       "path": "/Newcastle"
     },
     {
@@ -180,7 +180,7 @@
       "country": "ENG",
       "elo": 1862,
       "prevRank": 10,
-      "prevElo": 1904,
+      "prevElo": 1902,
       "path": "/Bournemouth"
     },
     {
@@ -206,7 +206,7 @@
       "club": "Milan",
       "country": "ITA",
       "elo": 1843,
-      "prevRank": 26,
+      "prevRank": 25,
       "prevElo": 1837,
       "path": "/Milan"
     },
@@ -216,7 +216,7 @@
       "country": "BRA",
       "elo": 1843,
       "prevRank": 24,
-      "prevElo": 1846,
+      "prevElo": 1842,
       "path": "/Palmeiras"
     },
     {
@@ -233,8 +233,8 @@
       "club": "Leeds",
       "country": "ENG",
       "elo": 1839,
-      "prevRank": 29,
-      "prevElo": 1830,
+      "prevRank": 30,
+      "prevElo": 1827,
       "path": "/Leeds"
     },
     {
@@ -242,8 +242,8 @@
       "club": "RB Leipzig",
       "country": "GER",
       "elo": 1835,
-      "prevRank": 25,
-      "prevElo": 1846,
+      "prevRank": 23,
+      "prevElo": 1851,
       "path": "/RBLeipzig"
     },
     {
@@ -261,7 +261,7 @@
       "country": "ENG",
       "elo": 1833,
       "prevRank": 27,
-      "prevElo": 1837,
+      "prevElo": 1832,
       "path": "/ManUnited"
     },
     {
@@ -300,7 +300,7 @@
       "country": "GER",
       "elo": 1891,
       "prevRank": 2,
-      "prevElo": 1901,
+      "prevElo": 1889,
       "path": "/Dortmund",
       "worldRank": 12
     },
@@ -310,7 +310,7 @@
       "country": "GER",
       "elo": 1886,
       "prevRank": 3,
-      "prevElo": 1877,
+      "prevElo": 1871,
       "path": "/Leverkusen",
       "worldRank": 13
     },
@@ -320,7 +320,7 @@
       "country": "GER",
       "elo": 1835,
       "prevRank": 4,
-      "prevElo": 1846,
+      "prevElo": 1851,
       "path": "/RBLeipzig",
       "worldRank": 27
     },
@@ -330,7 +330,7 @@
       "country": "GER",
       "elo": 1817,
       "prevRank": 6,
-      "prevElo": 1802,
+      "prevElo": 1805,
       "path": "/Freiburg",
       "worldRank": 36
     },
@@ -350,7 +350,7 @@
       "country": "GER",
       "elo": 1762,
       "prevRank": 7,
-      "prevElo": 1753,
+      "prevElo": 1765,
       "path": "/Frankfurt",
       "worldRank": 63
     },
@@ -370,7 +370,7 @@
       "country": "GER",
       "elo": 1739,
       "prevRank": 8,
-      "prevElo": 1729,
+      "prevElo": 1733,
       "path": "/Augsburg",
       "worldRank": 74
     },
@@ -479,7 +479,7 @@
       "club": "Schalke",
       "country": "GER",
       "elo": 1631,
-      "prevRank": 22,
+      "prevRank": 21,
       "prevElo": 1613,
       "path": "/Schalke",
       "worldRank": 258
@@ -489,12 +489,12 @@
     {
       "club": "Barcelona",
       "rank": 1,
-      "elo": 2039
+      "elo": 2041
     },
     {
       "club": "Arsenal",
       "rank": 2,
-      "elo": 2039
+      "elo": 2036
     },
     {
       "club": "Bayern München",
@@ -504,12 +504,12 @@
     {
       "club": "Man City",
       "rank": 4,
-      "elo": 1996
+      "elo": 1998
     },
     {
       "club": "Real Madrid",
       "rank": 5,
-      "elo": 1993
+      "elo": 1997
     },
     {
       "club": "Paris SG",
@@ -524,37 +524,37 @@
     {
       "club": "Liverpool",
       "rank": 8,
-      "elo": 1948
+      "elo": 1949
     },
     {
       "club": "Atlético",
       "rank": 9,
-      "elo": 1919
+      "elo": 1916
     },
     {
       "club": "Bournemouth",
       "rank": 10,
-      "elo": 1904
-    },
-    {
-      "club": "Dortmund",
-      "rank": 11,
-      "elo": 1901
+      "elo": 1902
     },
     {
       "club": "Brighton",
-      "rank": 12,
-      "elo": 1892
-    },
-    {
-      "club": "Flamengo",
-      "rank": 13,
-      "elo": 1890
+      "rank": 11,
+      "elo": 1893
     },
     {
       "club": "Aston Villa",
+      "rank": 12,
+      "elo": 1890
+    },
+    {
+      "club": "Dortmund",
+      "rank": 13,
+      "elo": 1889
+    },
+    {
+      "club": "Flamengo",
       "rank": 14,
-      "elo": 1887
+      "elo": 1884
     },
     {
       "club": "Roma",
@@ -562,24 +562,24 @@
       "elo": 1877
     },
     {
-      "club": "Leverkusen",
+      "club": "Chelsea",
       "rank": 16,
-      "elo": 1877
+      "elo": 1872
     },
     {
-      "club": "Chelsea",
+      "club": "Leverkusen",
       "rank": 17,
-      "elo": 1868
+      "elo": 1871
     },
     {
       "club": "Brentford",
       "rank": 18,
-      "elo": 1868
+      "elo": 1870
     },
     {
       "club": "Newcastle",
       "rank": 19,
-      "elo": 1863
+      "elo": 1866
     },
     {
       "club": "Benfica",
@@ -597,29 +597,29 @@
       "elo": 1853
     },
     {
-      "club": "Como",
+      "club": "RB Leipzig",
       "rank": 23,
       "elo": 1851
     },
     {
       "club": "Palmeiras",
       "rank": 24,
-      "elo": 1846
-    },
-    {
-      "club": "RB Leipzig",
-      "rank": 25,
-      "elo": 1846
+      "elo": 1842
     },
     {
       "club": "Milan",
-      "rank": 26,
+      "rank": 25,
       "elo": 1837
+    },
+    {
+      "club": "Como",
+      "rank": 26,
+      "elo": 1835
     },
     {
       "club": "Man United",
       "rank": 27,
-      "elo": 1837
+      "elo": 1832
     },
     {
       "club": "Juventus",
@@ -627,14 +627,14 @@
       "elo": 1830
     },
     {
-      "club": "Leeds",
+      "club": "Galatasaray",
       "rank": 29,
       "elo": 1830
     },
     {
-      "club": "Galatasaray",
+      "club": "Leeds",
       "rank": 30,
-      "elo": 1830
+      "elo": 1827
     },
     {
       "club": "Tottenham",
@@ -647,24 +647,24 @@
       "elo": 1826
     },
     {
-      "club": "Everton",
+      "club": "Napoli",
       "rank": 33,
       "elo": 1825
     },
     {
-      "club": "Napoli",
-      "rank": 34,
-      "elo": 1825
-    },
-    {
       "club": "Betis",
-      "rank": 35,
+      "rank": 34,
       "elo": 1824
     },
     {
       "club": "Brugge",
-      "rank": 36,
+      "rank": 35,
       "elo": 1823
+    },
+    {
+      "club": "Everton",
+      "rank": 36,
+      "elo": 1821
     },
     {
       "club": "Zenit",
@@ -684,17 +684,17 @@
     {
       "club": "Boca Juniors",
       "rank": 40,
-      "elo": 1808
-    },
-    {
-      "club": "Forest",
-      "rank": 41,
-      "elo": 1803
+      "elo": 1811
     },
     {
       "club": "Freiburg",
+      "rank": 41,
+      "elo": 1805
+    },
+    {
+      "club": "Forest",
       "rank": 42,
-      "elo": 1802
+      "elo": 1801
     },
     {
       "club": "Villarreal",
@@ -709,12 +709,12 @@
     {
       "club": "Cruzeiro",
       "rank": 45,
-      "elo": 1795
+      "elo": 1796
     },
     {
       "club": "Crystal Palace",
       "rank": 46,
-      "elo": 1791
+      "elo": 1788
     },
     {
       "club": "PSV",
@@ -746,17 +746,17 @@
     {
       "club": "Dortmund",
       "rank": 2,
-      "elo": 1901
+      "elo": 1889
     },
     {
       "club": "Leverkusen",
       "rank": 3,
-      "elo": 1877
+      "elo": 1871
     },
     {
       "club": "RB Leipzig",
       "rank": 4,
-      "elo": 1846
+      "elo": 1851
     },
     {
       "club": "Stuttgart",
@@ -766,17 +766,17 @@
     {
       "club": "Freiburg",
       "rank": 6,
-      "elo": 1802
+      "elo": 1805
     },
     {
       "club": "Frankfurt",
       "rank": 7,
-      "elo": 1753
+      "elo": 1765
     },
     {
       "club": "Augsburg",
       "rank": 8,
-      "elo": 1729
+      "elo": 1733
     },
     {
       "club": "Hoffenheim",
@@ -839,17 +839,17 @@
       "elo": 1621
     },
     {
-      "club": "Lautern",
-      "rank": 21,
-      "elo": 1615
-    },
-    {
       "club": "Schalke",
-      "rank": 22,
+      "rank": 21,
       "elo": 1613
     },
     {
       "club": "Hannover",
+      "rank": 22,
+      "elo": 1613
+    },
+    {
+      "club": "Lautern",
       "rank": 23,
       "elo": 1613
     },
@@ -859,14 +859,14 @@
       "elo": 1609
     },
     {
-      "club": "Bochum",
+      "club": "Nürnberg",
       "rank": 25,
       "elo": 1607
     },
     {
-      "club": "Nürnberg",
+      "club": "Bochum",
       "rank": 26,
-      "elo": 1607
+      "elo": 1603
     },
     {
       "club": "St Pauli",
