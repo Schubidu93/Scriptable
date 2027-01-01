@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T17:54:52.398Z",
+  "generated": "2026-12-31T23:36:58.746Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-12-24",
@@ -84,6 +84,19 @@
       "score": 963,
       "event": "10 km",
       "url": "https://www.worldathletics.org/en/athletes/jonas-schomburg-14700851/"
+    },
+    {
+      "athlete": "https://www.worldathletics.org/en/athletes/julius-ott-15028672/",
+      "rank": 5,
+      "mark": "30:58",
+      "wind": "",
+      "name": "Julius OTT",
+      "nat": "GER",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 874,
+      "event": "10 km",
+      "url": "https://www.worldathletics.org/en/athletes/julius-ott-15028672/"
     }
   ]
 }

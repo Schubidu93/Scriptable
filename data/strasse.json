@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-31T18:25:06.405Z",
+  "generated": "2027-01-01T00:27:55.258Z",
   "days": 90,
-  "from": "2026-10-02",
+  "from": "2026-10-03",
   "lists": {
     "marathon|deutschland|women": [
       {
@@ -307,12 +307,12 @@
         "athlete": "https://www.worldathletics.org/en/athletes/nibret-kinde-15058748/"
       },
       {
-        "mark": "27:10",
-        "name": "Ayele TADESSE",
-        "nat": "ETH",
-        "venue": "Brasov (ROU)",
-        "date": "4 OCT 2026",
-        "athlete": "https://www.worldathletics.org/en/athletes/ayele-tadesse-15079802/"
+        "mark": "27:06",
+        "name": "Jimmy GRESSIER",
+        "nat": "FRA",
+        "venue": "Madrid (ESP)",
+        "date": "31 DEC 2026",
+        "athlete": "https://www.worldathletics.org/en/athletes/jimmy-gressier-14694062/"
       }
     ]
   }

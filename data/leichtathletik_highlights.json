@@ -1,6 +1,56 @@
 {
-  "generated": "2026-12-31T01:35:46.052Z",
+  "generated": "2027-01-01T00:16:42.103Z",
   "items": [
+    {
+      "type": "ET",
+      "label": "Platz 5 ewig Europa",
+      "priority": 45,
+      "rank": 5,
+      "records": [],
+      "badges": [
+        {
+          "type": "ET",
+          "rank": 5
+        }
+      ],
+      "lists": [
+        "europe"
+      ],
+      "gender": "men",
+      "event": "10 km",
+      "name": "Jimmy GRESSIER",
+      "nat": "FRA",
+      "mark": "27:06",
+      "wind": "",
+      "venue": "Madrid (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1182
+    },
+    {
+      "type": "DT",
+      "label": "Platz 10 ewig DE",
+      "priority": 20,
+      "rank": 10,
+      "records": [],
+      "badges": [
+        {
+          "type": "DT",
+          "rank": 10
+        }
+      ],
+      "lists": [
+        "germany"
+      ],
+      "gender": "men",
+      "event": "5 km",
+      "name": "Maximilian PINGPANK",
+      "nat": "GER",
+      "mark": "13:55",
+      "wind": "",
+      "venue": "Barcelona (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1016
+    },
     {
       "type": "ER",
       "label": "Europarekord",
@@ -202,56 +252,6 @@
       "venue": "Valencia (ESP)",
       "date": "25 OCT 2026",
       "score": 1260
-    },
-    {
-      "type": "WT",
-      "label": "Platz 7 ewig Welt",
-      "priority": 63,
-      "rank": 7,
-      "records": [],
-      "badges": [
-        {
-          "type": "WT",
-          "rank": 7
-        }
-      ],
-      "lists": [
-        "world"
-      ],
-      "gender": "women",
-      "event": "Halbmarathon",
-      "name": "Diana WANZA",
-      "nat": "KEN",
-      "mark": "1:03:52",
-      "wind": "",
-      "venue": "Valencia (ESP)",
-      "date": "25 OCT 2026",
-      "score": 1259
-    },
-    {
-      "type": "WT",
-      "label": "Platz 10 ewig Welt",
-      "priority": 60,
-      "rank": 10,
-      "records": [],
-      "badges": [
-        {
-          "type": "WT",
-          "rank": 10
-        }
-      ],
-      "lists": [
-        "world"
-      ],
-      "gender": "women",
-      "event": "Halbmarathon",
-      "name": "Daisilah JERONO",
-      "nat": "KEN",
-      "mark": "1:04:11",
-      "wind": "",
-      "venue": "Valencia (ESP)",
-      "date": "25 OCT 2026",
-      "score": 1252
     }
   ],
   "scopes": {
@@ -509,6 +509,31 @@
     ],
     "europe": [
       {
+        "type": "ET",
+        "label": "Platz 5 ewig Europa",
+        "priority": 45,
+        "rank": 5,
+        "records": [],
+        "badges": [
+          {
+            "type": "ET",
+            "rank": 5
+          }
+        ],
+        "lists": [
+          "europe"
+        ],
+        "gender": "men",
+        "event": "10 km",
+        "name": "Jimmy GRESSIER",
+        "nat": "FRA",
+        "mark": "27:06",
+        "wind": "",
+        "venue": "Madrid (ESP)",
+        "date": "31 DEC 2026",
+        "score": 1182
+      },
+      {
         "type": "ER",
         "label": "Europarekord",
         "priority": 90,
@@ -741,46 +766,34 @@
         "venue": "StoneX Stadium, Hendon, London (GBR)",
         "date": "18 SEP 2026",
         "score": 1255
-      },
-      {
-        "type": "DR",
-        "label": "Deutscher Rekord",
-        "priority": 80,
-        "rank": 1,
-        "records": [
-          "DR"
-        ],
-        "badges": [
-          {
-            "type": "DR",
-            "rank": 1
-          },
-          {
-            "type": "WT",
-            "rank": 9
-          },
-          {
-            "type": "ET",
-            "rank": 2
-          }
-        ],
-        "lists": [
-          "germany",
-          "world",
-          "europe"
-        ],
-        "gender": "men",
-        "event": "400 m Hürden",
-        "name": "Emil AGYEKUM",
-        "nat": "GER",
-        "mark": "47.10",
-        "wind": "",
-        "venue": "Nemzeti Atlétikai Központ, Budapest (HUN)",
-        "date": "13 SEP 2026",
-        "score": 1279
       }
     ],
     "germany": [
+      {
+        "type": "DT",
+        "label": "Platz 10 ewig DE",
+        "priority": 20,
+        "rank": 10,
+        "records": [],
+        "badges": [
+          {
+            "type": "DT",
+            "rank": 10
+          }
+        ],
+        "lists": [
+          "germany"
+        ],
+        "gender": "men",
+        "event": "5 km",
+        "name": "Maximilian PINGPANK",
+        "nat": "GER",
+        "mark": "13:55",
+        "wind": "",
+        "venue": "Barcelona (ESP)",
+        "date": "31 DEC 2026",
+        "score": 1016
+      },
       {
         "type": "ET",
         "label": "Platz 8 ewig Europa",
@@ -1022,31 +1035,6 @@
         "venue": "Lohrheidestadion, Wattenscheid, Bochum (GER)",
         "date": "25 JUL 2026",
         "score": 1186
-      },
-      {
-        "type": "DT",
-        "label": "Platz 7 ewig DE",
-        "priority": 23,
-        "rank": 7,
-        "records": [],
-        "badges": [
-          {
-            "type": "DT",
-            "rank": 7
-          }
-        ],
-        "lists": [
-          "germany"
-        ],
-        "gender": "men",
-        "event": "Weitsprung",
-        "name": "Simon BATZ",
-        "nat": "GER",
-        "mark": "8.29",
-        "wind": "+1.3",
-        "venue": "Lohrheidestadion, Wattenscheid, Bochum (GER)",
-        "date": "25 JUL 2026",
-        "score": 1201
       }
     ]
   }

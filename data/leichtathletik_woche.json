@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T17:54:52.398Z",
+  "generated": "2026-12-31T23:36:58.746Z",
   "region": "Welt",
   "days": 7,
   "from": "2026-12-24",
@@ -99,17 +99,17 @@
       "url": "https://www.worldathletics.org/en/athletes/alex-pintado-15015388/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/abduljelil-abdulwokil-15146578/",
+      "athlete": "https://www.worldathletics.org/en/athletes/jimmy-gressier-14694062/",
       "rank": 3,
-      "mark": "2:09:24",
+      "mark": "27:06",
       "wind": "",
-      "name": "Abduljelil ABDULWOKIL",
-      "nat": "ETH",
-      "venue": "Fuzhou (CHN)",
-      "date": "27 DEC 2026",
-      "score": 1141,
-      "event": "Marathon",
-      "url": "https://www.worldathletics.org/en/athletes/abduljelil-abdulwokil-15146578/"
+      "name": "Jimmy GRESSIER",
+      "nat": "FRA",
+      "venue": "Madrid (ESP)",
+      "date": "31 DEC 2026",
+      "score": 1182,
+      "event": "10 km",
+      "url": "https://www.worldathletics.org/en/athletes/jimmy-gressier-14694062/"
     },
     {
       "athlete": "https://www.worldathletics.org/en/athletes/hamza-chahid-14819227/",
@@ -125,17 +125,17 @@
       "url": "https://www.worldathletics.org/en/athletes/hamza-chahid-14819227/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/scott-beattie-14706588/",
+      "athlete": "https://www.worldathletics.org/en/athletes/aaron-las-heras-14738293/",
       "rank": 5,
-      "mark": "13:21",
+      "mark": "27:35",
       "wind": "",
-      "name": "Scott BEATTIE",
-      "nat": "GBR",
-      "venue": "Barcelona (ESP)",
+      "name": "Aarón LAS HERAS",
+      "nat": "ESP",
+      "venue": "Madrid (ESP)",
       "date": "31 DEC 2026",
-      "score": 1134,
-      "event": "5 km",
-      "url": "https://www.worldathletics.org/en/athletes/scott-beattie-14706588/"
+      "score": 1136,
+      "event": "10 km",
+      "url": "https://www.worldathletics.org/en/athletes/aaron-las-heras-14738293/"
     }
   ]
 }
