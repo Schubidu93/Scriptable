@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T06:54:31.790Z",
+  "generated": "2027-01-01T16:41:58.258Z",
   "region": "Deutschland",
   "days": 7,
   "from": "2026-12-25",
@@ -86,17 +86,17 @@
       "url": "https://www.worldathletics.org/en/athletes/jonas-schomburg-14700851/"
     },
     {
-      "athlete": "https://www.worldathletics.org/en/athletes/julius-ott-15028672/",
+      "athlete": "https://www.worldathletics.org/en/athletes/simon-bong-15109144/",
       "rank": 5,
-      "mark": "30:58",
+      "mark": "30:53",
       "wind": "",
-      "name": "Julius OTT",
+      "name": "Simon BONG",
       "nat": "GER",
-      "venue": "Barcelona (ESP)",
+      "venue": "Madrid (ESP)",
       "date": "31 DEC 2026",
-      "score": 874,
+      "score": 846,
       "event": "10 km",
-      "url": "https://www.worldathletics.org/en/athletes/julius-ott-15028672/"
+      "url": "https://www.worldathletics.org/en/athletes/simon-bong-15109144/"
     }
   ]
 }
