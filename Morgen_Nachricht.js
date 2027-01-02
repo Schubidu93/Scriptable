@@ -278,10 +278,15 @@ const OSM_CATEGORIES = {
         match: t => t.name && (t.craft === "brewery" || t.microbrewery === "yes" || t.industrial === "brewery"),
         query: `nwr(AROUND)[craft=brewery][name];nwr(AROUND)[microbrewery=yes][name];nwr(AROUND)[industrial=brewery][name];`,
         sort: byDist,
+        nearPlace: true,
+        // Gasthof mit Brauerei-Eintrag (ob dort noch gebraut wird, ist nicht sicher): nur "Brauereigasthof", nicht "braut"
+        prepare: items => items.forEach(e => { e.gasthof = !!e.tags.amenity && !e.tags.craft && !e.tags.industrial; }),
         texts: [
-            e => `🍺 Nach dem Laufen ein Bier? Die nächste Brauerei bei mir ist ${e.name}, nur ${fmtKm(e.dist)} km entfernt.`,
-            e => `🍻 Brauerei-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt. Prost!`,
-            e => `🍺 Iso-Getränk mal anders: ${e.name} braut nur ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🍺 Nach dem Laufen ein Bier? ${e.nearest ? (e.gasthof ? "Der nächste Brauereigasthof bei mir ist" : "Die nächste Brauerei bei mir ist")
+                : (e.gasthof ? "Ein schöner Brauereigasthof in meiner Nähe ist" : "Eine Brauerei in meiner Nähe ist")} ${e.name}, ${fmtKm(e.dist)} km entfernt.`,
+            e => `🍻 ${e.gasthof ? "Brauereigasthof" : "Brauerei"}-Tipp: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt. Prost!`,
+            e => e.gasthof ? `🍺 Iso-Getränk mal anders: Der Brauereigasthof ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.`
+                : `🍺 Iso-Getränk mal anders: ${e.name} braut nur ${fmtKm(e.dist)} km von mir entfernt.`,
             e => `🍻 Für die Regeneration danach: ${e.name}, ${fmtKm(e.dist)} km von mir. Zum Wohl!`,
             e => `🍺 Bierkultur vor der Haustür: Bis zu ${e.name} sind es von mir aus nur ${fmtKm(e.dist)} km.`,
             e => `🍻 Kohlenhydrate in flüssiger Form gibt's bei ${e.name}, ${fmtKm(e.dist)} km von mir entfernt.`
@@ -293,7 +298,7 @@ const OSM_CATEGORIES = {
         query: `nwr(AROUND)[leisure=stadium][name];`,
         sort: byDist,
         texts: [
-            e => `🏟️ Stadion-Check: Das nächste Stadion bei mir ist ${e.name}, ${fmtKm(e.dist)} km entfernt.` + capacityText(e),
+            e => `🏟️ Stadion-Check: ${e.nearest ? "Das nächste Stadion bei mir ist" : "Ein Stadion in meiner Nähe ist"} ${e.name}, ${fmtKm(e.dist)} km entfernt.` + capacityText(e),
             e => `⚽ Lust auf Flutlicht? ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e),
             e => `🏟️ Groundhopping-Tipp: ${e.name}, nur ${fmtKm(e.dist)} km von mir.` + capacityText(e),
             e => `📣 Hier wird gejubelt: ${e.name} liegt ${fmtKm(e.dist)} km von mir entfernt.` + capacityText(e),
@@ -315,9 +320,9 @@ const OSM_CATEGORIES = {
         sort: byDist,
         pool: 3,
         texts: [
-            e => `🏃 Intervalle gefällig? Die nächste Laufbahn bei mir ist ${e.name ? e.name + ", " : "nur "}${fmtKm(e.dist)} km entfernt.`,
+            e => `🏃 Intervalle gefällig? ${e.nearest ? "Die nächste Laufbahn bei mir ist" : "Eine Laufbahn in meiner Nähe ist"} ${e.name ? e.name + ", " : "nur "}${fmtKm(e.dist)} km entfernt.`,
             e => `⏱️ Tartanbahn-Alarm: ${e.name ? e.name : "Eine 400-m-Bahn"} liegt ${fmtKm(e.dist)} km von mir entfernt.`,
-            e => `🏃 Runden drehen auf Tartan: ${e.name || "Die nächste Laufbahn"} ist ${fmtKm(e.dist)} km von mir entfernt.`,
+            e => `🏃 Runden drehen auf Tartan: ${e.name || (e.nearest ? "Die nächste Laufbahn" : "Eine Laufbahn")} ist ${fmtKm(e.dist)} km von mir entfernt.`,
             e => `⏱️ 400 Meter Wahrheit: ${e.name ? e.name + " liegt" : "Eine Laufbahn liegt"} nur ${fmtKm(e.dist)} km von mir.`,
             e => `🏃 Bahntraining-Tipp: ${e.name ? e.name + ", " : ""}${fmtKm(e.dist)} km von mir – perfekt für 10 × 400 m.`,
             e => `⏱️ Wer knackt hier die Bestzeit? ${e.name || "Eine Laufbahn"} wartet ${fmtKm(e.dist)} km von mir entfernt.`
@@ -662,6 +667,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
     let pool = (fresh.length ? fresh : items).slice(0, c.pool || 5);
     if (!pool.length) return null;
     let e = randomItem(pool);
+    e.nearest = e === items[0]; // "die nächste …" nur, wenn es wirklich die nächste ist
 
     if (c.nearPlace) {
         let place = await placeNear(e.lat, e.lon, c.nearPlace === "ortsteil");
@@ -680,7 +686,7 @@ async function osmFact(cat, pos, used, onlyNew = false) {
         key: `${cat}:${e.id}`,
         tpl,
         text,
-        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. ${where ? `Lage: ${where}. ` : ""}Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
+        details: `Kategorie: ${cat}. Name: ${e.name || "ohne Namen"}. ${e.gasthof ? "Gasthof mit Brauerei-Eintrag – nicht sicher, ob dort noch gebraut wird, also nur „Brauereigasthof“ sagen. " : ""}${e.nearest ? "" : "Nicht der nächstgelegene Ort dieser Art – nicht „der/die nächste“ schreiben. "}${where ? `Lage: ${where}. ` : ""}Entfernung vom Absender: ${fmtKm(e.dist)} km. ` +
             (e.iso != null ? `Dominanz (Entfernung zum nächsthöheren Gipfel): ${fmtKm(e.iso)} km. ` : "") +
             (myAltitude != null ? `Höhe des Absenders: ${Math.round(myAltitude)} m. ` : "") +
             `Daten aus OpenStreetMap: ${JSON.stringify(usefulTags(e.tags))}` +
