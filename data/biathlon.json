@@ -1,14 +1,41 @@
 {
- "generated": "2026-12-31T22:10:27.535Z",
+ "generated": "2027-01-02T16:35:03.098Z",
  "source": "Biathlon Lab",
  "cupSource": "Wikipedia",
  "races": {
   "men": {
    "past": [
     {
+     "id": "2027-01-02-Staffel (4 × 7,5 km){{FN|1}}",
+     "name": "Staffel 4×7,5 km",
+     "start": "2027-01-03T10:35:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "Tschechien",
+       "nat": "CZE",
+       "time": ""
+      },
+      {
+       "name": "Frankreich",
+       "nat": "FRA",
+       "time": ""
+      },
+      {
+       "name": "Norwegen",
+       "nat": "NOR",
+       "time": ""
+      }
+     ],
+     "page": "Biathlon-Weltcup auf der Pokljuka 2026/27",
+     "timed": true
+    },
+    {
      "id": "2027-01-03-Sprint (10 km){{FN|1}}",
      "name": "Sprint 10 km",
-     "start": "2027-01-03T11:00:00.000Z",
+     "start": "2027-01-02T10:25:00.000Z",
      "place": "Pokljuka",
      "nat": "SLO",
      "type": "Weltcup",
@@ -19,7 +46,8 @@
        "time": ""
       }
      ],
-     "page": null
+     "page": "Biathlon-Weltcup auf der Pokljuka 2026/27",
+     "timed": true
     },
     {
      "id": "2026-12-13-Massenstart (15 km)",
@@ -67,66 +95,9 @@
        "time": "+1:48,9"
       }
      ]
-    },
-    {
-     "id": "2026-12-12-Verfolgung (12,5 km)",
-     "name": "Verfolgung 12,5 km",
-     "start": "2026-12-13T13:45:00.000Z",
-     "place": "Le Grand-Bornand",
-     "nat": "FRA",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "S. Holm Lægreid",
-       "nat": "NOR",
-       "time": "29:53,9"
-      },
-      {
-       "name": "T. Giacomel",
-       "nat": "ITA",
-       "time": "+6,8"
-      },
-      {
-       "name": "S. Samuelsson",
-       "nat": "SWE",
-       "time": "+7,7"
-      }
-     ],
-     "page": "Biathlon-Weltcup in Le Grand-Bornand 2026/27",
-     "timed": true,
-     "germans": [
-      {
-       "rank": 11,
-       "name": "P. Nawrath",
-       "nat": "GER",
-       "time": "+1:00,9"
-      },
-      {
-       "rank": 14,
-       "name": "J. Strelow",
-       "nat": "GER",
-       "time": "+1:23,9"
-      },
-      {
-       "rank": 22,
-       "name": "P. Horn",
-       "nat": "GER",
-       "time": "+1:48,1"
-      }
-     ]
     }
    ],
    "upcoming": [
-    {
-     "id": "2027-01-02-Staffel (4 × 7,5 km){{FN|1}}",
-     "name": "Staffel 4×7,5 km",
-     "start": "2027-01-02T11:00:00.000Z",
-     "place": "Pokljuka",
-     "nat": "SLO",
-     "type": "Weltcup",
-     "podium": [],
-     "page": null
-    },
     {
      "id": "2027-01-07-Staffel (4 × 7,5 km)",
      "name": "Staffel 4×7,5 km",
@@ -135,7 +106,7 @@
      "nat": "GER",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Ruhpolding 2026/27"
     },
     {
      "id": "2027-01-09-Sprint (10 km)",
@@ -145,16 +116,53 @@
      "nat": "GER",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Ruhpolding 2026/27"
+    },
+    {
+     "id": "2027-01-10-Verfolgung (12,5 km)",
+     "name": "Verfolgung 12,5 km",
+     "start": "2027-01-10T11:00:00.000Z",
+     "place": "Ruhpolding",
+     "nat": "GER",
+     "type": "Weltcup",
+     "podium": [],
+     "page": "Biathlon-Weltcup in Ruhpolding 2026/27"
     }
    ]
   },
   "women": {
    "past": [
     {
+     "id": "2027-01-02-Staffel (4 × 6 km){{FN|2}}",
+     "name": "Staffel 4×6 km",
+     "start": "2027-01-03T13:15:00.000Z",
+     "place": "Pokljuka",
+     "nat": "SLO",
+     "type": "Weltcup",
+     "podium": [
+      {
+       "name": "Frankreich",
+       "nat": "FRA",
+       "time": ""
+      },
+      {
+       "name": "Schweden",
+       "nat": "SWE",
+       "time": ""
+      },
+      {
+       "name": "Österreich",
+       "nat": "AUT",
+       "time": ""
+      }
+     ],
+     "page": "Biathlon-Weltcup auf der Pokljuka 2026/27",
+     "timed": true
+    },
+    {
      "id": "2027-01-03-Sprint (7,5 km){{FN|2}}",
      "name": "Sprint 7,5 km",
-     "start": "2027-01-03T11:00:00.000Z",
+     "start": "2027-01-02T13:10:00.000Z",
      "place": "Pokljuka",
      "nat": "SLO",
      "type": "Weltcup",
@@ -165,7 +173,8 @@
        "time": ""
       }
      ],
-     "page": null
+     "page": "Biathlon-Weltcup auf der Pokljuka 2026/27",
+     "timed": true
     },
     {
      "id": "2026-12-13-Massenstart (12,5 km)",
@@ -213,65 +222,9 @@
        "time": "+3:50,2"
       }
      ]
-    },
-    {
-     "id": "lab-BT2627SWRLCP03SWMS",
-     "name": "Massenstart 12,5 km",
-     "start": "2026-12-13T11:00:00.000Z",
-     "place": "Le Grand Bornand",
-     "nat": "",
-     "type": "Weltcup",
-     "podium": [
-      {
-       "name": "L. Jeanmonnot",
-       "nat": "FRA",
-       "time": "32:15,3"
-      },
-      {
-       "name": "M. Kirkeeide",
-       "nat": "NOR",
-       "time": "+10,7"
-      },
-      {
-       "name": "A. Baserga",
-       "nat": "SUI",
-       "time": "+18,8"
-      }
-     ],
-     "germans": [
-      {
-       "rank": 13,
-       "name": "J. Hettich-Walz",
-       "nat": "GER",
-       "time": "+1:03,4"
-      },
-      {
-       "rank": 22,
-       "name": "J. Kink",
-       "nat": "GER",
-       "time": "+1:59,8"
-      },
-      {
-       "rank": 28,
-       "name": "M. Fichtner",
-       "nat": "GER",
-       "time": "+3:50,2"
-      }
-     ],
-     "source": "lab"
     }
    ],
    "upcoming": [
-    {
-     "id": "2027-01-02-Staffel (4 × 6 km){{FN|2}}",
-     "name": "Staffel 4×6 km",
-     "start": "2027-01-02T11:00:00.000Z",
-     "place": "Pokljuka",
-     "nat": "SLO",
-     "type": "Weltcup",
-     "podium": [],
-     "page": null
-    },
     {
      "id": "2027-01-06-Staffel (4 × 6 km)",
      "name": "Staffel 4×6 km",
@@ -280,7 +233,7 @@
      "nat": "GER",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Ruhpolding 2026/27"
     },
     {
      "id": "2027-01-08-Sprint (7,5 km)",
@@ -290,7 +243,17 @@
      "nat": "GER",
      "type": "Weltcup",
      "podium": [],
-     "page": null
+     "page": "Biathlon-Weltcup in Ruhpolding 2026/27"
+    },
+    {
+     "id": "2027-01-10-Verfolgung (10 km)",
+     "name": "Verfolgung 10 km",
+     "start": "2027-01-10T11:00:00.000Z",
+     "place": "Ruhpolding",
+     "nat": "GER",
+     "type": "Weltcup",
+     "podium": [],
+     "page": "Biathlon-Weltcup in Ruhpolding 2026/27"
     }
    ]
   }
